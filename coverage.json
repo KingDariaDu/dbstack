@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "upstreamVersion": "0.15.51",
   "upstreamCommit": "3f7f415a493a0d5d42c8a178469f0146e8e7f6a1",
-  "policy": "Completeness is always relative to the pinned upstream lock. Every runtime component and explicit external dependency is accounted for; captured means source is preserved, not that DSH behavior is verified.",
+  "policy": "Completeness is relative to the pinned upstream lock. v1.0.0 gives every item a settled final status: verified or partial adapted capability with evidence, reference-only preservation, or an explicit upstream-external exclusion. Captured source alone is never evidence of DSH capability.",
   "summary": {
     "upstreamSkills": 60,
     "principles": 24,
@@ -12,12 +12,10 @@
     "referenceGroups": 5,
     "adaptedAndVerified": 56,
     "statusVocabulary": [
-      "captured-not-adapted",
-      "adapted-untested",
       "verified",
-      "blocked-with-reason",
       "partial-adaptation",
-      "needs-dsh-capability-review"
+      "reference-only",
+      "excluded-upstream-external"
     ],
     "verifiedAdaptations": 56,
     "partiallyAdapted": 7,
@@ -25,7 +23,10 @@
     "verificationMeaning": "Skill verification means the adapted entrypoint was discovered and loaded by the installed DSH filesystem provider with model invocation enabled. Native role verification means the optional bundle activated in an isolated DSH profile with the intended module composition and no reported broken property or leaked services; no child model was invoked. Neither is a model-compliance or full behavioral-parity evaluation.",
     "verifiedSkills": 54,
     "partiallyAdaptedSkills": 6,
-    "skillsWithAdaptedEntrypoint": 60
+    "skillsWithAdaptedEntrypoint": 60,
+    "referenceOnly": 5,
+    "explicitlyExcluded": 5,
+    "unreconciled": 0
   },
   "items": [
     {
@@ -1368,95 +1369,155 @@
       "kind": "reference",
       "upstreamPath": "upstream/pstack/plugin.json",
       "disposition": "preserved-reference",
-      "status": "captured-not-adapted",
+      "status": "reference-only",
       "note": "Captured upstream manifest only; this is not a DSH bundle manifest.",
-      "verification": []
+      "verification": [],
+      "finalDecision": {
+        "release": "v1.0.0",
+        "outcome": "reference-only",
+        "reason": "Preserved verbatim as documentation, provenance, manifest metadata, or host-specific reference material. It is not an executable DSH-adapted skill and is not counted as verified capability."
+      }
     },
     {
       "id": "reference:guide",
       "kind": "reference",
       "upstreamPath": "upstream/pstack/docs/guide",
       "disposition": "preserved-reference",
-      "status": "captured-not-adapted",
+      "status": "reference-only",
       "note": "10-chapter guide plus images: preserved reference for adaptation and provenance.",
-      "verification": []
+      "verification": [],
+      "finalDecision": {
+        "release": "v1.0.0",
+        "outcome": "reference-only",
+        "reason": "Preserved verbatim as documentation, provenance, manifest metadata, or host-specific reference material. It is not an executable DSH-adapted skill and is not counted as verified capability."
+      }
     },
     {
       "id": "reference:harness-doc",
       "kind": "reference",
       "upstreamPath": "upstream/pstack/docs/harness/claude-code.md",
       "disposition": "preserved-reference",
-      "status": "captured-not-adapted",
+      "status": "reference-only",
       "note": "Reference for non-Cursor harness adaptation; DSH behavior must be independently verified.",
-      "verification": []
+      "verification": [],
+      "finalDecision": {
+        "release": "v1.0.0",
+        "outcome": "reference-only",
+        "reason": "Preserved verbatim as documentation, provenance, manifest metadata, or host-specific reference material. It is not an executable DSH-adapted skill and is not counted as verified capability."
+      }
     },
     {
       "id": "reference:upstream-assets",
       "kind": "reference",
       "upstreamPath": "upstream/pstack/assets",
       "disposition": "preserved-reference",
-      "status": "captured-not-adapted",
+      "status": "reference-only",
       "note": "Brand/reference assets retained with upstream; no redistribution claim beyond upstream MIT.",
-      "verification": []
+      "verification": [],
+      "finalDecision": {
+        "release": "v1.0.0",
+        "outcome": "reference-only",
+        "reason": "Preserved verbatim as documentation, provenance, manifest metadata, or host-specific reference material. It is not an executable DSH-adapted skill and is not counted as verified capability."
+      }
     },
     {
       "id": "reference:cursor-plugin-pointer",
       "kind": "reference",
       "upstreamPath": "upstream/pstack/.cursor-plugin",
       "disposition": "preserved-reference",
-      "status": "captured-not-adapted",
+      "status": "reference-only",
       "note": "Cursor-specific registration metadata; retained only as upstream source.",
-      "verification": []
+      "verification": [],
+      "finalDecision": {
+        "release": "v1.0.0",
+        "outcome": "reference-only",
+        "reason": "Preserved verbatim as documentation, provenance, manifest metadata, or host-specific reference material. It is not an executable DSH-adapted skill and is not counted as verified capability."
+      }
     },
     {
       "id": "external:deslop",
       "kind": "explicit-upstream-reference",
       "upstreamPath": "upstream/pstack/README.md#not-shipped-here",
       "disposition": "external-not-vendored",
-      "status": "needs-dsh-capability-review",
-      "plannedReview": "v0.3",
+      "status": "excluded-upstream-external",
       "note": "Upstream says /deslop and the deslop skill ship in cursor-team-kit, not pstack. Candidate local de-slop is not assumed equivalent.",
-      "verification": []
+      "verification": [],
+      "finalDecision": {
+        "release": "v1.0.0",
+        "outcome": "explicitly-excluded",
+        "reason": "Upstream explicitly places /deslop and its skill in cursor-team-kit, not pstack. Nothing from it is vendored. The separately curated local de-slop is not claimed as an equivalent port."
+      }
     },
     {
       "id": "external:control-cli",
       "kind": "explicit-upstream-reference",
       "upstreamPath": "upstream/pstack/README.md#not-shipped-here",
       "disposition": "external-not-vendored",
-      "status": "needs-dsh-capability-review",
-      "plannedReview": "v0.3",
+      "status": "excluded-upstream-external",
       "note": "Upstream references cursor-team-kit control-cli for CLI/TUI control; not bundled in pstack.",
-      "verification": []
+      "verification": [],
+      "finalDecision": {
+        "release": "v1.0.0",
+        "outcome": "explicitly-excluded",
+        "reason": "Upstream explicitly assigns control-cli for CLIs/TUIs to cursor-team-kit. It is not in this snapshot and no DSH-native equivalent is verified or bundled here."
+      }
     },
     {
       "id": "external:control-ui",
       "kind": "explicit-upstream-reference",
       "upstreamPath": "upstream/pstack/README.md#not-shipped-here",
       "disposition": "external-not-vendored",
-      "status": "needs-dsh-capability-review",
-      "plannedReview": "v0.3",
+      "status": "excluded-upstream-external",
       "note": "Upstream references cursor-team-kit control-ui for browser/Electron/web control; not bundled in pstack.",
-      "verification": []
+      "verification": [],
+      "finalDecision": {
+        "release": "v1.0.0",
+        "outcome": "explicitly-excluded",
+        "reason": "Upstream explicitly assigns control-ui for browser/Electron/web control to cursor-team-kit. It is not vendored; DSH GUI capabilities are not claimed as an equivalent."
+      }
     },
     {
       "id": "external:create-skill",
       "kind": "explicit-upstream-reference",
       "upstreamPath": "upstream/pstack/README.md#not-shipped-here",
       "disposition": "external-not-vendored",
-      "status": "needs-dsh-capability-review",
-      "plannedReview": "v0.3",
+      "status": "excluded-upstream-external",
       "note": "Upstream references the Cursor built-in /create-skill; local skill-creator exists but equivalence is unverified.",
-      "verification": []
+      "verification": [],
+      "finalDecision": {
+        "release": "v1.0.0",
+        "outcome": "explicitly-excluded",
+        "reason": "Upstream names the Cursor built-in /create-skill, which is not pstack source. The separately curated skill-creator is not counted as a pstack adaptation or asserted equivalent."
+      }
     },
     {
       "id": "external:autopilot",
       "kind": "explicit-upstream-reference",
       "upstreamPath": "upstream/pstack/README.md#not-shipped-here",
       "disposition": "external-not-vendored",
-      "status": "needs-dsh-capability-review",
-      "plannedReview": "v0.3",
+      "status": "excluded-upstream-external",
       "note": "Upstream references Cursor built-in /autopilot for watching a PR; poteto-mode points to its babysit playbook instead. DSH equivalent is unverified.",
-      "verification": []
+      "verification": [],
+      "finalDecision": {
+        "release": "v1.0.0",
+        "outcome": "explicitly-excluded",
+        "reason": "Upstream names the Cursor built-in /autopilot PR watcher, which is not pstack source. No DSH-native background PR autopilot is ported, wired, or verified here."
+      }
     }
-  ]
+  ],
+  "reconciliation": {
+    "release": "v1.0.0",
+    "meaning": "Final accounting of every item at the immutable pstack 0.15.51/3f7f415a493a snapshot. Verified means the adapted entrypoint or preset was actually loaded/activated under DSH 0.4.0-alpha.1 on Windows, not LLM compliance or full behavior parity. Partial means the entrypoint loads while the listed residual capability is not ported. Reference-only and explicitly excluded items are not adapted capability claims.",
+    "itemStatusPolicy": "Every adapted item needs load/activation evidence; every partial item needs a residual longer than 80 characters; every reference-only or excluded item needs an explicit finalDecision.",
+    "lockedCommit": "3f7f415a493a0d5d42c8a178469f0146e8e7f6a1",
+    "lockedVersion": "0.15.51",
+    "counts": {
+      "verified": 56,
+      "partiallyAdapted": 7,
+      "referenceOnly": 5,
+      "explicitlyExcluded": 5,
+      "unreconciled": 0
+    },
+    "remainingLimits": "Seven partial adaptations and their listed capability gaps remain real limits. v1.0 closes accounting at the locked upstream; it does not claim full pstack feature parity, external Cursor-host capabilities, automatic model routing, or unattended integrations."
+  }
 }

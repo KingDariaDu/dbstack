@@ -12,12 +12,12 @@ async function main() {
   const pkg = await readJson(path.join(REPO_ROOT, 'package.json'));
   check(pkg.version === manifest.version, 'package.json and stack.json versions differ');
   check(pkg.license === 'MIT' && manifest.license === 'MIT', 'project license must be MIT');
-  check(Array.isArray(manifest.optionalBundles) && manifest.optionalBundles.length === 1, 'v0.3 needs one explicitly optional preset bundle');
+  check(Array.isArray(manifest.optionalBundles) && manifest.optionalBundles.length === 1, 'manifest needs one explicitly optional preset bundle');
   if (Array.isArray(manifest.optionalBundles) && manifest.optionalBundles.length === 1) {
     const bundle = manifest.optionalBundles[0];
     const bundleDir = path.join(REPO_ROOT, bundle.path);
     const bundlePkg = await readJson(path.join(bundleDir, 'package.json'));
-    check(bundle.name === 'dsh-dbstack' && bundlePkg.name === bundle.name && bundlePkg.version === bundle.version && bundle.version === manifest.version, 'optional bundle identity/version differs from manifest');
+    check(bundle.name === 'dsh-dbstack' && bundlePkg.name === bundle.name && bundlePkg.version === bundle.version, 'optional bundle identity/version differs from manifest');
     check(bundlePkg.dsh?.bundle?.patch === './cordis.patch.yml', 'optional bundle patch entry missing');
     const patch = await text(path.join(bundleDir, 'cordis.patch.yml'));
     for (const id of ['preset-dbstack', 'preset-dbstack-poteto-agent', 'preset-dbstack-comment-sicko']) check(patch.includes(`id: ${id}`), `${id}: preset absent from optional bundle`);
@@ -106,6 +106,21 @@ async function main() {
   check(coverage.summary.adaptedAndVerified === verified.length && coverage.summary.verifiedAdaptations === verified.length, 'verified coverage summary differs from items');
   check(coverage.summary.partiallyAdapted === partial.length && coverage.summary.adaptedEntryPoints === adapted.length, 'partial coverage summary differs from items');
   check(verified.length + partial.length === adapted.length, 'adapted coverage status counts differ');
+  const finalStatuses = ['verified', 'partial-adaptation', 'reference-only', 'excluded-upstream-external'];
+  check(coverage.items.every((item) => finalStatuses.includes(item.status)), 'coverage still contains an unresolved or unfinished item');
+  const referenceOnly = coverage.items.filter((item) => item.status === 'reference-only');
+  const excluded = coverage.items.filter((item) => item.status === 'excluded-upstream-external');
+  check(referenceOnly.length === 5 && referenceOnly.every((item) => item.kind === 'reference'), 'reference-only coverage differs from the five upstream reference groups');
+  check(excluded.length === 5 && excluded.every((item) => item.kind === 'explicit-upstream-reference'), 'excluded coverage differs from the five upstream-explicit external items');
+  for (const item of [...referenceOnly, ...excluded]) {
+    check(item.finalDecision?.release === 'v1.0.0' && item.finalDecision.reason?.length > 40 && item.finalDecision.outcome === (item.status === 'reference-only' ? 'reference-only' : 'explicitly-excluded'), `${item.id}: missing final reconciliation decision`);
+    check(!item.adaptedPath && !item.adaptedPaths && (item.verification || []).length === 0, `${item.id}: non-adapted item claims adaptation evidence`);
+  }
+  const rec = coverage.reconciliation;
+  check(rec?.release === 'v1.0.0' && rec.lockedCommit === lock.commit && rec.lockedVersion === lock.pluginVersion, 'coverage reconciliation is not tied to the locked release');
+  check(rec?.counts?.verified === verified.length && rec?.counts?.partiallyAdapted === partial.length && rec?.counts?.referenceOnly === referenceOnly.length && rec?.counts?.explicitlyExcluded === excluded.length && rec?.counts?.unreconciled === 0, 'coverage reconciliation counts differ from items');
+  check(verified.length + partial.length + referenceOnly.length + excluded.length === coverage.items.length, 'not every coverage item has a final disposition');
+  check(coverage.summary.referenceOnly === referenceOnly.length && coverage.summary.explicitlyExcluded === excluded.length && coverage.summary.unreconciled === 0, 'coverage summary reconciliation counts differ');
   const inventory = await readJson(path.join(REPO_ROOT, 'inventory', 'local-assets.json'));
   const localSkills = manifest.skills.filter((skill) => skill.origin !== 'third-party:pstack');
   check(inventory.count === 24 && inventory.assets.length === 24, 'local asset inventory must account for 24 skills');

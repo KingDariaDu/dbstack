@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "name": "dbstack",
-  "version": "0.3.0",
-  "description": "A portable, provenance-aware DSH-native engineering stack: curated local skills, all 60 pstack upstream skills adapted under the pstack- namespace, two on-demand benny workflows, and an optional native role preset bundle; the immutable upstream snapshot is retained.",
+  "version": "1.0.0",
+  "description": "dbstack v1.0: a portable, provenance-aware DSH-native engineering stack. Every item in the pinned pstack snapshot is accounted for: adapted skills and native roles, explicit partial adaptations, reference-only material, and upstream-explicit exclusions. The immutable upstream snapshot is retained.",
   "license": "MIT",
   "repository": "https://github.com/KingDariaDu/dbstack",
-  "releaseChannel": "v0.3 DSH-native skills, optional role presets, and benny workflows",
+  "releaseChannel": "v1.0 reconciled stack — verified claims and explicit limits at the pinned upstream",
   "requires": {
     "dshTested": [
       "0.4.0-alpha.1"
@@ -777,9 +777,10 @@
   "coverage": "coverage.json",
   "maturity": {
     "localSkills": "21 curated source skills; adapted as needed for portability, not a verbatim copy of the local profile",
-    "pstackAdaptation": "v0.3: all 60 upstream skills have DSH-native entrypoints (54 verified, 6 partial). Both native agent role presets activated in an isolated DSH profile; benny is a partial two-workflow adaptation. Verified means runtime discovery/load or preset activation, not full behavioral parity or LLM compliance. See coverage.json.",
+    "pstackAdaptation": "v1.0 reconciliation at pstack 0.15.51: 60/60 upstream skills have DSH-native entrypoints (54 verified, 6 partial); both native roles verified; benny remains a partial two-workflow adaptation; 5 reference groups are reference-only and 5 upstream-explicit external items are excluded, not vendored. v1.0 completes accounting and claim verification, not behavioral parity. See coverage.json.",
     "pluginInstallation": "manual; skill pack via scripts/install.mjs or plugin_manager/CLI; optional preset bundle installations are explicit and not automatic",
-    "platform": "Windows verified only for DSH 0.4.0-alpha.1"
+    "platform": "Windows verified only for DSH 0.4.0-alpha.1",
+    "maintenance": "node scripts/check-upstream.mjs compares the immutable pin with upstream main read-only; drift requires a new audited release."
   },
   "optionalBundles": [
     {

@@ -6,6 +6,11 @@
 - 锁：`upstream/UPSTREAM.json`。哈希对 `upstream/pstack/` 全部常规文件按相对 POSIX 路径排序，逐项更新“路径 + NUL + 字节 + NUL”；不跟随符号链接。文件数、字节数与版本一并核对。
 - `upstream/pstack/` 保持原样，不直接修或升级；修改在适配层，映射与实测写进 `stack.json`／`coverage.json`。`.gitattributes` 禁止行尾转换，确保跨平台取出的快照一致。
 
+## 只读上游漂移检查与更新检查单
+
+- 日常先运行 `node scripts/check-upstream.mjs`（可加 `--json` 或 `--remote-head <40位commit>`）。它用 `git ls-remote` 只读查看 cursor/plugins `refs/heads/main`，与 `UPSTREAM.json` 固定 commit 比较；退出 `0`＝本次观察一致，`3`＝上游已移动、需要重审，`2`＝查询失败，`1`＝参数错误。JSON 中 `automaticChanges:false`；脚本没有升级、写锁或改技能的路径。查询失败不等于漂移，HEAD 一致也不保证 pstack 子目录内容等价。
+- `tests/maintenance.test.mjs` 用注入的完整 commit 离线覆盖 current／drifted 和退出码，并核对检查前后锁与快照未变。真实网络检查的证据只在发布记录里声明当时观察。上游移动时保持现有锁定，按下面清单在新版本复审；不要为让检查变绿而改锁。
+
 ## 更新检查单
 
 1. 确认新上游 commit 与 pstack 版本，保留旧锁、旧账本和旧验证记录用于比较。
@@ -25,14 +30,14 @@
 
 ## 覆盖账本与部分适配
 
-- `coverage.json` 是机器可读真源。v0.3 有 73 项：全部 60 个上游技能有 `adaptedPath`；另有 2 个原生角色、1 个 benny 自动化适配项，共 63 项有指针。54 个技能 verified、6 个技能 partial；加 2 个角色 verified 和 1 个自动化 partial，共 56 verified／7 partial。安装目录有 83 个。
+- `coverage.json` 是机器可读真源。v1.0 最终对账的 73 项为：56 `verified`、7 `partial-adaptation`、5 `reference-only`、5 `excluded-upstream-external`，未对账 0。全部 60 个上游技能有 `adaptedPath`；另有 2 个原生角色、1 个 benny 自动化适配项，共 63 项有指针。54 个技能 verified、6 个技能 partial；加 2 个角色 verified 和 1 个自动化 partial，共 56 verified／7 partial。安装目录有 83 个。
 - 六个部分技能：`pstack-poteto-mode`（瘦身工作方式，完整 bundle 未移植）、`pstack-ketchup`（文字追进度已改写，图形路线未验证）、`pstack-ketchup-video`（无可信渲染器则诚实退文字）、`pstack-make-bot-ui`（无 Cursor 式 webhook／secret／wake）、`pstack-recall`（有限证据，不挖聊天历史）、`pstack-setup-pstack`（只建议路由，不自动写配置）。`automation:benny` 为部分：只改了两个显式、按权限工作流，没有无人值守 Slack／tracker。
-- 不要为保证“全 verified”而改状态。未来补上真正缺口时另写证据、更新 residual；仍缺就保留 partial 或明确不可用。上游 5 个显式外部引用与 5 组参考资料仍不算随包功能。
+- 不要为保证“全 verified”而改状态。未来补上真正缺口时另写证据、更新 residual；仍缺就保留 partial 或明确不可用。上游 5 个显式外部引用已是 `excluded-upstream-external`，5 组参考资料为 `reference-only`；每项有 `v1.0.0` 的 `finalDecision` 理由，都不算随包功能。`summary.statusVocabulary` 不再保留待审项，`verify.mjs` 与维护回归禁止新增未分类或没有依据的最终排除。
 - `tests/pstack-v02.test.mjs`、`tests/pstack-v03.test.mjs` 的提供器用例由 `DBSTACK_DSH_PROVIDER` 启用；普通系统 Node 若不具 asar 能力会显式跳过，跳过不是通过。要用能载入安装模块的 DSH 运行时做实际探测，记录时间与结果；修改断言或正文导致证据不再支持时必须降级。
 
 ## 可选预设 bundle 维护
 
-- `plugins/dsh-dbstack` 是可选、配置型 bundle，包名 `dsh-dbstack` 版本与 dbstack 同步（v0.3.0）。`scripts/templates/dsh-standard-plugins.v0.4.0-alpha.1.yml` 是从安装的 `@deepseek-ai/dsh-web-app` `presets/standard.patch.yml` 提取的 MIT 模板；`node scripts/build-dsh-bundle.mjs` 生成配置。DSH 升版必须先重审新模板、模块名、persona、工具配置与 preset API，不能盲换模板。
+- `plugins/dsh-dbstack` 是可选、配置型 bundle，包名 `dsh-dbstack`，有独立组件版本。v0.3.0 的预设内容随栈 v1.0.0 原样发布；bundle 自身仍是 `0.3.0`，校验器要求包版本与清单 `optionalBundles[0].version` 一致，不要求等于栈版本。`scripts/templates/dsh-standard-plugins.v0.4.0-alpha.1.yml` 是从安装的 `@deepseek-ai/dsh-web-app` `presets/standard.patch.yml` 提取的 MIT 模板；`node scripts/build-dsh-bundle.mjs` 生成配置。DSH 升版必须先重审新模板、模块名、persona、工具配置与 preset API，不能盲换模板。
 - 生成后检查三个预设：DBStack Engineering 保留 standard 工具并仅在那里添加 `poteto_agent`、`comment_sicko` 两个固定角色的 subagent 委派工具；Poteto 角色加载精简 `pstack-poteto-mode`；Comment Sicko 工具表面限定 persona、tool-fs、tool-fs-search、skill-filesystem、tool-skill，write/applyPatch/readImage 关闭但 edit 开启。
 - **不是安全沙箱：** 文件编辑工具仍能改代码；指令约束不能替代宿主权限、测试、diff 审查。不要把角色描述改成已实现内核级 comments-only 强制。
 - 技能安装器不安装 bundle、不改用户 profile。隔离激活用临时 `DSH_HOME` 和显式 `--patch`，`tests/dsh-presets.test.mjs` 由 `DBSTACK_DSH_CLI` 启用。它只证明预设激活与模块组合，未调用模型或子 Agent。以后若做真实角色行为评测，另记证据，不以此代替。

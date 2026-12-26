@@ -1,97 +1,89 @@
-# v0.3.0 验收记录
+# v1.0.0 验收记录
 
-日期：2026-12-26。以下是发布候选树上的实际结果。[v0.2.0 验收存档](verification-v0.2.0.zh-CN.md)与 [v0.1.0 验收存档](verification-v0.1.0.zh-CN.md)保持历史，不覆盖。发布后另行核对远端 main、标签与 Release。
+日期：2026-12-26。以下是 v1.0.0 发布候选树上的实际结果。[v0.3.0 验收存档](verification-v0.3.0.zh-CN.md)、[v0.2.0 验收存档](verification-v0.2.0.zh-CN.md)、[v0.1.0 验收存档](verification-v0.1.0.zh-CN.md)保持历史，不覆盖。发布后另行核对远端 main、标签、Release 与公开标签新克隆复验。
 
 ## 环境与结论边界
 
 - Windows；Node.js `v24.15.0` 跑仓库脚本、无依赖测试和隔离安装；DSH `0.4.0-alpha.1`。
-- 运行时探测使用已安装 DSH 的 asar 感知运行时导入真正的文件系统技能提供器；预设激活用真实 DSH CLI 在临时 `DSH_HOME` 起隔离 web profile。
-- 不调用外部付费模型或真实子模型，不读用户私人聊天；不修改运行中桌面 profile。这里证明来源、结构、技能发现／载入、预设配置激活与安装器行为，不证明 LLM 行为合规或上游逐行为等价。
+- 运行时探测用已安装 DSH 的 asar 感知运行时载入真正的 `dsh-skill-filesystem` 提供器；预设激活用真实 DSH CLI 在临时 `DSH_HOME` 启隔离 web profile。普通系统 Node 仍不直接导入 asar 模块，所以三个目标运行时用例是显式 opt-in。
+- 不调用外部付费模型或真实子模型，不读用户私人聊天，不修改运行中桌面 profile。这里证明来源、账本规则、技能发现／载入、预设配置激活与安装器行为，不证明 LLM 行为合规、质量提升或上游逐行为等价。
 
 ## 默认校验与测试
 
+在清掉 `DBSTACK_DSH_CLI` 与 `DBSTACK_DSH_PROVIDER` 的默认环境中运行：
+
 ```powershell
 node scripts/verify.mjs
+node scripts/check-upstream.mjs --json
 node --test tests/*.test.mjs
 ```
 
-实际结果：
+实际全部退出 `0`。校验器输出：
 
 ```text
-dbstack verify OK: 0.3.0; 83 skills; upstream 0.15.51 locked at 3f7f415a493a (643 files); coverage 73 items, 56 verified adaptations, 7 partial; inventory 24 local assets with 3 exclusions.
-
-tests 12 / pass 9 / fail 0 / skipped 3 / duration ~10.7s
+dbstack verify OK: 1.0.0; 83 skills; upstream 0.15.51 locked at 3f7f415a493a (643 files); coverage 73 items, 56 verified adaptations, 7 partial; inventory 24 local assets with 3 exclusions.
 ```
 
-9 个通过的用例：仓库校验；隔离 dry-run／fresh install／幂等／doctor；未受管冲突拒绝／强制备份替换／卸载恢复；受管升级与本地编辑保护；v0.2 42 个适配的来源和覆盖回归；决策日志助手真实脚本行为；v0.3 的 18 个技能与两个 benny 工作流；原生角色配置的最小工具集检查；statechart 启动 usage。
+默认 Node 测试候选版运行于 2026-12-26T04:59:50.943Z–05:00:05.911Z；入口路径处理加固后，又以相同默认环境于 05:03:46.469Z–05:04:01.268Z 最终复跑，两次均退出 0、结果相同：**15 tests，12 passed，0 failed，3 skipped**。通过项包括仓库校验、隔离 dry-run／全新安装／幂等、冲突备份恢复、受管升级与本地修改保护、三个新增维护回归，以及原有 v0.2/v0.3 结构、决策日志、statechart 启动和预设配置检查。三个跳过的目标运行时用例分别由下面两节实际重跑，不能用默认输出的 skip 当作通过。
 
-3 个显式跳过：两个文件系统提供器 opt-in 用例需要 DSH asar 能力环境；一个角色激活用例需要 `DBSTACK_DSH_CLI`。**跳过不算通过**，下面分别实际执行了对应运行时探测。
+`tests/maintenance.test.mjs` 的三项回归都通过：当前／漂移分类与退出码、检查前后锁及快照不变、非法参数拒绝与查询失败归类、73 项均有允许终态和依据、计数等于实际分组。上述查询失败用例访问本机关闭端口，1 秒超时后明确归为错误（退出 2），未冒充漂移。
 
-校验器在 v0.3 增补：版本和可选 bundle `dsh-dbstack` 0.3.0、三预设／两个角色工具名存在；83 个目录与清单一致；pstack 技能与 benny 的 provenance 分支；每个适配目录的许可证与相对链接；v0.3 21 个计划项（18 技能+2 角色+自动化）不再滞留 captured；角色指向真实配置和激活证据；自动化指向两个真实工作流；验证汇总计数、私人路径／令牌扫描纳入 `plugins/`。
+## 真实 DSH 技能发现与载入
 
-## 真实 DSH 文件系统提供器探测
+2026-12-26T05:01:04.327Z，在可读安装 asar 的运行时直接 `import` 已安装 `dsh-skill-filesystem/lib/index.js`，以本仓库根为 cwd、本仓库 `skills/` 为 custom root，禁用默认根、watch 与测试 home，对 `provider.list` 的每个候选实际调用 `provider.get(candidate, {})`。结果：
 
-在 DSH 的 asar 感知运行时 `import` 已安装的 `dsh-skill-filesystem/lib/index.js`，实例化导出的 `FileSystemSkillProvider`，配置 `includeDefaultRoots:false`、`customSkillDirs:[repo/skills]`、`watch:false`、不存在的临时 home 路径；以 `{cwd:repo}` 调 `list`，每个候选调 `get`，最后 `dispose`。实际结果：
+| 观察项 | 实际结果 |
+|---|---:|
+| 候选数 | 83 |
+| 正文成功载入 | 83 |
+| 全体 model-invocable | 81 |
+| 全体 user-invocable | 83 |
+| `pstack-*` 总数／model-invocable | 62／62（60 个上游适配技能 + 2 个 benny 工作流） |
+| 对模型隐藏 | 仅本地精选 `grill-with-docs`、`setup-matt-pocock-skills`，有意 user-only |
+| 错误／缺失 | 0 |
 
-```json
-{
-  "timestamp": "2026-12-26T04:48:43.696Z",
-  "candidates": 83,
-  "loaded": 83,
-  "missing": [],
-  "unexpected": [],
-  "allModelInvocable": 81,
-  "modelHiddenCuratedUserOnly": ["grill-with-docs", "setup-matt-pocock-skills"],
-  "pstackHidden": [],
-  "userNotInvocable": [],
-  "entriesShorterThan80Chars": ["grill-with-docs"]
-}
-```
+这对应 `tests/pstack-v02.test.mjs` 与 `tests/pstack-v03.test.mjs` 的 opt-in 真实提供器断言。只证明宿主能够解析、发现、载入并开放调用，没有调用任何模型。v1.0 改的是账本与维护工具，没有修改技能正文；原有覆盖条目的证据时间保持历史实测值。
 
-60 个上游 `pstack-*` 技能及两个 benny `pstack-*` 工作流均 `modelInvocable:true`、`userInvocable:true`，即 62 个 `pstack-*` 全部对模型可见；83 个候选均可被用户调用，81 个对模型可调用，两个原设计的本地 user-only 精选仍不是模型入口。全部 18 个新增上游入口与两个 benny 工作流取得非空描述和正文。这里是仓库 custom root 的真实提供器载入，不是实际新 GUI 会话已被触发。`tests/pstack-v03.test.mjs` 保存同样的 83 项断言，普通系统 Node 默认跳过，因为该 Node 不直接 import asar 内 ESM；实际探测由可读取 asar 的 DSH 运行时执行。
-
-## 可选预设的真实隔离激活
-
-运行：
+## 真实 DSH 原生预设激活
 
 ```powershell
-$env:DBSTACK_DSH_CLI='<DSH安装目录>\resources\runtime\cli\bin\dsh.cmd'
+$env:DBSTACK_DSH_CLI='<你的 DSH 启动器绝对路径>'
 node --test tests/dsh-presets.test.mjs
 ```
 
-测试自己在系统临时目录建 `DSH_HOME` 和探针 patch（不提交，结束后删除），以 `--profile web --patch <repo>/plugins/dsh-dbstack/cordis.patch.yml --patch <临时probe> --no-open --port 0` 启动真实 DSH。探针只读 `agentPresets.list()` 与 `inspectCompositions()` 后退出，不调用模型。实际退出 0，1 个用例通过（约 3.9 秒），观察到：
+2026-12-26T05:01:30.201Z 开始、05:01:34.790Z 结束；实际 **1 test，1 passed，0 failed，0 skipped**（耗时 3813.7902 ms）。真实 CLI 用临时 `DSH_HOME`、`--profile web`、显式挂入 `plugins/dsh-dbstack/cordis.patch.yml` 与只读探针，检查三个预设均被列出、名称与模块组合正确、无 broken、`leakedServices` 为空。原有的 `poteto_agent`、`comment_sicko` 委派工具仍在；Comment Sicko 模块顺序和最小工具面不变。临时目录已清理。没有调用模型或真实子 Agent；这只验证配置激活，不是编码行为评测。
 
-| 预设 id | 显示名 | order | 实际模块关键点 |
-|---|---|---:|---|
-| `dbstack` | DBStack Engineering | 40 | 有 standard 工程工具；`@deepseek-ai/dsh-tool-subagent` 共 4 个（自带两个加两个角色工具） |
-| `dbstack-poteto-agent` | Poteto Agent (dbstack) | 41 | standard 工具集，含文件工具和自带两个 subagent 工具；指令先加载精简 pstack-poteto-mode |
-| `dbstack-comment-sicko` | Comment Sicko (dbstack) | 42 | 精确 5 个模块：persona、tool-fs、tool-fs-search、skill-filesystem、tool-skill；配置文件工具 `write:false,edit:true,applyPatch:false,readImage:false` |
+## v1.0.0 隔离安装生命周期
 
-三项均 `leakedServices: []`，列出的对象没有报告 broken。这个结果是原生配置激活与模块组合证据；没有实际选中预设后向子 Agent 下发任务，也没有验证模型遵守角色指令。未把此可选 bundle 装进用户真实 profile；安装步骤与角色限制见 [原生角色预设](presets.zh-CN.md)。
+在随机全新临时 DSH home 上实际运行安装器、doctor 与卸载器，读 JSON 与状态文件，结束后确认目录在系统临时根内、删除整个验收 home：
 
-## 隔离 DSH_HOME 的 CLI 验收
-
-在系统临时目录建全新 home，实际调用 `scripts/install.mjs`、`scripts/doctor.mjs`，最后卸载并删除临时根目录。输出摘要：
-
-| 操作 | 实际结果 |
+| 步骤 | 实际结果 |
 |---|---|
-| dry-run `--json` | 退出 0；`ok:true`、`dryRun:true`、`counts.install:83`；之后 home 不存在，仍只读 |
-| 首次 install `--json` | 退出 0；`ok:true`、`changed:83`、`counts.install:83` |
-| doctor `--json` | 退出 0；`ok:true`、`checked:83`、`issues` 数量 0 |
-| 再次 install `--json` | 退出 0；`changed:0`、`counts.noop:83`；`state.json` 19764 字节，SHA-256 与逐字节内容前后相同 |
-| uninstall `--json` | 退出 0；`ok:true`、剩余技能目录 0、state 文件已移除；临时 home 删除 |
+| dry-run | `ok:true`，计划 install 83；未写入目标 |
+| 全新 install | `ok:true`，changed 83，install 83 |
+| doctor | `ok:true`，checked 83，issues 0 |
+| 第二次 install | `ok:true`，changed 0，noop 83 |
+| 状态文件 | 两次都是 19764 字节，SHA-256 相同 |
+| uninstall | `ok:true`，state 删除，剩余技能目录 0 |
 
-自动测试还逐一比对首次安装的 83 个目录与源树哈希，并覆盖冲突默认拒绝且不写入、`--force` 备份替换、卸载恢复原备份、受管旧版更新不误备份、本地修改受保护。安装副本占用的新增体积主要来自 statechart 的上游运行时代码；安装器是纯 fs 复制，不执行技能脚本。
+同时默认自动测试在独立临时 home 复核同样生命周期以及冲突／备份／恢复／受管升级／本地修改保护。未修改用户运行中 profile，也不把隔离验收说成桌面会话已重载插件。
 
-## 其他实跑
+## 上游漂移检查
 
-- `pstack-statechart/scripts/statechart.ts --help` 在系统 Node 24 退出码 2，stderr 为 `Unknown option '--help'` 并打印完整 Usage（支持 TLA+/Lean 两种入口）。于是测试只证明 launcher 可启动到打印 usage；**没有运行 TLC 或 Lean 证明**，没有验证 Java、mise、TLC、Lean 安装或成功执行。
-- 新 Node 脚本均以 `node --check`、实际运行验证；生成脚本可重复运行且不留下不期望 diff，提交前再检查。
-- 可选 bundle 是配置与 MIT 许可的 DSH 默认模板派生，无独立网络服务、凭据、后台任务或模型调用。
+2026-12-26 本轮直接查询上游观察到：
 
-## 本版本没有验证的部分
+```text
+git ls-remote https://github.com/cursor/plugins.git refs/heads/main
+3f7f415a493a0d5d42c8a178469f0146e8e7f6a1	refs/heads/main
+```
 
-- 没有 LLM 合规／质量评测或完整 pstack 行为核对；没有付费跨厂商 judge；没有真实子 Agent 被 spawn。
-- 没有真实 GUI 会话选中新预设执行任务，没有安装或修改运行中桌面 profile，也没有实测插件管理器 GUI 对这个新 bundle 的安装流程。实际验证的是隔离 DSH 激活。
-- 没有验证跨平台、其他 DSH 版本或非 asar 发行。
-- 6 个部分技能与 benny 自动化的缺口没有偷偷算完成：完整 Poteto bundle、可视化、视频制作、Cursor 式 webhook／secret／唤醒、跨会话回忆挖掘、自动模型路由、无人值守 Slack／tracker 自动化均未迁移。它们的存在是明确边界，不是本次交付全行为等价的证据。
+实际默认 `node scripts/check-upstream.mjs --json` 退出 0，状态 `current`，pinned／observed commit 相同，pinned version `0.15.51`，`source:'git-ls-remote'`，`audited:true`、`requiresReaudit:false`、`automaticChanges:false`。`--remote-head` 输入零值在回归中退出 3 并给出 `drifted`／`requiresReaudit:true`，但没有改锁或快照；坏参数退出 1，查询失败退出 2。
+
+这只描述本次观察时上游 main 指向同一 commit。未来漂移不否定这个锁定的历史发行，也不能自动升级；按 [维护说明](maintenance.zh-CN.md)另做复审与独立发布。
+
+## 未证明与明确保留的限制
+
+- 七个 partial 保持 partial：精简 `pstack-poteto-mode`，视觉路线未验证的 `pstack-ketchup`，无经验证渲染器的 `pstack-ketchup-video`，无 Cursor 唤醒／secret 通道等价的 `pstack-make-bot-ui`，无跨会话挖掘器的 `pstack-recall`，只按次建议不自动配置模型的 `pstack-setup-pstack`，以及只改了两个按需工作流的 benny 自动化包。
+- 五个上游显式外部项目不收录；没有把本地 `de-slop`、`skill-creator` 或 DSH GUI 冒充其等价能力。详见 [最终对账](reconciliation-v1.0.zh-CN.md)。
+- 未运行真实模型遵守度/质量评测、付费跨厂商 judge、真正的子 Agent 编码任务、Comment Sicko 真实代码修复、无人值守 Slack／tracker 写入、TLC/Lean 证明或外部 Java／mise 工具链、第三方视频渲染。
+- 仅在 Windows + DSH `0.4.0-alpha.1` 实测；其他系统、其他 DSH 版本和全新设备的桌面插件安装流程未有本次证据。安装到指定 home 后是否立即被运行中 DSH 发现仍由宿主重载决定。
