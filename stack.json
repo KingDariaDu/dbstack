@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "name": "dbstack",
-  "version": "0.1.0",
-  "description": "A portable DSH-native engineering stack: a provenance-preserving pstack upstream plus a curated, installable skill pack.",
+  "version": "0.2.0",
+  "description": "A portable, provenance-aware DSH-native engineering stack: curated local skills plus adapted pstack principles and core workflows, with the immutable upstream snapshot retained.",
   "license": "MIT",
   "repository": "https://github.com/KingDariaDu/dbstack",
-  "releaseChannel": "v0.1 portable foundation",
+  "releaseChannel": "v0.2 DSH-native pstack core",
   "requires": {
     "dshTested": [
       "0.4.0-alpha.1"
@@ -143,6 +143,426 @@
       "path": "skills/tidy",
       "origin": "third-party:Nagi Studio",
       "license": "MIT"
+    },
+    {
+      "name": "pstack-architect",
+      "path": "skills/pstack-architect",
+      "origin": "third-party:pstack",
+      "license": "MIT",
+      "upstreamName": "architect",
+      "upstreamPath": "upstream/pstack/skills/architect/SKILL.md",
+      "coverageId": "skill:architect",
+      "adaptation": "manual-dsh-rewrite"
+    },
+    {
+      "name": "pstack-benchmark-checklist",
+      "path": "skills/pstack-benchmark-checklist",
+      "origin": "third-party:pstack",
+      "license": "MIT",
+      "upstreamName": "benchmark-checklist",
+      "upstreamPath": "upstream/pstack/skills/benchmark-checklist/SKILL.md",
+      "coverageId": "skill:benchmark-checklist",
+      "adaptation": "manual-dsh-rewrite"
+    },
+    {
+      "name": "pstack-blast-radius",
+      "path": "skills/pstack-blast-radius",
+      "origin": "third-party:pstack",
+      "license": "MIT",
+      "upstreamName": "blast-radius",
+      "upstreamPath": "upstream/pstack/skills/blast-radius/SKILL.md",
+      "coverageId": "skill:blast-radius",
+      "adaptation": "manual-dsh-rewrite"
+    },
+    {
+      "name": "pstack-correct",
+      "path": "skills/pstack-correct",
+      "origin": "third-party:pstack",
+      "license": "MIT",
+      "upstreamName": "correct",
+      "upstreamPath": "upstream/pstack/skills/correct/SKILL.md",
+      "coverageId": "skill:correct",
+      "adaptation": "manual-dsh-rewrite"
+    },
+    {
+      "name": "pstack-figure-it-out",
+      "path": "skills/pstack-figure-it-out",
+      "origin": "third-party:pstack",
+      "license": "MIT",
+      "upstreamName": "figure-it-out",
+      "upstreamPath": "upstream/pstack/skills/figure-it-out/SKILL.md",
+      "coverageId": "skill:figure-it-out",
+      "adaptation": "manual-dsh-rewrite"
+    },
+    {
+      "name": "pstack-how",
+      "path": "skills/pstack-how",
+      "origin": "third-party:pstack",
+      "license": "MIT",
+      "upstreamName": "how",
+      "upstreamPath": "upstream/pstack/skills/how/SKILL.md",
+      "coverageId": "skill:how",
+      "adaptation": "manual-dsh-rewrite"
+    },
+    {
+      "name": "pstack-no-comments",
+      "path": "skills/pstack-no-comments",
+      "origin": "third-party:pstack",
+      "license": "MIT",
+      "upstreamName": "no-comments",
+      "upstreamPath": "upstream/pstack/skills/no-comments/SKILL.md",
+      "coverageId": "skill:no-comments",
+      "adaptation": "manual-dsh-rewrite"
+    },
+    {
+      "name": "pstack-no-prose",
+      "path": "skills/pstack-no-prose",
+      "origin": "third-party:pstack",
+      "license": "MIT",
+      "upstreamName": "no-prose",
+      "upstreamPath": "upstream/pstack/skills/no-prose/SKILL.md",
+      "coverageId": "skill:no-prose",
+      "adaptation": "manual-dsh-rewrite"
+    },
+    {
+      "name": "pstack-poteto-help",
+      "path": "skills/pstack-poteto-help",
+      "origin": "third-party:pstack",
+      "license": "MIT",
+      "upstreamName": "poteto-help",
+      "upstreamPath": "upstream/pstack/skills/poteto-help/SKILL.md",
+      "coverageId": "skill:poteto-help",
+      "adaptation": "manual-dsh-rewrite"
+    },
+    {
+      "name": "pstack-poteto-mode",
+      "path": "skills/pstack-poteto-mode",
+      "origin": "third-party:pstack",
+      "license": "MIT",
+      "upstreamName": "poteto-mode",
+      "upstreamPath": "upstream/pstack/skills/poteto-mode/SKILL.md",
+      "coverageId": "skill:poteto-mode",
+      "adaptation": "manual-dsh-rewrite"
+    },
+    {
+      "name": "pstack-principle-attack-the-premise",
+      "path": "skills/pstack-principle-attack-the-premise",
+      "origin": "third-party:pstack",
+      "license": "MIT",
+      "upstreamName": "principle-attack-the-premise",
+      "upstreamPath": "upstream/pstack/skills/principle-attack-the-premise/SKILL.md",
+      "coverageId": "skill:principle-attack-the-premise",
+      "adaptation": "upstream-derived-dsh-names"
+    },
+    {
+      "name": "pstack-principle-boundary-discipline",
+      "path": "skills/pstack-principle-boundary-discipline",
+      "origin": "third-party:pstack",
+      "license": "MIT",
+      "upstreamName": "principle-boundary-discipline",
+      "upstreamPath": "upstream/pstack/skills/principle-boundary-discipline/SKILL.md",
+      "coverageId": "skill:principle-boundary-discipline",
+      "adaptation": "upstream-derived-dsh-names"
+    },
+    {
+      "name": "pstack-principle-build-the-lever",
+      "path": "skills/pstack-principle-build-the-lever",
+      "origin": "third-party:pstack",
+      "license": "MIT",
+      "upstreamName": "principle-build-the-lever",
+      "upstreamPath": "upstream/pstack/skills/principle-build-the-lever/SKILL.md",
+      "coverageId": "skill:principle-build-the-lever",
+      "adaptation": "upstream-derived-dsh-names"
+    },
+    {
+      "name": "pstack-principle-encode-lessons-in-structure",
+      "path": "skills/pstack-principle-encode-lessons-in-structure",
+      "origin": "third-party:pstack",
+      "license": "MIT",
+      "upstreamName": "principle-encode-lessons-in-structure",
+      "upstreamPath": "upstream/pstack/skills/principle-encode-lessons-in-structure/SKILL.md",
+      "coverageId": "skill:principle-encode-lessons-in-structure",
+      "adaptation": "upstream-derived-dsh-names"
+    },
+    {
+      "name": "pstack-principle-exhaust-the-design-space",
+      "path": "skills/pstack-principle-exhaust-the-design-space",
+      "origin": "third-party:pstack",
+      "license": "MIT",
+      "upstreamName": "principle-exhaust-the-design-space",
+      "upstreamPath": "upstream/pstack/skills/principle-exhaust-the-design-space/SKILL.md",
+      "coverageId": "skill:principle-exhaust-the-design-space",
+      "adaptation": "upstream-derived-dsh-names"
+    },
+    {
+      "name": "pstack-principle-experience-first",
+      "path": "skills/pstack-principle-experience-first",
+      "origin": "third-party:pstack",
+      "license": "MIT",
+      "upstreamName": "principle-experience-first",
+      "upstreamPath": "upstream/pstack/skills/principle-experience-first/SKILL.md",
+      "coverageId": "skill:principle-experience-first",
+      "adaptation": "upstream-derived-dsh-names"
+    },
+    {
+      "name": "pstack-principle-explain-the-number",
+      "path": "skills/pstack-principle-explain-the-number",
+      "origin": "third-party:pstack",
+      "license": "MIT",
+      "upstreamName": "principle-explain-the-number",
+      "upstreamPath": "upstream/pstack/skills/principle-explain-the-number/SKILL.md",
+      "coverageId": "skill:principle-explain-the-number",
+      "adaptation": "upstream-derived-dsh-names"
+    },
+    {
+      "name": "pstack-principle-fix-root-causes",
+      "path": "skills/pstack-principle-fix-root-causes",
+      "origin": "third-party:pstack",
+      "license": "MIT",
+      "upstreamName": "principle-fix-root-causes",
+      "upstreamPath": "upstream/pstack/skills/principle-fix-root-causes/SKILL.md",
+      "coverageId": "skill:principle-fix-root-causes",
+      "adaptation": "upstream-derived-dsh-names"
+    },
+    {
+      "name": "pstack-principle-foundational-thinking",
+      "path": "skills/pstack-principle-foundational-thinking",
+      "origin": "third-party:pstack",
+      "license": "MIT",
+      "upstreamName": "principle-foundational-thinking",
+      "upstreamPath": "upstream/pstack/skills/principle-foundational-thinking/SKILL.md",
+      "coverageId": "skill:principle-foundational-thinking",
+      "adaptation": "upstream-derived-dsh-names"
+    },
+    {
+      "name": "pstack-principle-guard-the-context-window",
+      "path": "skills/pstack-principle-guard-the-context-window",
+      "origin": "third-party:pstack",
+      "license": "MIT",
+      "upstreamName": "principle-guard-the-context-window",
+      "upstreamPath": "upstream/pstack/skills/principle-guard-the-context-window/SKILL.md",
+      "coverageId": "skill:principle-guard-the-context-window",
+      "adaptation": "upstream-derived-dsh-names"
+    },
+    {
+      "name": "pstack-principle-laziness-protocol",
+      "path": "skills/pstack-principle-laziness-protocol",
+      "origin": "third-party:pstack",
+      "license": "MIT",
+      "upstreamName": "principle-laziness-protocol",
+      "upstreamPath": "upstream/pstack/skills/principle-laziness-protocol/SKILL.md",
+      "coverageId": "skill:principle-laziness-protocol",
+      "adaptation": "upstream-derived-dsh-names"
+    },
+    {
+      "name": "pstack-principle-make-operations-idempotent",
+      "path": "skills/pstack-principle-make-operations-idempotent",
+      "origin": "third-party:pstack",
+      "license": "MIT",
+      "upstreamName": "principle-make-operations-idempotent",
+      "upstreamPath": "upstream/pstack/skills/principle-make-operations-idempotent/SKILL.md",
+      "coverageId": "skill:principle-make-operations-idempotent",
+      "adaptation": "upstream-derived-dsh-names"
+    },
+    {
+      "name": "pstack-principle-migrate-callers-then-delete-legacy-apis",
+      "path": "skills/pstack-principle-migrate-callers-then-delete-legacy-apis",
+      "origin": "third-party:pstack",
+      "license": "MIT",
+      "upstreamName": "principle-migrate-callers-then-delete-legacy-apis",
+      "upstreamPath": "upstream/pstack/skills/principle-migrate-callers-then-delete-legacy-apis/SKILL.md",
+      "coverageId": "skill:principle-migrate-callers-then-delete-legacy-apis",
+      "adaptation": "upstream-derived-dsh-names"
+    },
+    {
+      "name": "pstack-principle-minimize-reader-load",
+      "path": "skills/pstack-principle-minimize-reader-load",
+      "origin": "third-party:pstack",
+      "license": "MIT",
+      "upstreamName": "principle-minimize-reader-load",
+      "upstreamPath": "upstream/pstack/skills/principle-minimize-reader-load/SKILL.md",
+      "coverageId": "skill:principle-minimize-reader-load",
+      "adaptation": "upstream-derived-dsh-names"
+    },
+    {
+      "name": "pstack-principle-model-the-domain",
+      "path": "skills/pstack-principle-model-the-domain",
+      "origin": "third-party:pstack",
+      "license": "MIT",
+      "upstreamName": "principle-model-the-domain",
+      "upstreamPath": "upstream/pstack/skills/principle-model-the-domain/SKILL.md",
+      "coverageId": "skill:principle-model-the-domain",
+      "adaptation": "upstream-derived-dsh-names"
+    },
+    {
+      "name": "pstack-principle-never-block-on-the-human",
+      "path": "skills/pstack-principle-never-block-on-the-human",
+      "origin": "third-party:pstack",
+      "license": "MIT",
+      "upstreamName": "principle-never-block-on-the-human",
+      "upstreamPath": "upstream/pstack/skills/principle-never-block-on-the-human/SKILL.md",
+      "coverageId": "skill:principle-never-block-on-the-human",
+      "adaptation": "upstream-derived-dsh-names"
+    },
+    {
+      "name": "pstack-principle-outcome-oriented-execution",
+      "path": "skills/pstack-principle-outcome-oriented-execution",
+      "origin": "third-party:pstack",
+      "license": "MIT",
+      "upstreamName": "principle-outcome-oriented-execution",
+      "upstreamPath": "upstream/pstack/skills/principle-outcome-oriented-execution/SKILL.md",
+      "coverageId": "skill:principle-outcome-oriented-execution",
+      "adaptation": "upstream-derived-dsh-names"
+    },
+    {
+      "name": "pstack-principle-prove-it-works",
+      "path": "skills/pstack-principle-prove-it-works",
+      "origin": "third-party:pstack",
+      "license": "MIT",
+      "upstreamName": "principle-prove-it-works",
+      "upstreamPath": "upstream/pstack/skills/principle-prove-it-works/SKILL.md",
+      "coverageId": "skill:principle-prove-it-works",
+      "adaptation": "upstream-derived-dsh-names"
+    },
+    {
+      "name": "pstack-principle-redesign-from-first-principles",
+      "path": "skills/pstack-principle-redesign-from-first-principles",
+      "origin": "third-party:pstack",
+      "license": "MIT",
+      "upstreamName": "principle-redesign-from-first-principles",
+      "upstreamPath": "upstream/pstack/skills/principle-redesign-from-first-principles/SKILL.md",
+      "coverageId": "skill:principle-redesign-from-first-principles",
+      "adaptation": "upstream-derived-dsh-names"
+    },
+    {
+      "name": "pstack-principle-separate-before-serializing-shared-state",
+      "path": "skills/pstack-principle-separate-before-serializing-shared-state",
+      "origin": "third-party:pstack",
+      "license": "MIT",
+      "upstreamName": "principle-separate-before-serializing-shared-state",
+      "upstreamPath": "upstream/pstack/skills/principle-separate-before-serializing-shared-state/SKILL.md",
+      "coverageId": "skill:principle-separate-before-serializing-shared-state",
+      "adaptation": "upstream-derived-dsh-names"
+    },
+    {
+      "name": "pstack-principle-sequence-verifiable-units",
+      "path": "skills/pstack-principle-sequence-verifiable-units",
+      "origin": "third-party:pstack",
+      "license": "MIT",
+      "upstreamName": "principle-sequence-verifiable-units",
+      "upstreamPath": "upstream/pstack/skills/principle-sequence-verifiable-units/SKILL.md",
+      "coverageId": "skill:principle-sequence-verifiable-units",
+      "adaptation": "upstream-derived-dsh-names"
+    },
+    {
+      "name": "pstack-principle-subtract-before-you-add",
+      "path": "skills/pstack-principle-subtract-before-you-add",
+      "origin": "third-party:pstack",
+      "license": "MIT",
+      "upstreamName": "principle-subtract-before-you-add",
+      "upstreamPath": "upstream/pstack/skills/principle-subtract-before-you-add/SKILL.md",
+      "coverageId": "skill:principle-subtract-before-you-add",
+      "adaptation": "upstream-derived-dsh-names"
+    },
+    {
+      "name": "pstack-principle-test-behavior-not-implementation",
+      "path": "skills/pstack-principle-test-behavior-not-implementation",
+      "origin": "third-party:pstack",
+      "license": "MIT",
+      "upstreamName": "principle-test-behavior-not-implementation",
+      "upstreamPath": "upstream/pstack/skills/principle-test-behavior-not-implementation/SKILL.md",
+      "coverageId": "skill:principle-test-behavior-not-implementation",
+      "adaptation": "upstream-derived-dsh-names"
+    },
+    {
+      "name": "pstack-principle-type-system-discipline",
+      "path": "skills/pstack-principle-type-system-discipline",
+      "origin": "third-party:pstack",
+      "license": "MIT",
+      "upstreamName": "principle-type-system-discipline",
+      "upstreamPath": "upstream/pstack/skills/principle-type-system-discipline/SKILL.md",
+      "coverageId": "skill:principle-type-system-discipline",
+      "adaptation": "upstream-derived-dsh-names"
+    },
+    {
+      "name": "pstack-reflect",
+      "path": "skills/pstack-reflect",
+      "origin": "third-party:pstack",
+      "license": "MIT",
+      "upstreamName": "reflect",
+      "upstreamPath": "upstream/pstack/skills/reflect/SKILL.md",
+      "coverageId": "skill:reflect",
+      "adaptation": "manual-dsh-rewrite"
+    },
+    {
+      "name": "pstack-sharpen",
+      "path": "skills/pstack-sharpen",
+      "origin": "third-party:pstack",
+      "license": "MIT",
+      "upstreamName": "sharpen",
+      "upstreamPath": "upstream/pstack/skills/sharpen/SKILL.md",
+      "coverageId": "skill:sharpen",
+      "adaptation": "upstream-derived-dsh-names"
+    },
+    {
+      "name": "pstack-show-me-your-work",
+      "path": "skills/pstack-show-me-your-work",
+      "origin": "third-party:pstack",
+      "license": "MIT",
+      "upstreamName": "show-me-your-work",
+      "upstreamPath": "upstream/pstack/skills/show-me-your-work/SKILL.md",
+      "coverageId": "skill:show-me-your-work",
+      "adaptation": "manual-dsh-rewrite"
+    },
+    {
+      "name": "pstack-tdd",
+      "path": "skills/pstack-tdd",
+      "origin": "third-party:pstack",
+      "license": "MIT",
+      "upstreamName": "tdd",
+      "upstreamPath": "upstream/pstack/skills/tdd/SKILL.md",
+      "coverageId": "skill:tdd",
+      "adaptation": "upstream-derived-dsh-names"
+    },
+    {
+      "name": "pstack-technical-writing",
+      "path": "skills/pstack-technical-writing",
+      "origin": "third-party:pstack",
+      "license": "MIT",
+      "upstreamName": "technical-writing",
+      "upstreamPath": "upstream/pstack/skills/technical-writing/SKILL.md",
+      "coverageId": "skill:technical-writing",
+      "adaptation": "upstream-derived-dsh-names"
+    },
+    {
+      "name": "pstack-typescript-best-practices",
+      "path": "skills/pstack-typescript-best-practices",
+      "origin": "third-party:pstack",
+      "license": "MIT",
+      "upstreamName": "typescript-best-practices",
+      "upstreamPath": "upstream/pstack/skills/typescript-best-practices/SKILL.md",
+      "coverageId": "skill:typescript-best-practices",
+      "adaptation": "upstream-derived-dsh-names"
+    },
+    {
+      "name": "pstack-unslop",
+      "path": "skills/pstack-unslop",
+      "origin": "third-party:pstack",
+      "license": "MIT",
+      "upstreamName": "unslop",
+      "upstreamPath": "upstream/pstack/skills/unslop/SKILL.md",
+      "coverageId": "skill:unslop",
+      "adaptation": "upstream-derived-dsh-names"
+    },
+    {
+      "name": "pstack-why",
+      "path": "skills/pstack-why",
+      "origin": "third-party:pstack",
+      "license": "MIT",
+      "upstreamName": "why",
+      "upstreamPath": "upstream/pstack/skills/why/SKILL.md",
+      "coverageId": "skill:why",
+      "adaptation": "upstream-derived-dsh-names"
     }
   ],
   "plugins": [
@@ -157,7 +577,7 @@
   "coverage": "coverage.json",
   "maturity": {
     "localSkills": "curated source pack",
-    "pstackAdaptation": "not started; see coverage.json",
+    "pstackAdaptation": "v0.2: 41 adapted entrypoints verified for DSH discovery/load; pstack-poteto-mode partial; later playbooks/roles/packs remain planned. See coverage.json",
     "pluginInstallation": "manual; plugin_manager/CLI",
     "platform": "Windows verified only for DSH 0.4.0-alpha.1"
   }

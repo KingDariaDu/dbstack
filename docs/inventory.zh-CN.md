@@ -1,4 +1,6 @@
-# 本地资产去向（v0.1.0）
+# 本地资产去向（v0.1.0 审计基线）
+
+> v0.2.0 没有改变这 21 个本地精选成品或 3 个排除决定；新增的 42 个 pstack 适配是独立的 `pstack-*` 层，来源是锁定上游而非本机资产，逐项见 [stack.json](../stack.json) 与 [coverage.json](../coverage.json)。以下保留 v0.1.0 的审计说明。
 
 审计对象是制作版本时本机的 `~/.dsh/skills`，共 24 个单层目录。逐项溯源、许可证、哈希与处理理由在 [local-assets.json](../inventory/local-assets.json)；可安装白名单在 [stack.json](../stack.json)。
 

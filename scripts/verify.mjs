@@ -45,14 +45,41 @@ async function main() {
   for (const name of agents) check(byId.has(`agent:${name}`), `coverage missing upstream agent ${name}`);
   check(byId.has('automation:benny'), 'coverage missing benny automation pack');
   check(coverage.summary.upstreamSkills === upstreamSkills.length && coverage.summary.agents === agents.length, 'coverage totals differ from upstream');
-  check(coverage.summary.adaptedAndVerified === 0, 'v0.1 must not claim adapted or verified pstack behavior');
+  const verified = coverage.items.filter((item) => item.status === 'verified');
+  const partial = coverage.items.filter((item) => item.status === 'partial-adaptation');
+  const adapted = coverage.items.filter((item) => item.adaptedPath);
+  check(Array.isArray(coverage.summary.statusVocabulary), 'coverage status vocabulary missing');
   for (const item of coverage.items) {
-    if (item.status === 'verified') check(Array.isArray(item.verification) && item.verification.length > 0, `${item.id}: verified without evidence`);
+    check(coverage.summary.statusVocabulary.includes(item.status), `${item.id}: unknown coverage status ${item.status}`);
+    if (['verified', 'partial-adaptation'].includes(item.status)) {
+      check(item.status !== 'verified' || Array.isArray(item.verification) && item.verification.length > 0, `${item.id}: verified without evidence`);
+      for (const evidence of item.verification || []) {
+        check(evidence.kind && evidence.test && evidence.runtime && evidence.observedAt && evidence.result, `${item.id}: incomplete verification evidence`);
+        check(Number.isFinite(Date.parse(evidence.observedAt)), `${item.id}: invalid evidence timestamp`);
+        check(await pathExists(path.join(REPO_ROOT, evidence.test || 'missing')), `${item.id}: evidence test file missing`);
+      }
+      const skill = manifest.skills.find((entry) => entry.coverageId === item.id);
+      check(skill && skill.name === item.adaptedName && skill.path === item.adaptedPath, `${item.id}: adapted skill missing from manifest`);
+      check(item.disposition && /dsh-native/.test(item.disposition), `${item.id}: adaptation disposition missing`);
+    }
+    if (item.status === 'partial-adaptation') check(item.residual && item.residual.length > 80, `${item.id}: partial adaptation needs an explicit residual`);
     check(!/^v0\.1/.test(item.plannedRelease || ''), `${item.id}: pstack adaptation incorrectly scheduled in v0.1`);
   }
+  for (const skill of manifest.skills.filter((entry) => entry.origin === 'third-party:pstack')) {
+    check(skill.coverageId && skill.upstreamName && skill.upstreamPath === `upstream/pstack/skills/${skill.upstreamName}/SKILL.md`, `${skill.name}: missing pstack provenance`);
+    check(['manual-dsh-rewrite', 'upstream-derived-dsh-names'].includes(skill.adaptation), `${skill.name}: missing adaptation method`);
+    const item = coverage.items.find((entry) => entry.id === skill.coverageId);
+    check(item && item.adaptedPath === skill.path && item.adaptedName === skill.name, `${skill.name}: coverage pointer mismatch`);
+  }
+  const scheduled = coverage.items.filter((item) => item.plannedRelease === 'v0.2');
+  check(scheduled.length === 42 && scheduled.every((item) => ['verified', 'partial-adaptation'].includes(item.status)), 'v0.2 coverage is incomplete');
+  check(coverage.summary.adaptedAndVerified === verified.length && coverage.summary.verifiedAdaptations === verified.length, 'verified coverage summary differs from items');
+  check(coverage.summary.partiallyAdapted === partial.length && coverage.summary.adaptedEntryPoints === adapted.length, 'partial coverage summary differs from items');
+  check(verified.length + partial.length === adapted.length, 'adapted coverage status counts differ');
   const inventory = await readJson(path.join(REPO_ROOT, 'inventory', 'local-assets.json'));
+  const localSkills = manifest.skills.filter((skill) => skill.origin !== 'third-party:pstack');
   check(inventory.count === 24 && inventory.assets.length === 24, 'local asset inventory must account for 24 skills');
-  check(inventory.assets.filter((a) => a.bundled).length === manifest.skills.length, 'bundled inventory count differs from manifest');
+  check(inventory.assets.filter((a) => a.bundled).length === localSkills.length, 'bundled inventory count differs from curated manifest entries');
   for (const a of inventory.assets) {
     if (a.bundled) check(manifest.skills.some((s) => s.name === a.name), `${a.name}: bundled asset missing from manifest`);
     else check(!manifest.skills.some((s) => s.name === a.name), `${a.name}: excluded asset leaked into manifest`);
@@ -70,6 +97,6 @@ async function main() {
     check(!hit, `possible private data in ${path.relative(REPO_ROOT, file)}: ${hit?.[0]}`);
   }
   if (problems.length) { console.error(`dbstack verify: ${problems.length} problem(s)`); for (const p of problems) console.error(`  - ${p}`); process.exitCode = 1; return; }
-  console.log(`dbstack verify OK: ${manifest.version}; ${manifest.skills.length} skills; upstream ${lock.pluginVersion} locked at ${lock.commit.slice(0, 12)} (${actual.files} files); coverage ${coverage.items.length} items, ${coverage.summary.adaptedAndVerified} verified adaptations; inventory ${inventory.count} local assets with ${inventory.excluded} exclusions.`);
+  console.log(`dbstack verify OK: ${manifest.version}; ${manifest.skills.length} skills; upstream ${lock.pluginVersion} locked at ${lock.commit.slice(0, 12)} (${actual.files} files); coverage ${coverage.items.length} items, ${coverage.summary.adaptedAndVerified} verified adaptations, ${coverage.summary.partiallyAdapted} partial; inventory ${inventory.count} local assets with ${inventory.excluded} exclusions.`);
 }
 main().catch((e) => { console.error(`dbstack verify: ${e.message}`); process.exitCode = 1; });

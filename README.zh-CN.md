@@ -1,82 +1,47 @@
 # dbstack
 
-**一套可迁移的 DSH 原生工程栈。** 它以 [cursor/plugins 的 pstack](https://github.com/cursor/plugins/tree/main/pstack) 为工程方法论上游，保留完整来源，再把可携带的工程能力和 DSH 扩展逐版本落地。
+**一套可迁移、对 DSH 原生友好的工程栈。** 工程方法论上游是 [cursor/plugins 中的 pstack](https://github.com/cursor/plugins/tree/main/pstack)。dbstack 保留不可变的上游快照和逐项来源，把经过整理的本地技能与 DSH 适配分层、分版本发布。
 
-> 当前版本 **v0.1.0「可携带基座」**：有合规整理的 21 个本地工程技能、可回滚的安装与诊断工具，以及原封不动的 pstack 来源与覆盖账本。**v0.1.0 还没有把 pstack 技能改写成 DSH 行为，也不声称已完成融合。**
+> **当前 v0.2.0「pstack 的 DSH 原生内核」**：安装清单为 **63 个技能**，即 21 个本地精选技能加 **42 个 `pstack-` 前缀的 pstack 适配**。本机 DSH 的文件系统技能提供器实际发现并载入了全部 63 个；42 个 pstack 适配均可被模型调用。**其中 41 个在“发现与载入”这个边界上验证通过，`pstack-poteto-mode` 明确是部分适配。** 这不是模型行为合规评测，也不表示原版 Poteto 的完整工具包已经运行。
 
-## v0.1.0 实际交付
-
-| 组件 | 当前状态 |
-|---|---|
-| 本地技能包 | 24 个用户技能审计后，携带 21 个；3 个未满足再分发或隐私边界而保留外部／私人 |
-| pstack 上游 | `cursor/plugins` commit `3f7f415a493a` 的 `pstack` v0.15.51，MIT，643 个文件完整快照 |
-| 覆盖账本 | 60 个 upstream 技能（24 条原则）、2 个 agent、1 个自动化包、5 个显式外部引用、5 组参考资料，共 73 项；已验证适配 **0** |
-| 安装器 | 仅 Node：dry-run、冲突拒绝、`--force` 先备份、幂等、受管升级、失败回滚、只卸载受管副本 |
-| 诊断 | 检查 21 个技能是否缺失、过期、被本地修改或内容一致 |
-| 校验 | 许可证、上游哈希、覆盖完整性、私人信息扫描与临时 DSH_HOME 集成测试 |
-| 伴侣插件 | [dsh-persistent-mode v0.7.0](https://github.com/KingDariaDu/dsh-persistent-mode)，独立仓库发布；v0.1 安装器不自动装插件 |
+[English](README.md) · [逐项覆盖账本](docs/coverage.zh-CN.md) · [v0.2.0 验收](docs/verification.zh-CN.md) · [v0.1.0 验收存档](docs/verification-v0.1.0.zh-CN.md)
 
 ## 新设备快速开始
 
-要求：已安装 DSH，当前实测版本 `0.4.0-alpha.1`；Node.js `>=20`；无需安装 npm 依赖。
+需要 Node.js 20 或更新版本。当前只在 Windows 与 DSH `0.4.0-alpha.1` 实测，无需 npm install。
 
 ```powershell
-git clone https://github.com/KingDariaDu/dbstack.git
+git clone --branch v0.2.0 --depth 1 https://github.com/KingDariaDu/dbstack.git
 cd dbstack
 node scripts/verify.mjs
-node scripts/install.mjs --dry-run
-node scripts/install.mjs
-node scripts/doctor.mjs
+node scripts/install.mjs --home D:\temp\dsh-dbstack --dry-run
+node scripts/install.mjs --home D:\temp\dsh-dbstack
+node scripts/doctor.mjs --home D:\temp\dsh-dbstack --json
 ```
 
-默认目标 `$env:DSH_HOME`（未设置时为 `~/.dsh`）。也可显式指定隔离目录：
+省略 `--home` 时目标是 `$env:DSH_HOME` 或 `~/.dsh`。安装器只写选定 home 下的 `skills/<名称>/`、`dbstack/state.json` 以及备份和事务目录；不改 DSH profile、插件清单、账号、凭据、会话、缓存或 `upstream/` 原始快照。安装到磁盘不等于已运行的 DSH 进程已经重新加载技能发现结果，按你的 DSH 环境刷新或重启后在真实会话里确认。
 
-```powershell
-node scripts/install.mjs --home D:\temp\dsh-test
-node scripts/doctor.mjs --home D:\temp\dsh-test --json
-```
+已有同名同内容且未受管的技能会原样保留。同名不同内容默认拒绝且不写目标；`--force` 先备份再替换，`--uninstall` 可恢复原备份。受管技能的本地修改默认保留。详见 `node scripts/install.mjs --help`。
 
-安装器只在目标下写：
+## v0.2.0 交付内容
 
-- `skills/<名称>/`：仅复制清单中的技能，保持 DSH 单层技能目录约定。
-- `dbstack/state.json`：受管技能哈希与已记录备份。
-- `dbstack/backups/`、`dbstack/transactions/`：冲突备份与当前事务暂存。
+| 组件 | 当前事实 |
+|---|---|
+| 本地精选包 | 仍是 v0.1 审计后的 21 个，不替换原 `architect`、`sharpen`、`tdd` |
+| pstack 适配 | 24 条原则 + 18 个核心入口，全部用 `pstack-<上游名>` 命名；12 个依赖 Cursor 工具的技能手工改写为 DSH 版本，30 个由上游正文改造并重写引用 |
+| 模型可见 | 42 个适配的 `disable-model-invocation` 已移除；真实提供器载入结果为 `modelInvocable: true`、`userInvocable: true`。本地 21 个中仍有 2 个是原设计的仅用户调用 |
+| DSH 实测 | 安装的 `dsh-skill-filesystem` 在仓库根发现 63 个候选，取得全部 63 个正文；没有把静态校验冒充运行测试 |
+| 明确部分 | `pstack-poteto-mode` 是精简的 DSH 工作方式，不是原版 45 文件完整包；19 个 playbook、worker／complaint 助手和 Bun／GitHub watch-pr 自动化尚未移植 |
+| 缺口透明 | `pstack-no-comments` 不再假装有 Comment Sicko；`pstack-show-me-your-work` 用有测试的跨平台 Node 日志助手替代 Bash 脚本，审计只读当前授权会话，不自动强求跨厂商模型 |
+| 上游 | commit `3f7f415a493a` 的 pstack v0.15.51，643 文件，MIT，逐字节不变；只作溯源，不作为可调用技能安装 |
+| 剩余路线 | 其余 18 个上游技能、2 个角色和 benny 自动化等价物仍在后续版本；账本还没有把它们记成已适配 |
+| 安装与诊断 | 在独立临时 home 实跑：全新安装 63、doctor 63 项正常、二次安装 `changed:0` 且状态文件逐字节相同、卸载移除受管项；升级与修改保护另有自动测试 |
+| 伴侣插件 | [dsh-persistent-mode v0.7.0](https://github.com/KingDariaDu/dsh-persistent-mode) 独立仓库、独立发布；dbstack 仅引用，不自动安装 |
 
-它**不会**改 `package.json`、`cordis.patch.yml`、模型账号、凭据、会话或缓存。
+“验证”在本版特指适配文件通过来源、许可证与结构校验，并被实际 DSH 提供器发现、载入且开放模型调用；不表示我们用 LLM 评测证明每条方法都会提升结果。逐项状态、证据与缺口以 `coverage.json` 为准，详见 [覆盖说明](docs/coverage.zh-CN.md) 和 [验收记录](docs/verification.zh-CN.md)。
 
-### 冲突与本地修改
+## 为什么不搬整个 `.dsh`
 
-目标中已有同名但内容不同的技能时，默认拒绝覆盖，不改任何文件。检查后若确实要用 dbstack 版本，可先备份再替换：
+个人目录里有账号、凭据、cookies、会话、缓存、私人规则和机器例外。公开仓库只收可审阅的工程能力；新设备自行登录和授权，不复制身份或付费权限。第三方技能保留原许可，见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。dbstack 自写部分为 MIT。
 
-```powershell
-node scripts/install.mjs --dry-run
-node scripts/install.mjs --force
-node scripts/install.mjs --uninstall --dry-run
-```
-
-`--force` 会把冲突项备份到 `$DSH_HOME/dbstack/backups/`；`--uninstall` 只删 dbstack 安装且未被本地改动的副本，并恢复记录的原始备份。被本地修改的技能默认保留，除非卸载时同样明确使用 `--force`。
-
-## 为什么不直接复制整个 `.dsh`
-
-个人配置里有凭据引用、会话、缓存、账号规则和机器例外。它们不能作为公开默认，也不能安全地跨设备搬运。dbstack 只发布可审阅的工程能力；登录、API 凭据、个人偏好和机器特例各自在新设备配置。
-
-完整审计见 [本地资产清单](inventory/local-assets.json) 与 [许可证说明](THIRD_PARTY_NOTICES.md)。
-
-## pstack 融合路线
-
-`upstream/pstack/` 是只读来源快照，不参与技能发现。后续 DSH 适配会放在其外，逐项映射命令、工具、子代理、模型分工和自动化为 DSH 的真实能力；不会把 Cursor 专用说明复制后冒充可用。
-
-- **v0.1 可携带基座**：本版本。上游锁定、覆盖账本、合规技能包、安装／诊断、持续模式插件独立发布。
-- **v0.2 工程方法核心**：`poteto-mode`、24 条原则与核心工作流改写成 DSH 原生技能并验证。
-- **v0.3 协作与自动化**：角色、并行工作、验证工作流及 benny 的 DSH 等价实现。
-- **v1.0 完整融合**：对锁定上游版本所有项目有去向、已适配项有实测、缺口有证据。上游继续更新时重新审计，不把一次复制说成永久完成。
-
-每项当前状态、计划版本、验证证据在 [coverage.json](coverage.json)；人类阅读见 [覆盖说明](docs/coverage.zh-CN.md)。
-
-## 版本与许可证
-
-每个版本单独提交、打标签、发布 Release 并推送；变更见 [CHANGELOG.md](CHANGELOG.md)。
-
-dbstack 自写部分为 MIT。第三方技能保留各自许可证与署名：MIT 的作品保留其 LICENSE；Apache-2.0 的作品保留 LICENSE/NOTICE。上游 pstack 为 MIT，Copyright (c) 2026 Lauren Tan。详见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
-
-反馈与问题：[GitHub Issues](https://github.com/KingDariaDu/dbstack/issues)。
+每个版本单独提交、标签、Release 和推送。v0.3 及以后仍是计划，不在本版本冒充已交付。[CHANGELOG.md](CHANGELOG.md) 记录实际变化；[Issues](https://github.com/KingDariaDu/dbstack/issues) 欢迎反馈。

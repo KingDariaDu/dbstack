@@ -10,23 +10,41 @@
     "automationPacks": 1,
     "explicitExternalReferences": 5,
     "referenceGroups": 5,
-    "adaptedAndVerified": 0,
+    "adaptedAndVerified": 41,
     "statusVocabulary": [
       "captured-not-adapted",
       "adapted-untested",
       "verified",
-      "blocked-with-reason"
-    ]
+      "blocked-with-reason",
+      "partial-adaptation",
+      "needs-dsh-capability-review"
+    ],
+    "verifiedAdaptations": 41,
+    "partiallyAdapted": 1,
+    "adaptedEntryPoints": 42,
+    "verificationMeaning": "Verified means the adapted skill is present in source and was discovered and loaded by the installed DSH filesystem provider with model invocation enabled. It is not a model-compliance evaluation."
   },
   "items": [
     {
       "id": "skill:architect",
       "kind": "skill",
       "upstreamPath": "upstream/pstack/skills/architect/SKILL.md",
-      "disposition": "planned-adaptation",
-      "status": "captured-not-adapted",
+      "disposition": "adapted-dsh-native-entrypoint",
+      "status": "verified",
       "plannedRelease": "v0.2",
-      "verification": []
+      "verification": [
+        {
+          "kind": "dsh-filesystem-discovery",
+          "release": "v0.2.0",
+          "test": "tests/pstack-v02.test.mjs",
+          "runtime": "DSH 0.4.0-alpha.1 / Windows",
+          "observedAt": "2026-12-26T04:05:06.645Z",
+          "result": "all 63 skills discovered and loaded; every pstack adaptation has invocation.modelInvocable=true and invocation.userInvocable=true"
+        }
+      ],
+      "adaptedPath": "skills/pstack-architect",
+      "adaptedName": "pstack-architect",
+      "adaptation": "manual-dsh-rewrite"
     },
     {
       "id": "skill:arena",
@@ -50,19 +68,43 @@
       "id": "skill:benchmark-checklist",
       "kind": "skill",
       "upstreamPath": "upstream/pstack/skills/benchmark-checklist/SKILL.md",
-      "disposition": "planned-adaptation",
-      "status": "captured-not-adapted",
+      "disposition": "adapted-dsh-native-entrypoint",
+      "status": "verified",
       "plannedRelease": "v0.2",
-      "verification": []
+      "verification": [
+        {
+          "kind": "dsh-filesystem-discovery",
+          "release": "v0.2.0",
+          "test": "tests/pstack-v02.test.mjs",
+          "runtime": "DSH 0.4.0-alpha.1 / Windows",
+          "observedAt": "2026-12-26T04:05:06.645Z",
+          "result": "all 63 skills discovered and loaded; every pstack adaptation has invocation.modelInvocable=true and invocation.userInvocable=true"
+        }
+      ],
+      "adaptedPath": "skills/pstack-benchmark-checklist",
+      "adaptedName": "pstack-benchmark-checklist",
+      "adaptation": "manual-dsh-rewrite"
     },
     {
       "id": "skill:blast-radius",
       "kind": "skill",
       "upstreamPath": "upstream/pstack/skills/blast-radius/SKILL.md",
-      "disposition": "planned-adaptation",
-      "status": "captured-not-adapted",
+      "disposition": "adapted-dsh-native-entrypoint",
+      "status": "verified",
       "plannedRelease": "v0.2",
-      "verification": []
+      "verification": [
+        {
+          "kind": "dsh-filesystem-discovery",
+          "release": "v0.2.0",
+          "test": "tests/pstack-v02.test.mjs",
+          "runtime": "DSH 0.4.0-alpha.1 / Windows",
+          "observedAt": "2026-12-26T04:05:06.645Z",
+          "result": "all 63 skills discovered and loaded; every pstack adaptation has invocation.modelInvocable=true and invocation.userInvocable=true"
+        }
+      ],
+      "adaptedPath": "skills/pstack-blast-radius",
+      "adaptedName": "pstack-blast-radius",
+      "adaptation": "manual-dsh-rewrite"
     },
     {
       "id": "skill:bro",
@@ -77,10 +119,22 @@
       "id": "skill:correct",
       "kind": "skill",
       "upstreamPath": "upstream/pstack/skills/correct/SKILL.md",
-      "disposition": "planned-adaptation",
-      "status": "captured-not-adapted",
+      "disposition": "adapted-dsh-native-entrypoint",
+      "status": "verified",
       "plannedRelease": "v0.2",
-      "verification": []
+      "verification": [
+        {
+          "kind": "dsh-filesystem-discovery",
+          "release": "v0.2.0",
+          "test": "tests/pstack-v02.test.mjs",
+          "runtime": "DSH 0.4.0-alpha.1 / Windows",
+          "observedAt": "2026-12-26T04:05:06.645Z",
+          "result": "all 63 skills discovered and loaded; every pstack adaptation has invocation.modelInvocable=true and invocation.userInvocable=true"
+        }
+      ],
+      "adaptedPath": "skills/pstack-correct",
+      "adaptedName": "pstack-correct",
+      "adaptation": "manual-dsh-rewrite"
     },
     {
       "id": "skill:create-formal-verification-skill",
@@ -104,19 +158,43 @@
       "id": "skill:figure-it-out",
       "kind": "skill",
       "upstreamPath": "upstream/pstack/skills/figure-it-out/SKILL.md",
-      "disposition": "planned-adaptation",
-      "status": "captured-not-adapted",
+      "disposition": "adapted-dsh-native-entrypoint",
+      "status": "verified",
       "plannedRelease": "v0.2",
-      "verification": []
+      "verification": [
+        {
+          "kind": "dsh-filesystem-discovery",
+          "release": "v0.2.0",
+          "test": "tests/pstack-v02.test.mjs",
+          "runtime": "DSH 0.4.0-alpha.1 / Windows",
+          "observedAt": "2026-12-26T04:05:06.645Z",
+          "result": "all 63 skills discovered and loaded; every pstack adaptation has invocation.modelInvocable=true and invocation.userInvocable=true"
+        }
+      ],
+      "adaptedPath": "skills/pstack-figure-it-out",
+      "adaptedName": "pstack-figure-it-out",
+      "adaptation": "manual-dsh-rewrite"
     },
     {
       "id": "skill:how",
       "kind": "skill",
       "upstreamPath": "upstream/pstack/skills/how/SKILL.md",
-      "disposition": "planned-adaptation",
-      "status": "captured-not-adapted",
+      "disposition": "adapted-dsh-native-entrypoint",
+      "status": "verified",
       "plannedRelease": "v0.2",
-      "verification": []
+      "verification": [
+        {
+          "kind": "dsh-filesystem-discovery",
+          "release": "v0.2.0",
+          "test": "tests/pstack-v02.test.mjs",
+          "runtime": "DSH 0.4.0-alpha.1 / Windows",
+          "observedAt": "2026-12-26T04:05:06.645Z",
+          "result": "all 63 skills discovered and loaded; every pstack adaptation has invocation.modelInvocable=true and invocation.userInvocable=true"
+        }
+      ],
+      "adaptedPath": "skills/pstack-how",
+      "adaptedName": "pstack-how",
+      "adaptation": "manual-dsh-rewrite"
     },
     {
       "id": "skill:in-your-own-words",
@@ -185,253 +263,590 @@
       "id": "skill:no-comments",
       "kind": "skill",
       "upstreamPath": "upstream/pstack/skills/no-comments/SKILL.md",
-      "disposition": "planned-adaptation",
-      "status": "captured-not-adapted",
+      "disposition": "adapted-dsh-native-entrypoint",
+      "status": "verified",
       "plannedRelease": "v0.2",
-      "verification": []
+      "verification": [
+        {
+          "kind": "dsh-filesystem-discovery",
+          "release": "v0.2.0",
+          "test": "tests/pstack-v02.test.mjs",
+          "runtime": "DSH 0.4.0-alpha.1 / Windows",
+          "observedAt": "2026-12-26T04:05:06.645Z",
+          "result": "all 63 skills discovered and loaded; every pstack adaptation has invocation.modelInvocable=true and invocation.userInvocable=true"
+        }
+      ],
+      "adaptedPath": "skills/pstack-no-comments",
+      "adaptedName": "pstack-no-comments",
+      "adaptation": "manual-dsh-rewrite"
     },
     {
       "id": "skill:no-prose",
       "kind": "skill",
       "upstreamPath": "upstream/pstack/skills/no-prose/SKILL.md",
-      "disposition": "planned-adaptation",
-      "status": "captured-not-adapted",
+      "disposition": "adapted-dsh-native-entrypoint",
+      "status": "verified",
       "plannedRelease": "v0.2",
-      "verification": []
+      "verification": [
+        {
+          "kind": "dsh-filesystem-discovery",
+          "release": "v0.2.0",
+          "test": "tests/pstack-v02.test.mjs",
+          "runtime": "DSH 0.4.0-alpha.1 / Windows",
+          "observedAt": "2026-12-26T04:05:06.645Z",
+          "result": "all 63 skills discovered and loaded; every pstack adaptation has invocation.modelInvocable=true and invocation.userInvocable=true"
+        }
+      ],
+      "adaptedPath": "skills/pstack-no-prose",
+      "adaptedName": "pstack-no-prose",
+      "adaptation": "manual-dsh-rewrite"
     },
     {
       "id": "skill:poteto-help",
       "kind": "skill",
       "upstreamPath": "upstream/pstack/skills/poteto-help/SKILL.md",
-      "disposition": "planned-adaptation",
-      "status": "captured-not-adapted",
+      "disposition": "adapted-dsh-native-entrypoint",
+      "status": "verified",
       "plannedRelease": "v0.2",
-      "verification": []
+      "verification": [
+        {
+          "kind": "dsh-filesystem-discovery",
+          "release": "v0.2.0",
+          "test": "tests/pstack-v02.test.mjs",
+          "runtime": "DSH 0.4.0-alpha.1 / Windows",
+          "observedAt": "2026-12-26T04:05:06.645Z",
+          "result": "all 63 skills discovered and loaded; every pstack adaptation has invocation.modelInvocable=true and invocation.userInvocable=true"
+        }
+      ],
+      "adaptedPath": "skills/pstack-poteto-help",
+      "adaptedName": "pstack-poteto-help",
+      "adaptation": "manual-dsh-rewrite"
     },
     {
       "id": "skill:poteto-mode",
       "kind": "skill",
       "upstreamPath": "upstream/pstack/skills/poteto-mode/SKILL.md",
-      "disposition": "planned-adaptation",
-      "status": "captured-not-adapted",
+      "disposition": "partially-adapted-dsh-native-entrypoint",
+      "status": "partial-adaptation",
       "plannedRelease": "v0.2",
-      "verification": []
+      "verification": [
+        {
+          "kind": "dsh-filesystem-discovery",
+          "release": "v0.2.0",
+          "test": "tests/pstack-v02.test.mjs",
+          "runtime": "DSH 0.4.0-alpha.1 / Windows",
+          "observedAt": "2026-12-26T04:05:06.645Z",
+          "result": "all 63 skills discovered and loaded; every pstack adaptation has invocation.modelInvocable=true and invocation.userInvocable=true"
+        }
+      ],
+      "adaptedPath": "skills/pstack-poteto-mode",
+      "adaptedName": "pstack-poteto-mode",
+      "adaptation": "manual-dsh-rewrite",
+      "residual": "Slim DSH-native entrypoint only. The original 19 playbooks, worker and complaint helper, Bun watch-pr, and GitHub automation were not ported. Discoverability proves the adapted entrypoint loads, not full behavioral parity or LLM compliance."
     },
     {
       "id": "skill:principle-attack-the-premise",
       "kind": "skill",
       "upstreamPath": "upstream/pstack/skills/principle-attack-the-premise/SKILL.md",
-      "disposition": "planned-adaptation",
-      "status": "captured-not-adapted",
+      "disposition": "adapted-dsh-native-entrypoint",
+      "status": "verified",
       "plannedRelease": "v0.2",
-      "verification": []
+      "verification": [
+        {
+          "kind": "dsh-filesystem-discovery",
+          "release": "v0.2.0",
+          "test": "tests/pstack-v02.test.mjs",
+          "runtime": "DSH 0.4.0-alpha.1 / Windows",
+          "observedAt": "2026-12-26T04:05:06.645Z",
+          "result": "all 63 skills discovered and loaded; every pstack adaptation has invocation.modelInvocable=true and invocation.userInvocable=true"
+        }
+      ],
+      "adaptedPath": "skills/pstack-principle-attack-the-premise",
+      "adaptedName": "pstack-principle-attack-the-premise",
+      "adaptation": "upstream-derived-dsh-names"
     },
     {
       "id": "skill:principle-boundary-discipline",
       "kind": "skill",
       "upstreamPath": "upstream/pstack/skills/principle-boundary-discipline/SKILL.md",
-      "disposition": "planned-adaptation",
-      "status": "captured-not-adapted",
+      "disposition": "adapted-dsh-native-entrypoint",
+      "status": "verified",
       "plannedRelease": "v0.2",
-      "verification": []
+      "verification": [
+        {
+          "kind": "dsh-filesystem-discovery",
+          "release": "v0.2.0",
+          "test": "tests/pstack-v02.test.mjs",
+          "runtime": "DSH 0.4.0-alpha.1 / Windows",
+          "observedAt": "2026-12-26T04:05:06.645Z",
+          "result": "all 63 skills discovered and loaded; every pstack adaptation has invocation.modelInvocable=true and invocation.userInvocable=true"
+        }
+      ],
+      "adaptedPath": "skills/pstack-principle-boundary-discipline",
+      "adaptedName": "pstack-principle-boundary-discipline",
+      "adaptation": "upstream-derived-dsh-names"
     },
     {
       "id": "skill:principle-build-the-lever",
       "kind": "skill",
       "upstreamPath": "upstream/pstack/skills/principle-build-the-lever/SKILL.md",
-      "disposition": "planned-adaptation",
-      "status": "captured-not-adapted",
+      "disposition": "adapted-dsh-native-entrypoint",
+      "status": "verified",
       "plannedRelease": "v0.2",
-      "verification": []
+      "verification": [
+        {
+          "kind": "dsh-filesystem-discovery",
+          "release": "v0.2.0",
+          "test": "tests/pstack-v02.test.mjs",
+          "runtime": "DSH 0.4.0-alpha.1 / Windows",
+          "observedAt": "2026-12-26T04:05:06.645Z",
+          "result": "all 63 skills discovered and loaded; every pstack adaptation has invocation.modelInvocable=true and invocation.userInvocable=true"
+        }
+      ],
+      "adaptedPath": "skills/pstack-principle-build-the-lever",
+      "adaptedName": "pstack-principle-build-the-lever",
+      "adaptation": "upstream-derived-dsh-names"
     },
     {
       "id": "skill:principle-encode-lessons-in-structure",
       "kind": "skill",
       "upstreamPath": "upstream/pstack/skills/principle-encode-lessons-in-structure/SKILL.md",
-      "disposition": "planned-adaptation",
-      "status": "captured-not-adapted",
+      "disposition": "adapted-dsh-native-entrypoint",
+      "status": "verified",
       "plannedRelease": "v0.2",
-      "verification": []
+      "verification": [
+        {
+          "kind": "dsh-filesystem-discovery",
+          "release": "v0.2.0",
+          "test": "tests/pstack-v02.test.mjs",
+          "runtime": "DSH 0.4.0-alpha.1 / Windows",
+          "observedAt": "2026-12-26T04:05:06.645Z",
+          "result": "all 63 skills discovered and loaded; every pstack adaptation has invocation.modelInvocable=true and invocation.userInvocable=true"
+        }
+      ],
+      "adaptedPath": "skills/pstack-principle-encode-lessons-in-structure",
+      "adaptedName": "pstack-principle-encode-lessons-in-structure",
+      "adaptation": "upstream-derived-dsh-names"
     },
     {
       "id": "skill:principle-exhaust-the-design-space",
       "kind": "skill",
       "upstreamPath": "upstream/pstack/skills/principle-exhaust-the-design-space/SKILL.md",
-      "disposition": "planned-adaptation",
-      "status": "captured-not-adapted",
+      "disposition": "adapted-dsh-native-entrypoint",
+      "status": "verified",
       "plannedRelease": "v0.2",
-      "verification": []
+      "verification": [
+        {
+          "kind": "dsh-filesystem-discovery",
+          "release": "v0.2.0",
+          "test": "tests/pstack-v02.test.mjs",
+          "runtime": "DSH 0.4.0-alpha.1 / Windows",
+          "observedAt": "2026-12-26T04:05:06.645Z",
+          "result": "all 63 skills discovered and loaded; every pstack adaptation has invocation.modelInvocable=true and invocation.userInvocable=true"
+        }
+      ],
+      "adaptedPath": "skills/pstack-principle-exhaust-the-design-space",
+      "adaptedName": "pstack-principle-exhaust-the-design-space",
+      "adaptation": "upstream-derived-dsh-names"
     },
     {
       "id": "skill:principle-experience-first",
       "kind": "skill",
       "upstreamPath": "upstream/pstack/skills/principle-experience-first/SKILL.md",
-      "disposition": "planned-adaptation",
-      "status": "captured-not-adapted",
+      "disposition": "adapted-dsh-native-entrypoint",
+      "status": "verified",
       "plannedRelease": "v0.2",
-      "verification": []
+      "verification": [
+        {
+          "kind": "dsh-filesystem-discovery",
+          "release": "v0.2.0",
+          "test": "tests/pstack-v02.test.mjs",
+          "runtime": "DSH 0.4.0-alpha.1 / Windows",
+          "observedAt": "2026-12-26T04:05:06.645Z",
+          "result": "all 63 skills discovered and loaded; every pstack adaptation has invocation.modelInvocable=true and invocation.userInvocable=true"
+        }
+      ],
+      "adaptedPath": "skills/pstack-principle-experience-first",
+      "adaptedName": "pstack-principle-experience-first",
+      "adaptation": "upstream-derived-dsh-names"
     },
     {
       "id": "skill:principle-explain-the-number",
       "kind": "skill",
       "upstreamPath": "upstream/pstack/skills/principle-explain-the-number/SKILL.md",
-      "disposition": "planned-adaptation",
-      "status": "captured-not-adapted",
+      "disposition": "adapted-dsh-native-entrypoint",
+      "status": "verified",
       "plannedRelease": "v0.2",
-      "verification": []
+      "verification": [
+        {
+          "kind": "dsh-filesystem-discovery",
+          "release": "v0.2.0",
+          "test": "tests/pstack-v02.test.mjs",
+          "runtime": "DSH 0.4.0-alpha.1 / Windows",
+          "observedAt": "2026-12-26T04:05:06.645Z",
+          "result": "all 63 skills discovered and loaded; every pstack adaptation has invocation.modelInvocable=true and invocation.userInvocable=true"
+        }
+      ],
+      "adaptedPath": "skills/pstack-principle-explain-the-number",
+      "adaptedName": "pstack-principle-explain-the-number",
+      "adaptation": "upstream-derived-dsh-names"
     },
     {
       "id": "skill:principle-fix-root-causes",
       "kind": "skill",
       "upstreamPath": "upstream/pstack/skills/principle-fix-root-causes/SKILL.md",
-      "disposition": "planned-adaptation",
-      "status": "captured-not-adapted",
+      "disposition": "adapted-dsh-native-entrypoint",
+      "status": "verified",
       "plannedRelease": "v0.2",
-      "verification": []
+      "verification": [
+        {
+          "kind": "dsh-filesystem-discovery",
+          "release": "v0.2.0",
+          "test": "tests/pstack-v02.test.mjs",
+          "runtime": "DSH 0.4.0-alpha.1 / Windows",
+          "observedAt": "2026-12-26T04:05:06.645Z",
+          "result": "all 63 skills discovered and loaded; every pstack adaptation has invocation.modelInvocable=true and invocation.userInvocable=true"
+        }
+      ],
+      "adaptedPath": "skills/pstack-principle-fix-root-causes",
+      "adaptedName": "pstack-principle-fix-root-causes",
+      "adaptation": "upstream-derived-dsh-names"
     },
     {
       "id": "skill:principle-foundational-thinking",
       "kind": "skill",
       "upstreamPath": "upstream/pstack/skills/principle-foundational-thinking/SKILL.md",
-      "disposition": "planned-adaptation",
-      "status": "captured-not-adapted",
+      "disposition": "adapted-dsh-native-entrypoint",
+      "status": "verified",
       "plannedRelease": "v0.2",
-      "verification": []
+      "verification": [
+        {
+          "kind": "dsh-filesystem-discovery",
+          "release": "v0.2.0",
+          "test": "tests/pstack-v02.test.mjs",
+          "runtime": "DSH 0.4.0-alpha.1 / Windows",
+          "observedAt": "2026-12-26T04:05:06.645Z",
+          "result": "all 63 skills discovered and loaded; every pstack adaptation has invocation.modelInvocable=true and invocation.userInvocable=true"
+        }
+      ],
+      "adaptedPath": "skills/pstack-principle-foundational-thinking",
+      "adaptedName": "pstack-principle-foundational-thinking",
+      "adaptation": "upstream-derived-dsh-names"
     },
     {
       "id": "skill:principle-guard-the-context-window",
       "kind": "skill",
       "upstreamPath": "upstream/pstack/skills/principle-guard-the-context-window/SKILL.md",
-      "disposition": "planned-adaptation",
-      "status": "captured-not-adapted",
+      "disposition": "adapted-dsh-native-entrypoint",
+      "status": "verified",
       "plannedRelease": "v0.2",
-      "verification": []
+      "verification": [
+        {
+          "kind": "dsh-filesystem-discovery",
+          "release": "v0.2.0",
+          "test": "tests/pstack-v02.test.mjs",
+          "runtime": "DSH 0.4.0-alpha.1 / Windows",
+          "observedAt": "2026-12-26T04:05:06.645Z",
+          "result": "all 63 skills discovered and loaded; every pstack adaptation has invocation.modelInvocable=true and invocation.userInvocable=true"
+        }
+      ],
+      "adaptedPath": "skills/pstack-principle-guard-the-context-window",
+      "adaptedName": "pstack-principle-guard-the-context-window",
+      "adaptation": "upstream-derived-dsh-names"
     },
     {
       "id": "skill:principle-laziness-protocol",
       "kind": "skill",
       "upstreamPath": "upstream/pstack/skills/principle-laziness-protocol/SKILL.md",
-      "disposition": "planned-adaptation",
-      "status": "captured-not-adapted",
+      "disposition": "adapted-dsh-native-entrypoint",
+      "status": "verified",
       "plannedRelease": "v0.2",
-      "verification": []
+      "verification": [
+        {
+          "kind": "dsh-filesystem-discovery",
+          "release": "v0.2.0",
+          "test": "tests/pstack-v02.test.mjs",
+          "runtime": "DSH 0.4.0-alpha.1 / Windows",
+          "observedAt": "2026-12-26T04:05:06.645Z",
+          "result": "all 63 skills discovered and loaded; every pstack adaptation has invocation.modelInvocable=true and invocation.userInvocable=true"
+        }
+      ],
+      "adaptedPath": "skills/pstack-principle-laziness-protocol",
+      "adaptedName": "pstack-principle-laziness-protocol",
+      "adaptation": "upstream-derived-dsh-names"
     },
     {
       "id": "skill:principle-make-operations-idempotent",
       "kind": "skill",
       "upstreamPath": "upstream/pstack/skills/principle-make-operations-idempotent/SKILL.md",
-      "disposition": "planned-adaptation",
-      "status": "captured-not-adapted",
+      "disposition": "adapted-dsh-native-entrypoint",
+      "status": "verified",
       "plannedRelease": "v0.2",
-      "verification": []
+      "verification": [
+        {
+          "kind": "dsh-filesystem-discovery",
+          "release": "v0.2.0",
+          "test": "tests/pstack-v02.test.mjs",
+          "runtime": "DSH 0.4.0-alpha.1 / Windows",
+          "observedAt": "2026-12-26T04:05:06.645Z",
+          "result": "all 63 skills discovered and loaded; every pstack adaptation has invocation.modelInvocable=true and invocation.userInvocable=true"
+        }
+      ],
+      "adaptedPath": "skills/pstack-principle-make-operations-idempotent",
+      "adaptedName": "pstack-principle-make-operations-idempotent",
+      "adaptation": "upstream-derived-dsh-names"
     },
     {
       "id": "skill:principle-migrate-callers-then-delete-legacy-apis",
       "kind": "skill",
       "upstreamPath": "upstream/pstack/skills/principle-migrate-callers-then-delete-legacy-apis/SKILL.md",
-      "disposition": "planned-adaptation",
-      "status": "captured-not-adapted",
+      "disposition": "adapted-dsh-native-entrypoint",
+      "status": "verified",
       "plannedRelease": "v0.2",
-      "verification": []
+      "verification": [
+        {
+          "kind": "dsh-filesystem-discovery",
+          "release": "v0.2.0",
+          "test": "tests/pstack-v02.test.mjs",
+          "runtime": "DSH 0.4.0-alpha.1 / Windows",
+          "observedAt": "2026-12-26T04:05:06.645Z",
+          "result": "all 63 skills discovered and loaded; every pstack adaptation has invocation.modelInvocable=true and invocation.userInvocable=true"
+        }
+      ],
+      "adaptedPath": "skills/pstack-principle-migrate-callers-then-delete-legacy-apis",
+      "adaptedName": "pstack-principle-migrate-callers-then-delete-legacy-apis",
+      "adaptation": "upstream-derived-dsh-names"
     },
     {
       "id": "skill:principle-minimize-reader-load",
       "kind": "skill",
       "upstreamPath": "upstream/pstack/skills/principle-minimize-reader-load/SKILL.md",
-      "disposition": "planned-adaptation",
-      "status": "captured-not-adapted",
+      "disposition": "adapted-dsh-native-entrypoint",
+      "status": "verified",
       "plannedRelease": "v0.2",
-      "verification": []
+      "verification": [
+        {
+          "kind": "dsh-filesystem-discovery",
+          "release": "v0.2.0",
+          "test": "tests/pstack-v02.test.mjs",
+          "runtime": "DSH 0.4.0-alpha.1 / Windows",
+          "observedAt": "2026-12-26T04:05:06.645Z",
+          "result": "all 63 skills discovered and loaded; every pstack adaptation has invocation.modelInvocable=true and invocation.userInvocable=true"
+        }
+      ],
+      "adaptedPath": "skills/pstack-principle-minimize-reader-load",
+      "adaptedName": "pstack-principle-minimize-reader-load",
+      "adaptation": "upstream-derived-dsh-names"
     },
     {
       "id": "skill:principle-model-the-domain",
       "kind": "skill",
       "upstreamPath": "upstream/pstack/skills/principle-model-the-domain/SKILL.md",
-      "disposition": "planned-adaptation",
-      "status": "captured-not-adapted",
+      "disposition": "adapted-dsh-native-entrypoint",
+      "status": "verified",
       "plannedRelease": "v0.2",
-      "verification": []
+      "verification": [
+        {
+          "kind": "dsh-filesystem-discovery",
+          "release": "v0.2.0",
+          "test": "tests/pstack-v02.test.mjs",
+          "runtime": "DSH 0.4.0-alpha.1 / Windows",
+          "observedAt": "2026-12-26T04:05:06.645Z",
+          "result": "all 63 skills discovered and loaded; every pstack adaptation has invocation.modelInvocable=true and invocation.userInvocable=true"
+        }
+      ],
+      "adaptedPath": "skills/pstack-principle-model-the-domain",
+      "adaptedName": "pstack-principle-model-the-domain",
+      "adaptation": "upstream-derived-dsh-names"
     },
     {
       "id": "skill:principle-never-block-on-the-human",
       "kind": "skill",
       "upstreamPath": "upstream/pstack/skills/principle-never-block-on-the-human/SKILL.md",
-      "disposition": "planned-adaptation",
-      "status": "captured-not-adapted",
+      "disposition": "adapted-dsh-native-entrypoint",
+      "status": "verified",
       "plannedRelease": "v0.2",
-      "verification": []
+      "verification": [
+        {
+          "kind": "dsh-filesystem-discovery",
+          "release": "v0.2.0",
+          "test": "tests/pstack-v02.test.mjs",
+          "runtime": "DSH 0.4.0-alpha.1 / Windows",
+          "observedAt": "2026-12-26T04:05:06.645Z",
+          "result": "all 63 skills discovered and loaded; every pstack adaptation has invocation.modelInvocable=true and invocation.userInvocable=true"
+        }
+      ],
+      "adaptedPath": "skills/pstack-principle-never-block-on-the-human",
+      "adaptedName": "pstack-principle-never-block-on-the-human",
+      "adaptation": "upstream-derived-dsh-names"
     },
     {
       "id": "skill:principle-outcome-oriented-execution",
       "kind": "skill",
       "upstreamPath": "upstream/pstack/skills/principle-outcome-oriented-execution/SKILL.md",
-      "disposition": "planned-adaptation",
-      "status": "captured-not-adapted",
+      "disposition": "adapted-dsh-native-entrypoint",
+      "status": "verified",
       "plannedRelease": "v0.2",
-      "verification": []
+      "verification": [
+        {
+          "kind": "dsh-filesystem-discovery",
+          "release": "v0.2.0",
+          "test": "tests/pstack-v02.test.mjs",
+          "runtime": "DSH 0.4.0-alpha.1 / Windows",
+          "observedAt": "2026-12-26T04:05:06.645Z",
+          "result": "all 63 skills discovered and loaded; every pstack adaptation has invocation.modelInvocable=true and invocation.userInvocable=true"
+        }
+      ],
+      "adaptedPath": "skills/pstack-principle-outcome-oriented-execution",
+      "adaptedName": "pstack-principle-outcome-oriented-execution",
+      "adaptation": "upstream-derived-dsh-names"
     },
     {
       "id": "skill:principle-prove-it-works",
       "kind": "skill",
       "upstreamPath": "upstream/pstack/skills/principle-prove-it-works/SKILL.md",
-      "disposition": "planned-adaptation",
-      "status": "captured-not-adapted",
+      "disposition": "adapted-dsh-native-entrypoint",
+      "status": "verified",
       "plannedRelease": "v0.2",
-      "verification": []
+      "verification": [
+        {
+          "kind": "dsh-filesystem-discovery",
+          "release": "v0.2.0",
+          "test": "tests/pstack-v02.test.mjs",
+          "runtime": "DSH 0.4.0-alpha.1 / Windows",
+          "observedAt": "2026-12-26T04:05:06.645Z",
+          "result": "all 63 skills discovered and loaded; every pstack adaptation has invocation.modelInvocable=true and invocation.userInvocable=true"
+        }
+      ],
+      "adaptedPath": "skills/pstack-principle-prove-it-works",
+      "adaptedName": "pstack-principle-prove-it-works",
+      "adaptation": "upstream-derived-dsh-names"
     },
     {
       "id": "skill:principle-redesign-from-first-principles",
       "kind": "skill",
       "upstreamPath": "upstream/pstack/skills/principle-redesign-from-first-principles/SKILL.md",
-      "disposition": "planned-adaptation",
-      "status": "captured-not-adapted",
+      "disposition": "adapted-dsh-native-entrypoint",
+      "status": "verified",
       "plannedRelease": "v0.2",
-      "verification": []
+      "verification": [
+        {
+          "kind": "dsh-filesystem-discovery",
+          "release": "v0.2.0",
+          "test": "tests/pstack-v02.test.mjs",
+          "runtime": "DSH 0.4.0-alpha.1 / Windows",
+          "observedAt": "2026-12-26T04:05:06.645Z",
+          "result": "all 63 skills discovered and loaded; every pstack adaptation has invocation.modelInvocable=true and invocation.userInvocable=true"
+        }
+      ],
+      "adaptedPath": "skills/pstack-principle-redesign-from-first-principles",
+      "adaptedName": "pstack-principle-redesign-from-first-principles",
+      "adaptation": "upstream-derived-dsh-names"
     },
     {
       "id": "skill:principle-separate-before-serializing-shared-state",
       "kind": "skill",
       "upstreamPath": "upstream/pstack/skills/principle-separate-before-serializing-shared-state/SKILL.md",
-      "disposition": "planned-adaptation",
-      "status": "captured-not-adapted",
+      "disposition": "adapted-dsh-native-entrypoint",
+      "status": "verified",
       "plannedRelease": "v0.2",
-      "verification": []
+      "verification": [
+        {
+          "kind": "dsh-filesystem-discovery",
+          "release": "v0.2.0",
+          "test": "tests/pstack-v02.test.mjs",
+          "runtime": "DSH 0.4.0-alpha.1 / Windows",
+          "observedAt": "2026-12-26T04:05:06.645Z",
+          "result": "all 63 skills discovered and loaded; every pstack adaptation has invocation.modelInvocable=true and invocation.userInvocable=true"
+        }
+      ],
+      "adaptedPath": "skills/pstack-principle-separate-before-serializing-shared-state",
+      "adaptedName": "pstack-principle-separate-before-serializing-shared-state",
+      "adaptation": "upstream-derived-dsh-names"
     },
     {
       "id": "skill:principle-sequence-verifiable-units",
       "kind": "skill",
       "upstreamPath": "upstream/pstack/skills/principle-sequence-verifiable-units/SKILL.md",
-      "disposition": "planned-adaptation",
-      "status": "captured-not-adapted",
+      "disposition": "adapted-dsh-native-entrypoint",
+      "status": "verified",
       "plannedRelease": "v0.2",
-      "verification": []
+      "verification": [
+        {
+          "kind": "dsh-filesystem-discovery",
+          "release": "v0.2.0",
+          "test": "tests/pstack-v02.test.mjs",
+          "runtime": "DSH 0.4.0-alpha.1 / Windows",
+          "observedAt": "2026-12-26T04:05:06.645Z",
+          "result": "all 63 skills discovered and loaded; every pstack adaptation has invocation.modelInvocable=true and invocation.userInvocable=true"
+        }
+      ],
+      "adaptedPath": "skills/pstack-principle-sequence-verifiable-units",
+      "adaptedName": "pstack-principle-sequence-verifiable-units",
+      "adaptation": "upstream-derived-dsh-names"
     },
     {
       "id": "skill:principle-subtract-before-you-add",
       "kind": "skill",
       "upstreamPath": "upstream/pstack/skills/principle-subtract-before-you-add/SKILL.md",
-      "disposition": "planned-adaptation",
-      "status": "captured-not-adapted",
+      "disposition": "adapted-dsh-native-entrypoint",
+      "status": "verified",
       "plannedRelease": "v0.2",
-      "verification": []
+      "verification": [
+        {
+          "kind": "dsh-filesystem-discovery",
+          "release": "v0.2.0",
+          "test": "tests/pstack-v02.test.mjs",
+          "runtime": "DSH 0.4.0-alpha.1 / Windows",
+          "observedAt": "2026-12-26T04:05:06.645Z",
+          "result": "all 63 skills discovered and loaded; every pstack adaptation has invocation.modelInvocable=true and invocation.userInvocable=true"
+        }
+      ],
+      "adaptedPath": "skills/pstack-principle-subtract-before-you-add",
+      "adaptedName": "pstack-principle-subtract-before-you-add",
+      "adaptation": "upstream-derived-dsh-names"
     },
     {
       "id": "skill:principle-test-behavior-not-implementation",
       "kind": "skill",
       "upstreamPath": "upstream/pstack/skills/principle-test-behavior-not-implementation/SKILL.md",
-      "disposition": "planned-adaptation",
-      "status": "captured-not-adapted",
+      "disposition": "adapted-dsh-native-entrypoint",
+      "status": "verified",
       "plannedRelease": "v0.2",
-      "verification": []
+      "verification": [
+        {
+          "kind": "dsh-filesystem-discovery",
+          "release": "v0.2.0",
+          "test": "tests/pstack-v02.test.mjs",
+          "runtime": "DSH 0.4.0-alpha.1 / Windows",
+          "observedAt": "2026-12-26T04:05:06.645Z",
+          "result": "all 63 skills discovered and loaded; every pstack adaptation has invocation.modelInvocable=true and invocation.userInvocable=true"
+        }
+      ],
+      "adaptedPath": "skills/pstack-principle-test-behavior-not-implementation",
+      "adaptedName": "pstack-principle-test-behavior-not-implementation",
+      "adaptation": "upstream-derived-dsh-names"
     },
     {
       "id": "skill:principle-type-system-discipline",
       "kind": "skill",
       "upstreamPath": "upstream/pstack/skills/principle-type-system-discipline/SKILL.md",
-      "disposition": "planned-adaptation",
-      "status": "captured-not-adapted",
+      "disposition": "adapted-dsh-native-entrypoint",
+      "status": "verified",
       "plannedRelease": "v0.2",
-      "verification": []
+      "verification": [
+        {
+          "kind": "dsh-filesystem-discovery",
+          "release": "v0.2.0",
+          "test": "tests/pstack-v02.test.mjs",
+          "runtime": "DSH 0.4.0-alpha.1 / Windows",
+          "observedAt": "2026-12-26T04:05:06.645Z",
+          "result": "all 63 skills discovered and loaded; every pstack adaptation has invocation.modelInvocable=true and invocation.userInvocable=true"
+        }
+      ],
+      "adaptedPath": "skills/pstack-principle-type-system-discipline",
+      "adaptedName": "pstack-principle-type-system-discipline",
+      "adaptation": "upstream-derived-dsh-names"
     },
     {
       "id": "skill:recall",
@@ -446,10 +861,22 @@
       "id": "skill:reflect",
       "kind": "skill",
       "upstreamPath": "upstream/pstack/skills/reflect/SKILL.md",
-      "disposition": "planned-adaptation",
-      "status": "captured-not-adapted",
+      "disposition": "adapted-dsh-native-entrypoint",
+      "status": "verified",
       "plannedRelease": "v0.2",
-      "verification": []
+      "verification": [
+        {
+          "kind": "dsh-filesystem-discovery",
+          "release": "v0.2.0",
+          "test": "tests/pstack-v02.test.mjs",
+          "runtime": "DSH 0.4.0-alpha.1 / Windows",
+          "observedAt": "2026-12-26T04:05:06.645Z",
+          "result": "all 63 skills discovered and loaded; every pstack adaptation has invocation.modelInvocable=true and invocation.userInvocable=true"
+        }
+      ],
+      "adaptedPath": "skills/pstack-reflect",
+      "adaptedName": "pstack-reflect",
+      "adaptation": "manual-dsh-rewrite"
     },
     {
       "id": "skill:reframe",
@@ -473,19 +900,43 @@
       "id": "skill:sharpen",
       "kind": "skill",
       "upstreamPath": "upstream/pstack/skills/sharpen/SKILL.md",
-      "disposition": "planned-adaptation",
-      "status": "captured-not-adapted",
+      "disposition": "adapted-dsh-native-entrypoint",
+      "status": "verified",
       "plannedRelease": "v0.2",
-      "verification": []
+      "verification": [
+        {
+          "kind": "dsh-filesystem-discovery",
+          "release": "v0.2.0",
+          "test": "tests/pstack-v02.test.mjs",
+          "runtime": "DSH 0.4.0-alpha.1 / Windows",
+          "observedAt": "2026-12-26T04:05:06.645Z",
+          "result": "all 63 skills discovered and loaded; every pstack adaptation has invocation.modelInvocable=true and invocation.userInvocable=true"
+        }
+      ],
+      "adaptedPath": "skills/pstack-sharpen",
+      "adaptedName": "pstack-sharpen",
+      "adaptation": "upstream-derived-dsh-names"
     },
     {
       "id": "skill:show-me-your-work",
       "kind": "skill",
       "upstreamPath": "upstream/pstack/skills/show-me-your-work/SKILL.md",
-      "disposition": "planned-adaptation",
-      "status": "captured-not-adapted",
+      "disposition": "adapted-dsh-native-entrypoint",
+      "status": "verified",
       "plannedRelease": "v0.2",
-      "verification": []
+      "verification": [
+        {
+          "kind": "dsh-filesystem-discovery",
+          "release": "v0.2.0",
+          "test": "tests/pstack-v02.test.mjs",
+          "runtime": "DSH 0.4.0-alpha.1 / Windows",
+          "observedAt": "2026-12-26T04:05:06.645Z",
+          "result": "all 63 skills discovered and loaded; every pstack adaptation has invocation.modelInvocable=true and invocation.userInvocable=true"
+        }
+      ],
+      "adaptedPath": "skills/pstack-show-me-your-work",
+      "adaptedName": "pstack-show-me-your-work",
+      "adaptation": "manual-dsh-rewrite"
     },
     {
       "id": "skill:statechart",
@@ -509,10 +960,22 @@
       "id": "skill:tdd",
       "kind": "skill",
       "upstreamPath": "upstream/pstack/skills/tdd/SKILL.md",
-      "disposition": "planned-adaptation",
-      "status": "captured-not-adapted",
+      "disposition": "adapted-dsh-native-entrypoint",
+      "status": "verified",
       "plannedRelease": "v0.2",
-      "verification": []
+      "verification": [
+        {
+          "kind": "dsh-filesystem-discovery",
+          "release": "v0.2.0",
+          "test": "tests/pstack-v02.test.mjs",
+          "runtime": "DSH 0.4.0-alpha.1 / Windows",
+          "observedAt": "2026-12-26T04:05:06.645Z",
+          "result": "all 63 skills discovered and loaded; every pstack adaptation has invocation.modelInvocable=true and invocation.userInvocable=true"
+        }
+      ],
+      "adaptedPath": "skills/pstack-tdd",
+      "adaptedName": "pstack-tdd",
+      "adaptation": "upstream-derived-dsh-names"
     },
     {
       "id": "skill:teach",
@@ -527,37 +990,85 @@
       "id": "skill:technical-writing",
       "kind": "skill",
       "upstreamPath": "upstream/pstack/skills/technical-writing/SKILL.md",
-      "disposition": "planned-adaptation",
-      "status": "captured-not-adapted",
+      "disposition": "adapted-dsh-native-entrypoint",
+      "status": "verified",
       "plannedRelease": "v0.2",
-      "verification": []
+      "verification": [
+        {
+          "kind": "dsh-filesystem-discovery",
+          "release": "v0.2.0",
+          "test": "tests/pstack-v02.test.mjs",
+          "runtime": "DSH 0.4.0-alpha.1 / Windows",
+          "observedAt": "2026-12-26T04:05:06.645Z",
+          "result": "all 63 skills discovered and loaded; every pstack adaptation has invocation.modelInvocable=true and invocation.userInvocable=true"
+        }
+      ],
+      "adaptedPath": "skills/pstack-technical-writing",
+      "adaptedName": "pstack-technical-writing",
+      "adaptation": "upstream-derived-dsh-names"
     },
     {
       "id": "skill:typescript-best-practices",
       "kind": "skill",
       "upstreamPath": "upstream/pstack/skills/typescript-best-practices/SKILL.md",
-      "disposition": "planned-adaptation",
-      "status": "captured-not-adapted",
+      "disposition": "adapted-dsh-native-entrypoint",
+      "status": "verified",
       "plannedRelease": "v0.2",
-      "verification": []
+      "verification": [
+        {
+          "kind": "dsh-filesystem-discovery",
+          "release": "v0.2.0",
+          "test": "tests/pstack-v02.test.mjs",
+          "runtime": "DSH 0.4.0-alpha.1 / Windows",
+          "observedAt": "2026-12-26T04:05:06.645Z",
+          "result": "all 63 skills discovered and loaded; every pstack adaptation has invocation.modelInvocable=true and invocation.userInvocable=true"
+        }
+      ],
+      "adaptedPath": "skills/pstack-typescript-best-practices",
+      "adaptedName": "pstack-typescript-best-practices",
+      "adaptation": "upstream-derived-dsh-names"
     },
     {
       "id": "skill:unslop",
       "kind": "skill",
       "upstreamPath": "upstream/pstack/skills/unslop/SKILL.md",
-      "disposition": "planned-adaptation",
-      "status": "captured-not-adapted",
+      "disposition": "adapted-dsh-native-entrypoint",
+      "status": "verified",
       "plannedRelease": "v0.2",
-      "verification": []
+      "verification": [
+        {
+          "kind": "dsh-filesystem-discovery",
+          "release": "v0.2.0",
+          "test": "tests/pstack-v02.test.mjs",
+          "runtime": "DSH 0.4.0-alpha.1 / Windows",
+          "observedAt": "2026-12-26T04:05:06.645Z",
+          "result": "all 63 skills discovered and loaded; every pstack adaptation has invocation.modelInvocable=true and invocation.userInvocable=true"
+        }
+      ],
+      "adaptedPath": "skills/pstack-unslop",
+      "adaptedName": "pstack-unslop",
+      "adaptation": "upstream-derived-dsh-names"
     },
     {
       "id": "skill:why",
       "kind": "skill",
       "upstreamPath": "upstream/pstack/skills/why/SKILL.md",
-      "disposition": "planned-adaptation",
-      "status": "captured-not-adapted",
+      "disposition": "adapted-dsh-native-entrypoint",
+      "status": "verified",
       "plannedRelease": "v0.2",
-      "verification": []
+      "verification": [
+        {
+          "kind": "dsh-filesystem-discovery",
+          "release": "v0.2.0",
+          "test": "tests/pstack-v02.test.mjs",
+          "runtime": "DSH 0.4.0-alpha.1 / Windows",
+          "observedAt": "2026-12-26T04:05:06.645Z",
+          "result": "all 63 skills discovered and loaded; every pstack adaptation has invocation.modelInvocable=true and invocation.userInvocable=true"
+        }
+      ],
+      "adaptedPath": "skills/pstack-why",
+      "adaptedName": "pstack-why",
+      "adaptation": "upstream-derived-dsh-names"
     },
     {
       "id": "agent:comment-sicko",

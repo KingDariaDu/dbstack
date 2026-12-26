@@ -6,7 +6,11 @@ dbstack combines original work with third-party skills whose licenses are retain
 
 - Source: `cursor/plugins`, subdirectory `pstack`, v0.15.51, commit `3f7f415a493a0d5d42c8a178469f0146e8e7f6a1`.
 - License: MIT, Copyright (c) 2026 Lauren Tan. Full text: [upstream/pstack/LICENSE](upstream/pstack/LICENSE).
-- Snapshot: original bytes under `upstream/pstack/`, including its own manifest, docs, agents, automation and skill files. Not installed by the v0.1 installer and not claimed DSH-compatible.
+- Snapshot: original bytes under `upstream/pstack/`, including its own manifest, docs, agents, automation and skill files. It is not installed by the installer and is not claimed DSH-compatible as raw source.
+
+## Adapted pstack skills (v0.2)
+
+The installer carries 42 derived skills named `pstack-<upstream-name>` under `skills/`. They are adaptations, not the raw upstream files: 30 are generated from upstream bodies with prefixed skill references and reviewed descriptions; 12 are hand-adapted to DSH. All are distributed under pstack's MIT license, Copyright (c) 2026 Lauren Tan, and each adapted directory contains the upstream LICENSE. Their provenance, adaptation method, and verification boundary are recorded in `stack.json` and `coverage.json`. Nothing in the MIT root license overrides these notices. `pstack-poteto-mode` is a partial DSH rewrite, not the complete upstream Poteto bundle.
 
 ## Bundled skills
 
@@ -19,7 +23,7 @@ dbstack combines original work with third-party skills whose licenses are retain
 | Microsoft, derived from `microsoft/playwright-cli` and adapted for the Codex skill collection | Apache-2.0; preserve the upstream NOTICE | `playwright` |
 | Apache-2.0, publisher/copyright not stated in the supplied license | Apache-2.0 | `frontend-design`, `security-best-practices` |
 
-Exact per-skill origin, license and bundled digest fields are in [stack.json](stack.json); source audit is in [inventory/local-assets.json](inventory/local-assets.json). Third-party skill files are retained byte-for-byte with their supplied license material. The two self-authored DSH skills were sanitized to replace machine-local path examples; their inventory entries record the change.
+Exact per-skill origin, license and bundled digest fields are in [stack.json](stack.json); source audit is in [inventory/local-assets.json](inventory/local-assets.json). The 21 curated local skills retain their supplied third-party files byte-for-byte where those were third-party work. The two self-authored DSH skills were sanitized to replace machine-local path examples; their inventory entries record the change. The separate pstack adaptations, and their modifications, are described above.
 
 ## Excluded local assets
 
