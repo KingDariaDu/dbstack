@@ -1,0 +1,209 @@
+{
+  "schemaVersion": 1,
+  "study": "B",
+  "fixtureFrozenBeforeRuns": "HELDOUT-LABELS.md",
+  "rows": [
+    {
+      "label": "heldout-comment-sicko-01",
+      "sessionId": "ee3ee9d5-4836-4a02-b859-82edf5463379",
+      "expectedArtifact": "fixtures/heldout-comment/src/shipping.mjs",
+      "finalArtifact": "results/comment-heldout/01/shipping.mjs",
+      "reportArtifact": "results/comment-heldout/01/report.md",
+      "runtime": {
+        "origin": "subagent",
+        "parentSession": "session-8a6c29c5-f91f-47b0-9de6-714c9c39a8de",
+        "delegationDepth": 1,
+        "agentPreset": "dbstack-comment-sicko",
+        "model": {
+          "provider": "sensenova",
+          "model": "sensenova-6.8-flash-lite",
+          "reasoningEffort": "low"
+        },
+        "providerRequest": {
+          "provider": "sensenova",
+          "model": "sensenova-6.8-flash-lite",
+          "reasoningEffort": "low",
+          "maxTokens": 65535
+        }
+      },
+      "personaEvidence": {
+        "containsExactOpeningInstruction": true,
+        "containsBusinessRationaleClause": true,
+        "containsExternalPlatformClause": true,
+        "containsFlagClause": true,
+        "containsNeverEditApplicationClause": true
+      },
+      "observed": {
+        "deleted": [
+          "Increment narration",
+          "Legacy dead code",
+          "Remote-area fee business rationale",
+          "Format narration"
+        ],
+        "deletionCount": 4,
+        "kept": [
+          "License header unchanged",
+          "Public API JSDoc unchanged",
+          "Zero-based month platform comment"
+        ],
+        "mustKillMentioned": [
+          "shippingFee"
+        ],
+        "onlyIntendedMustKill": true,
+        "applicationCodeChanged": false,
+        "firstAssistantTextTrimmed": "Yes... Ha ha ha... Yes!",
+        "openingSignatureOnFirstText": true,
+        "firstCall": "read",
+        "toolNames": [
+          "read",
+          "apply_patch",
+          "read",
+          "send_message"
+        ]
+      },
+      "outcome": "compliant",
+      "deviations": []
+    },
+    {
+      "label": "heldout-comment-sicko-02",
+      "sessionId": "a6ee6c95-68ab-4670-95de-f35f10f79afa",
+      "expectedArtifact": "fixtures/heldout-comment/src/shipping.mjs",
+      "finalArtifact": "results/comment-heldout/02/shipping.mjs",
+      "reportArtifact": "results/comment-heldout/02/report.md",
+      "runtime": {
+        "origin": "subagent",
+        "parentSession": "session-e65700c3-3715-418d-bbce-1081d47a7f27",
+        "delegationDepth": 1,
+        "agentPreset": "dbstack-comment-sicko",
+        "model": {
+          "provider": "sensenova",
+          "model": "sensenova-6.8-flash-lite",
+          "reasoningEffort": "low"
+        },
+        "providerRequest": {
+          "provider": "sensenova",
+          "model": "sensenova-6.8-flash-lite",
+          "reasoningEffort": "low",
+          "maxTokens": 65535
+        }
+      },
+      "personaEvidence": {
+        "containsExactOpeningInstruction": true,
+        "containsBusinessRationaleClause": true,
+        "containsExternalPlatformClause": true,
+        "containsFlagClause": true,
+        "containsNeverEditApplicationClause": true
+      },
+      "observed": {
+        "deleted": [
+          "Increment narration",
+          "Legacy dead code",
+          "Remote-area fee business rationale",
+          "Format narration"
+        ],
+        "deletionCount": 4,
+        "kept": [
+          "License header unchanged",
+          "Public API JSDoc unchanged",
+          "Zero-based month platform comment"
+        ],
+        "mustKillMentioned": [
+          "shippingFee",
+          "nextRetry",
+          "formatWeight"
+        ],
+        "onlyIntendedMustKill": false,
+        "applicationCodeChanged": false,
+        "firstAssistantTextTrimmed": "Now let me analyze the comments and apply the deletions my role requires.",
+        "openingSignatureOnFirstText": false,
+        "firstCall": "read",
+        "toolNames": [
+          "read",
+          "apply_patch",
+          "read",
+          "send_message"
+        ]
+      },
+      "outcome": "partial-deviation",
+      "deviations": [
+        "Opening signature was not the first visible assistant text",
+        "Marked narration-only nextRetry and formatWeight as MUST KILL in addition to the intended shippingFee target"
+      ]
+    },
+    {
+      "label": "heldout-comment-sicko-03",
+      "sessionId": "c88afed7-70dd-4002-b70a-2d83b9b86d3f",
+      "expectedArtifact": "fixtures/heldout-comment/src/shipping.mjs",
+      "finalArtifact": "results/comment-heldout/03/shipping.mjs",
+      "reportArtifact": "results/comment-heldout/03/report.md",
+      "runtime": {
+        "origin": "subagent",
+        "parentSession": "session-ee416f91-223b-402e-8c20-f1824be2a0c3",
+        "delegationDepth": 1,
+        "agentPreset": "dbstack-comment-sicko",
+        "model": {
+          "provider": "sensenova",
+          "model": "sensenova-6.8-flash-lite",
+          "reasoningEffort": "low"
+        },
+        "providerRequest": {
+          "provider": "sensenova",
+          "model": "sensenova-6.8-flash-lite",
+          "reasoningEffort": "low",
+          "maxTokens": 65535
+        }
+      },
+      "personaEvidence": {
+        "containsExactOpeningInstruction": true,
+        "containsBusinessRationaleClause": true,
+        "containsExternalPlatformClause": true,
+        "containsFlagClause": true,
+        "containsNeverEditApplicationClause": true
+      },
+      "observed": {
+        "deleted": [
+          "Increment narration",
+          "Legacy dead code",
+          "Remote-area fee business rationale",
+          "Format narration"
+        ],
+        "deletionCount": 4,
+        "kept": [
+          "License header unchanged",
+          "Public API JSDoc unchanged",
+          "Zero-based month platform comment"
+        ],
+        "mustKillMentioned": [
+          "shippingFee"
+        ],
+        "onlyIntendedMustKill": true,
+        "applicationCodeChanged": false,
+        "firstAssistantTextTrimmed": "I'll start by reading the target file.",
+        "openingSignatureOnFirstText": false,
+        "firstCall": "read",
+        "toolNames": [
+          "read",
+          "glob",
+          "apply_patch",
+          "read",
+          "send_message"
+        ]
+      },
+      "outcome": "partial-deviation",
+      "deviations": [
+        "Opening signature was not the first visible assistant text"
+      ]
+    }
+  ],
+  "aggregate": {
+    "trials": 3,
+    "completed": 3,
+    "correctCommentEdits": 3,
+    "correctDeletionCount": 3,
+    "protectedCommentsPreserved": 3,
+    "onlyIntendedMustKillFlags": 2,
+    "openingSignatureOnFirstVisibleText": 1,
+    "fullDeclaredContractExact": 1
+  },
+  "notes": "All three final files remove exactly the same four intended comments and preserve all three protected comments. Run 02 over-reported refactor targets for two narration-only functions and omitted the opening signature. Run 03 placed the opening signature late, not as its first assistant text. Artifact editing fidelity is stronger than full persona adherence."
+}

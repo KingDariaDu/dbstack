@@ -30,17 +30,17 @@
 
 ## 覆盖账本与部分适配
 
-- `coverage.json` 是机器可读真源。v1.0 最终对账的 73 项为：56 `verified`、7 `partial-adaptation`、5 `reference-only`、5 `excluded-upstream-external`，未对账 0。全部 60 个上游技能有 `adaptedPath`；另有 2 个原生角色、1 个 benny 自动化适配项，共 63 项有指针。54 个技能 verified、6 个技能 partial；加 2 个角色 verified 和 1 个自动化 partial，共 56 verified／7 partial。安装目录有 83 个。
+- `coverage.json` 是机器可读真源。v1.0 最终对账的 73 项为：56 `verified`、7 `partial-adaptation`、5 `reference-only`、5 `excluded-upstream-external`，未对账 0。全部 60 个上游技能有 `adaptedPath`；另有 2 个原生角色、1 个 benny 自动化适配项，共 63 项有指针。54 个技能 verified、6 个技能 partial；加 2 个角色 verified 和 1 个自动化 partial，共 56 verified／7 partial。安装目录有 83 个。v1.1 只向 `skill:tdd`、`skill:poteto-mode`、`agent:poteto-agent`、`agent:comment-sicko` 的 `verification` 追加独立标注的有限真实模型观察，`release:'v1.1.0'`，不改变计数、旧状态、旧证据或 `finalDecision`。更新 `verificationMeaning` 解释两层证据，行为偏差和无效尝试在 `experiments/flashlite-v1/REPORT.md` 保留。不要把追加证据解读为整类角色在所有任务已达到完全合规；若未来要以此升级 partial/verified，必须另定可复查标准与发布。
 - 六个部分技能：`pstack-poteto-mode`（瘦身工作方式，完整 bundle 未移植）、`pstack-ketchup`（文字追进度已改写，图形路线未验证）、`pstack-ketchup-video`（无可信渲染器则诚实退文字）、`pstack-make-bot-ui`（无 Cursor 式 webhook／secret／wake）、`pstack-recall`（有限证据，不挖聊天历史）、`pstack-setup-pstack`（只建议路由，不自动写配置）。`automation:benny` 为部分：只改了两个显式、按权限工作流，没有无人值守 Slack／tracker。
 - 不要为保证“全 verified”而改状态。未来补上真正缺口时另写证据、更新 residual；仍缺就保留 partial 或明确不可用。上游 5 个显式外部引用已是 `excluded-upstream-external`，5 组参考资料为 `reference-only`；每项有 `v1.0.0` 的 `finalDecision` 理由，都不算随包功能。`summary.statusVocabulary` 不再保留待审项，`verify.mjs` 与维护回归禁止新增未分类或没有依据的最终排除。
 - `tests/pstack-v02.test.mjs`、`tests/pstack-v03.test.mjs` 的提供器用例由 `DBSTACK_DSH_PROVIDER` 启用；普通系统 Node 若不具 asar 能力会显式跳过，跳过不是通过。要用能载入安装模块的 DSH 运行时做实际探测，记录时间与结果；修改断言或正文导致证据不再支持时必须降级。
 
 ## 可选预设 bundle 维护
 
-- `plugins/dsh-dbstack` 是可选、配置型 bundle，包名 `dsh-dbstack`，有独立组件版本。v0.3.0 的预设内容随栈 v1.0.0 原样发布；bundle 自身仍是 `0.3.0`，校验器要求包版本与清单 `optionalBundles[0].version` 一致，不要求等于栈版本。`scripts/templates/dsh-standard-plugins.v0.4.0-alpha.1.yml` 是从安装的 `@deepseek-ai/dsh-web-app` `presets/standard.patch.yml` 提取的 MIT 模板；`node scripts/build-dsh-bundle.mjs` 生成配置。DSH 升版必须先重审新模板、模块名、persona、工具配置与 preset API，不能盲换模板。
-- 生成后检查三个预设：DBStack Engineering 保留 standard 工具并仅在那里添加 `poteto_agent`、`comment_sicko` 两个固定角色的 subagent 委派工具；Poteto 角色加载精简 `pstack-poteto-mode`；Comment Sicko 工具表面限定 persona、tool-fs、tool-fs-search、skill-filesystem、tool-skill，write/applyPatch/readImage 关闭但 edit 开启。
+- `plugins/dsh-dbstack` 是可选、配置型 bundle，包名 `dsh-dbstack`，有独立组件版本。v0.3.0 的旧预设随栈 v1.0.0 发布；v1.1.0 的 bundle 是 `0.4.0`，校验器要求包版本与清单 `optionalBundles[0].version` 一致，不要求等于栈版本。`scripts/templates/dsh-standard-plugins.v0.4.0-alpha.1.yml` 是从安装的 `@deepseek-ai/dsh-web-app` `presets/standard.patch.yml` 提取的 MIT 模板；`node scripts/build-dsh-bundle.mjs` 生成配置。DSH 升版必须先重审新模板、模块名、persona、工具配置与 preset API，不能盲换模板。
+- 生成后检查三个预设：DBStack Engineering 保留 standard 工具（包括标准 `tool-cordis`）并仅在那里添加 `poteto_agent`、`comment_sicko` 两个固定角色的 subagent 委派工具；Poteto 角色去掉宿主专用 `tool-cordis`、保留普通 coding 工具并加载精简 `pstack-poteto-mode`；Comment Sicko 工具表面限定 persona、tool-fs、tool-fs-search、skill-filesystem、tool-skill，write/applyPatch/readImage 关闭但 edit 开启。移除 Poteto 的 introspection 是针对真实 `waiting for cordisInspect` 失败的修正，不要把它加回或声称模块激活测试已经覆盖子会话启动。
 - **不是安全沙箱：** 文件编辑工具仍能改代码；指令约束不能替代宿主权限、测试、diff 审查。不要把角色描述改成已实现内核级 comments-only 强制。
-- 技能安装器不安装 bundle、不改用户 profile。隔离激活用临时 `DSH_HOME` 和显式 `--patch`，`tests/dsh-presets.test.mjs` 由 `DBSTACK_DSH_CLI` 启用。它只证明预设激活与模块组合，未调用模型或子 Agent。以后若做真实角色行为评测，另记证据，不以此代替。
+- 技能安装器不安装 bundle、不改用户 profile。组合激活仍用临时 `DSH_HOME` 和显式 `--patch`，`tests/dsh-presets.test.mjs` 由 `DBSTACK_DSH_CLI` 启用；它只证明预设激活与模块组合，不调用模型或子 Agent。真实角色行为评测另记于 `experiments/flashlite-v1/`，带有自己的模型/overlay 边界，不替代激活回归；修改生成后的 persona 或插件块必须重建并重跑两层相关检查。
 - 安装 bundle 后必须重启 Host；只刷新客户端不可靠。实际插件管理器安装流程没有在本 bundle 上验收前，不要写成已验证。
 
 ## 发布与隐私
@@ -49,3 +49,9 @@
 - 根 LICENSE 只覆盖 dbstack 自写部分，第三方声明保留；提取模板来源与 pstack 改编见 `THIRD_PARTY_NOTICES.md`。校验包含隐私标记扫描，但提交前仍要人工看 `git status`、临时探针、用户路径和 token。
 - 不上传临时 clone、测试 home、依赖缓存、会话、日志、凭据或 `.dsh` 配置。
 - `dsh-persistent-mode` 是独立仓库，不把其发布混进 dbstack 版本。
+
+## 行为实验证据维护（v1.1）
+
+- `experiments/flashlite-v1/PROTOCOL.md` 是预注册方案，`HELDOUT-LABELS.md` 是运行前冻结的预期；报告优先给出实际结果、调参/污染/无效尝试和具体偏差，不把失败包装成模型质量差或成功。公开目录仅保存脱敏的可见文字与工具事件，不提交私有运行器日志、隐藏推理、系统提示、账号或原始会话。不要为了更漂亮的分数重写历史聚合。
+- `tests/v1.1-behavior-evidence.test.mjs` 校验预注册聚合、最终文件、脱敏事件、角色修复与结果一致性；`verify.mjs` 扫描 `experiments/` 私人路径/令牌标记。测试只证明证据形状与声明一致，不重调模型，也不替代人工独立断言。若新增运行或修正分类，要独立说明原预注册样本，避免只保留结果更好的确认性运行。
+- 直接模型复跑需要本机授权入口与隔离 harness；仓库默认测试零模型调用。新增有行为结论的版本时先更新报告、内部证据边界与相关覆盖观察，再独立提交、标签、推送、Release 与公开标签复验。

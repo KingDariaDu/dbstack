@@ -20,7 +20,7 @@
     "verifiedAdaptations": 56,
     "partiallyAdapted": 7,
     "adaptedEntryPoints": 63,
-    "verificationMeaning": "Skill verification means the adapted entrypoint was discovered and loaded by the installed DSH filesystem provider with model invocation enabled. Native role verification means the optional bundle activated in an isolated DSH profile with the intended module composition and no reported broken property or leaked services; no child model was invoked. Neither is a model-compliance or full behavioral-parity evaluation.",
+    "verificationMeaning": "Skill verification means the adapted entrypoint was discovered and loaded by the installed DSH filesystem provider with model invocation enabled. Native role verification means the optional bundle activated in an isolated DSH profile with the intended module composition and no reported broken property or leaked services; no child model was invoked. Neither is a model-compliance or full behavioral-parity evaluation. v1.1.0 appends narrowly scoped real-model behavioral observations under experiments/flashlite-v1; they do not upgrade any legacy verification status or coverage count, and full declared role compliance is reported separately from successful comment edits.",
     "verifiedSkills": 54,
     "partiallyAdaptedSkills": 6,
     "skillsWithAdaptedEntrypoint": 60,
@@ -488,6 +488,14 @@
           "runtime": "DSH 0.4.0-alpha.1 / Windows",
           "observedAt": "2026-12-26T04:05:06.645Z",
           "result": "all 63 skills discovered and loaded; every pstack adaptation has invocation.modelInvocable=true and invocation.userInvocable=true"
+        },
+        {
+          "kind": "dsh-model-behavior-smoke",
+          "release": "v1.1.0",
+          "test": "experiments/flashlite-v1/REPORT.md",
+          "runtime": "DSH 0.4.0-alpha.1 / Windows",
+          "observedAt": "2026-12-26T06:45:07.207Z",
+          "result": "Native delegated session selected dbstack-poteto-agent and successfully loaded this slim entry as its first tool; one exploratory coding task passed independent checks. Not full behavioral parity."
         }
       ],
       "adaptedPath": "skills/pstack-poteto-mode",
@@ -1184,6 +1192,14 @@
           "runtime": "DSH 0.4.0-alpha.1 / Windows",
           "observedAt": "2026-12-26T04:05:06.645Z",
           "result": "all 63 skills discovered and loaded; every pstack adaptation has invocation.modelInvocable=true and invocation.userInvocable=true"
+        },
+        {
+          "kind": "dsh-model-behavior-study",
+          "release": "v1.1.0",
+          "test": "experiments/flashlite-v1/REPORT.md",
+          "runtime": "DSH 0.4.0-alpha.1 / Windows",
+          "observedAt": "2026-12-26T06:45:07.207Z",
+          "result": "Pre-registered n=3/arm flash-lite low study: all 6 outputs passed the independent oracle; pstack-tdd actually loaded in 3/3 treatment runs; broad test-first red-green 1/3 baseline vs 3/3 treatment; strict full TDD including observed initial green 1/3 vs 2/3. Small single-model evidence, not a quality-uplift claim."
         }
       ],
       "adaptedPath": "skills/pstack-tdd",
@@ -1310,6 +1326,14 @@
           "runtime": "DSH 0.4.0-alpha.1 / Windows",
           "observedAt": "2026-12-26T04:46:02.000Z",
           "result": "isolated DSH web profile with the optional bundle: all three presets listed, correct native role module composition, no broken listing and leakedServices=[]; no model or child agent was invoked"
+        },
+        {
+          "kind": "dsh-model-behavior-generalization",
+          "release": "v1.1.0",
+          "test": "experiments/flashlite-v1/REPORT.md",
+          "runtime": "DSH 0.4.0-alpha.1 / Windows",
+          "observedAt": "2026-12-26T06:45:07.207Z",
+          "result": "Three independent runs on an untuned held-out shipping fixture: final comment edits, preserved protected comments, deletion counts and no application-code edits met expectations 3/3; only intended MUST KILL flags 2/3; full declared contract including exact opening signature on first text 1/3. Compliance is partial, not fully reliable."
         }
       ],
       "adaptedPath": "plugins/dsh-dbstack/cordis.patch.yml",
@@ -1330,6 +1354,14 @@
           "runtime": "DSH 0.4.0-alpha.1 / Windows",
           "observedAt": "2026-12-26T04:46:02.000Z",
           "result": "isolated DSH web profile with the optional bundle: all three presets listed, correct native role module composition, no broken listing and leakedServices=[]; no model or child agent was invoked"
+        },
+        {
+          "kind": "dsh-model-behavior-smoke",
+          "release": "v1.1.0",
+          "test": "experiments/flashlite-v1/REPORT.md",
+          "runtime": "DSH 0.4.0-alpha.1 / Windows",
+          "observedAt": "2026-12-26T06:45:07.207Z",
+          "result": "After removing host-only tool-cordis from the delegate preset, a fresh native Poteto Agent child completed one word-count fix via the real DSH subagent path; first tool loaded pstack-poteto-mode, test was edited before source, suite 5/5 and independent oracle 7/7 passed. Single exploratory smoke, no comparative effect claim."
         }
       ],
       "adaptedPath": "plugins/dsh-dbstack/cordis.patch.yml",

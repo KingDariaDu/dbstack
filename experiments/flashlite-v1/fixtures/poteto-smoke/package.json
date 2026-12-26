@@ -1,0 +1,8 @@
+{
+  "name": "dbstack-poteto-smoke-fixture",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test --test-isolation=none"
+  }
+}

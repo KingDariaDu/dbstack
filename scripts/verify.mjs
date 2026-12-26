@@ -129,7 +129,7 @@ async function main() {
     if (a.bundled) check(manifest.skills.some((s) => s.name === a.name), `${a.name}: bundled asset missing from manifest`);
     else check(!manifest.skills.some((s) => s.name === a.name), `${a.name}: excluded asset leaked into manifest`);
   }
-  const roots = ['skills', 'docs', 'scripts', 'tests', 'inventory', 'plugins'];
+  const roots = ['skills', 'docs', 'scripts', 'tests', 'inventory', 'plugins', 'experiments'];
   const scan = [];
   for (const dir of roots) { const full = path.join(REPO_ROOT, dir); if (await pathExists(full)) { for (const rel of await walkFiles(full)) scan.push(path.join(full, ...rel.split('/'))); } }
   for (const file of ['README.md', 'README.zh-CN.md', 'LICENSE', 'stack.json', 'coverage.json', 'THIRD_PARTY_NOTICES.md']) { const p = path.join(REPO_ROOT, file); if (await pathExists(p)) scan.push(p); }

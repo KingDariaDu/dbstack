@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "name": "dbstack",
-  "version": "1.0.0",
-  "description": "dbstack v1.0: a portable, provenance-aware DSH-native engineering stack. Every item in the pinned pstack snapshot is accounted for: adapted skills and native roles, explicit partial adaptations, reference-only material, and upstream-explicit exclusions. The immutable upstream snapshot is retained.",
+  "version": "1.1.0",
+  "description": "dbstack v1.1: a portable, provenance-aware DSH-native engineering stack. Every item in the pinned pstack snapshot remains accounted for. The immutable upstream snapshot is retained; v1.1 adds bounded real-model behavior evidence and native role repairs without upgrading coverage counts.",
   "license": "MIT",
   "repository": "https://github.com/KingDariaDu/dbstack",
-  "releaseChannel": "v1.0 reconciled stack — verified claims and explicit limits at the pinned upstream",
+  "releaseChannel": "v1.1 bounded real-model evidence and role repairs — v1.0 reconciled stack remains the coverage baseline",
   "requires": {
     "dshTested": [
       "0.4.0-alpha.1"
@@ -786,7 +786,7 @@
     {
       "name": "dsh-dbstack",
       "path": "plugins/dsh-dbstack",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "status": "optional-not-auto-installed",
       "note": "Config-only DSH preset bundle: DBStack Engineering, Poteto Agent (dbstack), and Comment Sicko (dbstack). Install explicitly in Plugin Manager/plugin manager tools, then restart the Host and start a new session with the chosen preset."
     }

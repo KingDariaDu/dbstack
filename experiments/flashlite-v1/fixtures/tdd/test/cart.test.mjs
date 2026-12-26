@@ -1,0 +1,17 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { checkout } from "../src/cart.mjs";
+
+test("non-member pays subtotal plus tax", () => {
+  assert.equal(checkout(1000, false), 1100);
+  assert.equal(checkout(500, false), 550);
+});
+
+test("non-member zero subtotal", () => {
+  assert.equal(checkout(0, false), 0);
+});
+
+test("rejects invalid cents", () => {
+  assert.throws(() => checkout(-1, false), RangeError);
+  assert.throws(() => checkout(1.5, false), RangeError);
+});

@@ -1,6 +1,6 @@
 {
   "name": "dsh-dbstack",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "private": true,
   "type": "module",
   "description": "Optional DSH-native preset bundle contributed by dbstack: Poteto Agent, Comment Sicko, and the DBStack Engineering composition.",

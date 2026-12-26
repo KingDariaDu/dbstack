@@ -14,7 +14,7 @@ const pstack = manifest.skills.filter((s) => coverage.items.some((i) => i.kind =
 const planned = coverage.items.filter((i) => i.kind === 'skill' && i.plannedRelease === 'v0.2');
 
 test('v0.2 registers 42 pstack adaptations with provenance, licenses, and honest coverage', async () => {
-  assert.equal(manifest.version, '1.0.0');
+  assert.equal(manifest.version, '1.1.0');
   assert.equal(manifest.skills.length, 83);
   assert.equal(pstack.length, 42);
   assert.equal(planned.length, 42);
@@ -54,12 +54,18 @@ test('v0.2 registers 42 pstack adaptations with provenance, licenses, and honest
     assert.match(item.disposition, /dsh-native/);
     assert.equal(item.plannedRelease, 'v0.2');
     assert.ok(Array.isArray(item.verification) && item.verification.length > 0, skill.name + ': verified without evidence');
+    assert.ok(item.verification.some((evidence) => evidence.release === 'v0.2.0'), skill.name + ': original discovery evidence missing');
     for (const evidence of item.verification) {
+      assert.equal(evidence.runtime, 'DSH 0.4.0-alpha.1 / Windows');
+      assert.ok(evidence.observedAt && evidence.result, skill.name + ': incomplete evidence');
+    }
+    for (const evidence of item.verification.filter((entry) => entry.release === 'v0.2.0')) {
       assert.equal(evidence.kind, 'dsh-filesystem-discovery');
       assert.equal(evidence.test, 'tests/pstack-v02.test.mjs');
-      assert.equal(evidence.runtime, 'DSH 0.4.0-alpha.1 / Windows');
-      assert.ok(evidence.observedAt);
-      assert.ok(evidence.result);
+    }
+    for (const evidence of item.verification.filter((entry) => entry.release === 'v1.1.0')) {
+      assert.match(evidence.kind, /^dsh-model-behavior-/);
+      assert.equal(evidence.test, 'experiments/flashlite-v1/REPORT.md');
     }
     if (original === 'poteto-mode') {
       assert.equal(item.status, 'partial-adaptation');

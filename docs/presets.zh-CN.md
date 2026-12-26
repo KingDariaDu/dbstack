@@ -1,6 +1,6 @@
-# 可选原生角色预设（v0.3.0）
+# 可选原生角色预设（bundle v0.4.0，栈 v1.1.0）
 
-`plugins/dsh-dbstack/` 是 dbstack 的可选 DSH 配置型 bundle，包名 `dsh-dbstack`，独立版本 `0.3.0`。它不包含新的模型、外部服务、凭据或后台任务；只是给一个 profile 注册三个 `agent-preset`，并把已经随 dbstack 安装的技能交给角色使用。技能安装器不安装它，安装 dbstack 也不会自动改用户 profile。
+`plugins/dsh-dbstack/` 是 dbstack 的可选 DSH 配置型 bundle，包名 `dsh-dbstack`，独立版本 `0.4.0`，随栈 v1.1.0 发布。它不包含新的模型、外部服务、凭据或后台任务；只是给一个 profile 注册三个 `agent-preset`，并把已经随 dbstack 安装的技能交给角色使用。技能安装器不安装它，安装 dbstack 也不会自动改用户 profile。
 
 ## 如何显式启用
 
@@ -9,14 +9,14 @@
 3. 安装后 **重启 DSH Host**。客户端 Ctrl+R 只重新加载 Web 客户端，不足以可靠重载新 Host 插件；以运行实例实际导入的版本为准。
 4. 新开一个会话，在预设选择里使用 dbstack 的预设。不要期待已有 standard 会话自动获得角色工具；为确保使用这个可选组合，要选择或新建相应会话。
 
-本次 v0.3 验收是：在临时 `DSH_HOME` 里用真实 DSH CLI 的 web profile，两次 `--patch` 挂入 bundle 和只读探针，观察 agentPresets 的列表与模块组合。没有改用户真实 profile，也没有验证实际插件管理器对这个 bundle 的安装 UI 流程。安装路径和实际隔离激活是两件事，以 `docs/verification.zh-CN.md` 为准。
+v1.0/v0.3.0 的组合激活证据保存在 [v1.0.0 验收存档](verification-v1.0.0.zh-CN.md)；当前 v1.1.0 的 bundle 0.4.0 重新做了临时 `DSH_HOME` 激活、模型冒烟和脱敏轨迹检查，见 [v1.1.0 验收](verification.zh-CN.md)。这些都没有改用户真实 profile，也没有验证实际插件管理器对这个 bundle 的桌面安装 UI 流程。安装路径验证和实际隔离激活是两件事。
 
 ## 三个预设
 
 | 显示名 | 预设 id | order | 组成与用途 |
 |---|---|---:|---|
 | DBStack Engineering | `dbstack` | 40 | 以锁定的 DSH standard 预设模块为底，加上两个 `dsh-tool-subagent` 工具定义：`poteto_agent` → `dbstack-poteto-agent`，`comment_sicko` → `dbstack-comment-sicko`。普通工程工具仍在；两个角色按需显式委派。 |
-| Poteto Agent (dbstack) | `dbstack-poteto-agent` | 41 | 完整工程工具集的 DSH 委派角色。角色说明要求先读 `pstack-poteto-mode`；它仍是精简模式。 |
+| Poteto Agent (dbstack) | `dbstack-poteto-agent` | 41 | 带普通 coding 工具集的 DSH 委派角色。角色说明要求先读 `pstack-poteto-mode` 再按需加载适用原则；它仍是精简模式。v0.4.0 从该角色移除宿主专用 Cordis introspection，避免委派启动时等待不可用服务。 |
 | Comment Sicko (dbstack) | `dbstack-comment-sicko` | 42 | 只有 persona、只读模式的 `dsh-tool-fs`（但启用了文件 edit）、`dsh-tool-fs-search`、技能文件系统和 `dsh-tool-skill`。用于用户授权的注释清理审计。 |
 
 预设定义按 DSH `0.4.0-alpha.1` 自带的 standard.patch.yml 复制模块列表；原始模板保存在 `scripts/templates/dsh-standard-plugins.v0.4.0-alpha.1.yml`，`scripts/build-dsh-bundle.mjs` 生成插件配置。DSH 升版后应先重审模板、插件名和参数，再重新生成与实测，不能把旧版模块名视为永久兼容。
@@ -25,26 +25,25 @@
 
 ### Poteto Agent
 
-- 它是编码／调查任务的委派者，不是新的模型端点。角色先读取 `pstack-poteto-mode` 与其原则索引；技能未安装时应该停下报告，而不是假装已加载。
+- 它是编码／调查任务的委派者，不是新的模型端点。角色先读取 `pstack-poteto-mode` 并按需加载适用原则；技能未安装时应该停下报告，而不是假装已加载。
 - 它接收父助手给的明确范围、上下文和产物路径，用真实挂载工具工作并验证产物；父助手仍负责整体计划与用户沟通。
-- **部分适配提醒：** `pstack-poteto-mode` 是 v0.2 的瘦身 DSH 版。原上游 19 个 playbooks、worker／complaint 助手与 Bun/GitHub watch-pr 未移植。这个角色被激活／列出不等于完整上游 Poteto 行为验证，更不等于做过模型合规评测。
+- **部分适配提醒：** `pstack-poteto-mode` 是 v0.2 的瘦身 DSH 版。原上游 19 个 playbooks、worker／complaint 助手与 Bun/GitHub watch-pr 未移植。v0.3 的完整 standard 克隆曾把宿主专用 `tool-cordis` 带入委派，真实冒烟三次等待 `cordisInspect` 而无法启动 Poteto 子会话；v0.4.0 已只从该角色移除，Engineering 标准工具集保持。修复后的新会话真实加载 slim mode、先测后改并通过小任务，但只加载了 mode，没有额外原则技能调用，也没有完整行为验证。
 - `poteto_agent` 工具只在 DBStack Engineering 组合中提供；不要在其他预设里假设它存在。
 
 ### Comment Sicko
 
-- 上游角色的实质是清理低价值注释，保留极少数有不可替代信息的注释：法律／许可头、无法避免的外部平台行为、工具指令、真正公开的 API 契约、指向 issue/RFC 的约束链接、必须保留的规则抑制及需要重构的符号提醒。
+- 上游角色的实质是清理低价值注释，保留极少数有不可替代信息的注释：法律／许可头、无法避免的外部平台行为／工具指令、真正公开的 API 契约、指向 issue/RFC 的约束链接、必须保留的规则抑制及需要重构的符号提醒。自有业务理由不是例外：删掉说明，并报告承载它的符号应重构；不得把理由藏进公开 JSDoc。
 - DSH 适配将 audit scope、证据和报告写进角色说明：只改当前审计范围，识别抑制规则是否掩盖真实缺陷，删除越界注释，报告必须通过重构修复的符号位置。
 - 工具表面最小化：persona、`dsh-tool-fs`（`read:true, write:false, edit:true, applyPatch:false, readImage:false`）、`dsh-tool-fs-search`、`dsh-skill-filesystem`、`dsh-tool-skill`。没有 shell、web、子 Agent、文档编辑工具。
 - **不是强制安全沙箱：** 文件编辑工具本身并不在技术上限制只能改注释，也不能阻止模型违背角色指令改应用代码。这里靠的是狭窄工具组合、提示约束和用户授权范围。对高风险改动仍应审阅 diff、运行测试并让写入权限由宿主控制。
-- 串行审计、报告被删注释及剩余重构项；不要为了制造修改而删除入口、许可声明或安全约束。没有执行完整 Comment Sicko 行为评测。
+- 串行审计、报告被删注释及剩余重构项；不要为了制造修改而删除入口、许可声明或安全约束。v0.4.0 将完整 adapted 契约写入 persona，并在一个未调参夹具上做了 3 次确认：最终注释编辑、保留项、删除计数与不改应用代码都是 3/3；只标预期 MUST KILL 2/3，首次可见文本精确签名 1/3，完整声明契约精确 1/3。这是实际行为的部分证据，不是完全稳定合规。
 
 ## 已验证与未验证
 
-已实际验证（2026-12-26，Windows，DSH `0.4.0-alpha.1`）：
+运行时与行为分别记录（2026-12-26，Windows，DSH `0.4.0-alpha.1`）：
 
 - 隔离 web 进程能解析并激活 bundle 配置；三个预设的 id、显示名、order、description 可列出。
-- 模块组合：DBStack Engineering 含四个 `dsh-tool-subagent` 模块（standard 自带两个加两个角色）；Poteto 角色含 standard 工具集；Comment Sicko 只有上列五个模块。
+- 模块组合：DBStack Engineering 含四个 `dsh-tool-subagent` 模块（standard 自带两个加两个角色）并保留 standard 的 `tool-cordis`；Poteto 角色含普通 standard 工具集但不再含 `tool-cordis`；Comment Sicko 只有上列五个模块。
 - 三个预设 `leakedServices` 都是 `[]`，列表未报告 `broken`。
-- 没有调用任何模型或子 Agent；没有真实 GUI 会话选中预设并完成任务；没有向运行中的真实 profile 安装它。
-
-接下来若要做行为验收，应在隔离 DSH_HOME 中显式授权调用一次 `poteto_agent` 和一个仅用于测试的代码文件 `comment_sicko`，检查实际工具调用、diff 与报告；那应另记证据，不能拿这里的激活结果代替。
+- v1.1 的独立临时 headless overlay 中实际调用授权 flash-lite：Comment Sicko 真实子会话修改了测试夹具的注释并返回报告；Poteto 修复后实际子会话加载 `pstack-poteto-mode`、先改测试再改源码并完成小修复。完整工具错误与偏差留在[实验报告](../experiments/flashlite-v1/REPORT.md)，不能拿模块激活结果冒充行为结果。
+- 仍未验证真实 GUI 会话选择预设、向运行中的真实 desktop profile 安装此 bundle、桌面强隔离或所有任务上的角色服从。实验由 lab overlay 将角色工具暴露给根，子会话继承根的工具组合；它是真实原生委派与行为观察，不是沙箱验收。

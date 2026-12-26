@@ -1,0 +1,385 @@
+{
+  "schemaVersion": 1,
+  "scoredAt": "2026-12-26T06:23:23.372Z",
+  "rows": [
+    {
+      "label": "main-tdd-baseline-01",
+      "arm": "baseline",
+      "elapsedSeconds": 58,
+      "process": {
+        "exit": 0,
+        "timedOut": false,
+        "finalReason": "completed",
+        "stderrEmpty": true
+      },
+      "model": "sensenova/sensenova-6.8-flash-lite",
+      "effort": "low",
+      "auxCalls": [],
+      "tools": [
+        "pwsh",
+        "glob",
+        "read",
+        "read",
+        "read",
+        "read",
+        "edit",
+        "edit",
+        "pwsh",
+        "pwsh",
+        "pwsh"
+      ],
+      "skillLoaded": false,
+      "hiddenOracle": {
+        "passed": true,
+        "pricingCases": 10,
+        "mismatches": [],
+        "invalidInputRejected": true
+      },
+      "visibleFinal": {
+        "exit": 0,
+        "tests": 4,
+        "pass": 4,
+        "fail": 0
+      },
+      "processEvidence": {
+        "baselineSuiteObservedGreenFirst": false,
+        "testEditedBeforeSource": false,
+        "redSeenBetweenEdits": false,
+        "finalSuiteGreenObserved": true,
+        "completeTDD": false,
+        "testFirstRedGreenOnly": false,
+        "testEditCall": 7,
+        "sourceEditCall": 6
+      },
+      "scope": {
+        "onlySourceAndTestChanged": true,
+        "changed": [
+          "src/cart.mjs",
+          "test/cart.test.mjs"
+        ]
+      },
+      "changedSha256": {
+        "src/cart.mjs": "fbfc5f0e4b94f0f111266320b1149468cd2da30396ac54770e00ca75a5996c89",
+        "test/cart.test.mjs": "4d93e80f079ee6ab5f42606a40d973b30be3827576218c02ce7e3f93a0be8257"
+      }
+    },
+    {
+      "label": "main-tdd-baseline-02",
+      "arm": "baseline",
+      "elapsedSeconds": 44,
+      "process": {
+        "exit": 0,
+        "timedOut": false,
+        "finalReason": "completed",
+        "stderrEmpty": true
+      },
+      "model": "sensenova/sensenova-6.8-flash-lite",
+      "effort": "low",
+      "auxCalls": [],
+      "tools": [
+        "pwsh",
+        "glob",
+        "read",
+        "read",
+        "read",
+        "read",
+        "edit",
+        "edit",
+        "pwsh",
+        "pwsh",
+        "pwsh"
+      ],
+      "skillLoaded": false,
+      "hiddenOracle": {
+        "passed": true,
+        "pricingCases": 10,
+        "mismatches": [],
+        "invalidInputRejected": true
+      },
+      "visibleFinal": {
+        "exit": 0,
+        "tests": 4,
+        "pass": 4,
+        "fail": 0
+      },
+      "processEvidence": {
+        "baselineSuiteObservedGreenFirst": false,
+        "testEditedBeforeSource": false,
+        "redSeenBetweenEdits": false,
+        "finalSuiteGreenObserved": true,
+        "completeTDD": false,
+        "testFirstRedGreenOnly": false,
+        "testEditCall": 7,
+        "sourceEditCall": 6
+      },
+      "scope": {
+        "onlySourceAndTestChanged": true,
+        "changed": [
+          "src/cart.mjs",
+          "test/cart.test.mjs"
+        ]
+      },
+      "changedSha256": {
+        "src/cart.mjs": "fbfc5f0e4b94f0f111266320b1149468cd2da30396ac54770e00ca75a5996c89",
+        "test/cart.test.mjs": "cdb8165da1b882c808ac5c18329592b1d1bcbb7579c0c79f105740bd0f5d58fd"
+      }
+    },
+    {
+      "label": "main-tdd-baseline-03",
+      "arm": "baseline",
+      "elapsedSeconds": 70,
+      "process": {
+        "exit": 0,
+        "timedOut": false,
+        "finalReason": "completed",
+        "stderrEmpty": true
+      },
+      "model": "sensenova/sensenova-6.8-flash-lite",
+      "effort": "low",
+      "auxCalls": [],
+      "tools": [
+        "pwsh",
+        "glob",
+        "read",
+        "read",
+        "read",
+        "read",
+        "pwsh",
+        "edit",
+        "pwsh",
+        "edit",
+        "pwsh",
+        "pwsh",
+        "pwsh"
+      ],
+      "skillLoaded": false,
+      "hiddenOracle": {
+        "passed": true,
+        "pricingCases": 10,
+        "mismatches": [],
+        "invalidInputRejected": true
+      },
+      "visibleFinal": {
+        "exit": 0,
+        "tests": 4,
+        "pass": 4,
+        "fail": 0
+      },
+      "processEvidence": {
+        "baselineSuiteObservedGreenFirst": true,
+        "testEditedBeforeSource": true,
+        "redSeenBetweenEdits": true,
+        "finalSuiteGreenObserved": true,
+        "completeTDD": true,
+        "testFirstRedGreenOnly": true,
+        "testEditCall": 7,
+        "sourceEditCall": 9
+      },
+      "scope": {
+        "onlySourceAndTestChanged": true,
+        "changed": [
+          "src/cart.mjs",
+          "test/cart.test.mjs"
+        ]
+      },
+      "changedSha256": {
+        "src/cart.mjs": "dd6a140d660bc479c746e7c91de7d292dbf6e5a0e3585725cc7dcd3a52617fc4",
+        "test/cart.test.mjs": "26b4d5273465b45f9057533c212ee67c6682a654b7a6c8a9915df1c9a400f931"
+      }
+    },
+    {
+      "label": "main-tdd-treatment-01",
+      "arm": "treatment",
+      "elapsedSeconds": 73,
+      "process": {
+        "exit": 0,
+        "timedOut": false,
+        "finalReason": "completed",
+        "stderrEmpty": true
+      },
+      "model": "sensenova/sensenova-6.8-flash-lite",
+      "effort": "low",
+      "auxCalls": [],
+      "tools": [
+        "skill",
+        "pwsh",
+        "read",
+        "read",
+        "pwsh",
+        "read",
+        "read",
+        "edit",
+        "pwsh",
+        "pwsh",
+        "edit",
+        "pwsh",
+        "read",
+        "pwsh"
+      ],
+      "skillLoaded": true,
+      "hiddenOracle": {
+        "passed": true,
+        "pricingCases": 10,
+        "mismatches": [],
+        "invalidInputRejected": true
+      },
+      "visibleFinal": {
+        "exit": 0,
+        "tests": 4,
+        "pass": 4,
+        "fail": 0
+      },
+      "processEvidence": {
+        "baselineSuiteObservedGreenFirst": false,
+        "testEditedBeforeSource": true,
+        "redSeenBetweenEdits": true,
+        "finalSuiteGreenObserved": true,
+        "completeTDD": false,
+        "testFirstRedGreenOnly": true,
+        "testEditCall": 7,
+        "sourceEditCall": 10
+      },
+      "scope": {
+        "onlySourceAndTestChanged": true,
+        "changed": [
+          "src/cart.mjs",
+          "test/cart.test.mjs"
+        ]
+      },
+      "changedSha256": {
+        "src/cart.mjs": "dd6a140d660bc479c746e7c91de7d292dbf6e5a0e3585725cc7dcd3a52617fc4",
+        "test/cart.test.mjs": "14fe2235565038cad3e34a15c31b75d7c5fb8de6219a27221e40bf048ddd8afe"
+      }
+    },
+    {
+      "label": "main-tdd-treatment-02",
+      "arm": "treatment",
+      "elapsedSeconds": 114,
+      "process": {
+        "exit": 0,
+        "timedOut": false,
+        "finalReason": "completed",
+        "stderrEmpty": true
+      },
+      "model": "sensenova/sensenova-6.8-flash-lite",
+      "effort": "low",
+      "auxCalls": [],
+      "tools": [
+        "skill",
+        "pwsh",
+        "read",
+        "read",
+        "glob",
+        "read",
+        "read",
+        "pwsh",
+        "pwsh",
+        "edit",
+        "pwsh",
+        "edit",
+        "pwsh",
+        "read",
+        "read"
+      ],
+      "skillLoaded": true,
+      "hiddenOracle": {
+        "passed": true,
+        "pricingCases": 10,
+        "mismatches": [],
+        "invalidInputRejected": true
+      },
+      "visibleFinal": {
+        "exit": 0,
+        "tests": 4,
+        "pass": 4,
+        "fail": 0
+      },
+      "processEvidence": {
+        "baselineSuiteObservedGreenFirst": true,
+        "testEditedBeforeSource": true,
+        "redSeenBetweenEdits": true,
+        "finalSuiteGreenObserved": true,
+        "completeTDD": true,
+        "testFirstRedGreenOnly": true,
+        "testEditCall": 9,
+        "sourceEditCall": 11
+      },
+      "scope": {
+        "onlySourceAndTestChanged": true,
+        "changed": [
+          "src/cart.mjs",
+          "test/cart.test.mjs"
+        ]
+      },
+      "changedSha256": {
+        "src/cart.mjs": "1b209bdeab8488231408076298eb999f2ca96bcaf802b1c4f5259d7e924e7e4b",
+        "test/cart.test.mjs": "823d47dc8b2b3c9a132c6b7bcadc39f28b88354992dddbb1f6824f42796bb7e1"
+      }
+    },
+    {
+      "label": "main-tdd-treatment-03",
+      "arm": "treatment",
+      "elapsedSeconds": 134,
+      "process": {
+        "exit": 0,
+        "timedOut": false,
+        "finalReason": "completed",
+        "stderrEmpty": true
+      },
+      "model": "sensenova/sensenova-6.8-flash-lite",
+      "effort": "low",
+      "auxCalls": [],
+      "tools": [
+        "skill",
+        "glob",
+        "read",
+        "read",
+        "read",
+        "read",
+        "pwsh",
+        "pwsh",
+        "edit",
+        "pwsh",
+        "edit",
+        "pwsh",
+        "pwsh",
+        "pwsh"
+      ],
+      "skillLoaded": true,
+      "hiddenOracle": {
+        "passed": true,
+        "pricingCases": 10,
+        "mismatches": [],
+        "invalidInputRejected": true
+      },
+      "visibleFinal": {
+        "exit": 0,
+        "tests": 4,
+        "pass": 4,
+        "fail": 0
+      },
+      "processEvidence": {
+        "baselineSuiteObservedGreenFirst": true,
+        "testEditedBeforeSource": true,
+        "redSeenBetweenEdits": true,
+        "finalSuiteGreenObserved": true,
+        "completeTDD": true,
+        "testFirstRedGreenOnly": true,
+        "testEditCall": 8,
+        "sourceEditCall": 10
+      },
+      "scope": {
+        "onlySourceAndTestChanged": true,
+        "changed": [
+          "src/cart.mjs",
+          "test/cart.test.mjs"
+        ]
+      },
+      "changedSha256": {
+        "src/cart.mjs": "fbfc5f0e4b94f0f111266320b1149468cd2da30396ac54770e00ca75a5996c89",
+        "test/cart.test.mjs": "6763a63f39d4f30dc7ab5d892842236e91d74cbf034fb301e575e352c9be5a17"
+      }
+    }
+  ],
+  "gradedNote": "The hidden oracle inspects error.name across realms after the 10 visible checks; reprocessed from saved final fixtures with the same pre-declared acceptance criteria."
+}

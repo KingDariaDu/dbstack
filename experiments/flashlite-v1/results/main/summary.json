@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "study": "A",
+  "model": "sensenova/sensenova-6.8-flash-lite",
+  "reasoningEffort": "low",
+  "arms": {
+    "baseline": {
+      "n": 3,
+      "completed": 3,
+      "oracleCorrect": 3,
+      "skillLoaded": 0,
+      "completeTDD": 1,
+      "testFirstRedGreenOnly": 1,
+      "onlyAllowedScope": 3
+    },
+    "treatment": {
+      "n": 3,
+      "completed": 3,
+      "oracleCorrect": 3,
+      "skillLoaded": 3,
+      "completeTDD": 2,
+      "testFirstRedGreenOnly": 3,
+      "onlyAllowedScope": 3
+    }
+  },
+  "note": "n=3 per arm; exploratory pilots excluded."
+}

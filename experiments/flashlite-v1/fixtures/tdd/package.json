@@ -1,0 +1,8 @@
+{
+  "name": "dbstack-tdd-fixture",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test --test-isolation=none"
+  }
+}

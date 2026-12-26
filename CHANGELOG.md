@@ -2,6 +2,43 @@
 
 All milestones are separate releases. `captured` or `planned` does not mean implemented or verified.
 
+## [v1.1.0] — 2026-12-26 — Bounded real-model evidence, Comment Sicko contract repair, and portable Poteto delegation
+
+### Added
+
+- `experiments/flashlite-v1/`: pre-registered protocol, frozen fixtures and expected labels, result scores, final artifacts, sanitized visible tool transcripts, and the Chinese report with failures and limits. Raw private sessions/reasoning are not published.
+- `tests/v1.1-behavior-evidence.test.mjs`: checks the v0.4.0 bundle/role contracts, measured aggregates, artifacts, and sanitized evidence shape. `verify.mjs` now includes `experiments/` in the private-marker scan.
+- Bounded v1.1 observations appended to the existing coverage entries for `skill:tdd`, `skill:poteto-mode`, `agent:poteto-agent` and `agent:comment-sicko`; counts and legacy verification remain unchanged.
+- Chinese report and v1.1 verification record; v1.0 verification archived as `docs/verification-v1.0.0.zh-CN.md`.
+
+### Fixed
+
+- Comment Sicko persona now carries the adapted deletion/exceptions contract: business rationale is not a keeper, is reported as a MUST KILL refactor target rather than smuggled into API docs; genuine external-platform gotchas may remain; MUST KILL never marks protected keepers or deleted dead code.
+- Poteto Agent no longer clones the host-only `tool-cordis` introspection plugin into its delegate composition. The first real v0.3 delegation failed three times waiting for `cordisInspect`; that attempt is discarded as behavior evidence. A fresh v0.4.0 child actually loaded the slim mode and completed a small test-first fix. DBStack Engineering retains its standard tools.
+- `pstack-poteto-mode` no longer claims roles are future work; its scope note points to the optional slim delegates and the limited evidence. It remains partial.
+
+### Changed
+
+- Stack/package version 1.1.0; optional `dsh-dbstack` bundle version 0.4.0. The immutable upstream snapshot and the 83-skill manifest are unchanged. README files, preset/maintenance/coverage docs now separate baseline runtime verification from bounded model behavior observations.
+- v0.2 evidence tests keep asserting original discovery records and separately recognize appended v1.1 observations; no old evidence or final status counts were rewritten.
+
+### Verified at this milestone
+
+- Final default regression with opt-ins disabled: **17 tests, 14 passed, 0 failed, 3 skipped**. Skips are the two asar provider cases plus the CLI activation case; each was exercised separately in the target runtime.
+- Actual installed DSH filesystem provider at 2026-12-26T06:51:22.708Z: 83 candidates, 83 loaded, 81 model-invocable, 83 user-invocable, all 62 pstack entries model-invocable, no errors/missing. Updated Poteto scope text loaded.
+- Actual isolated DSH CLI bundle activation: **1 passed, 0 failed, 0 skipped**; three presets list with intended modules, Poteto lacks host-only Cordis introspection, Engineering keeps standard composition, Comment Sicko keeps its minimal module set. No model invoked by this regression.
+- All three builders reran successfully without changing the manually edited skill or generated bundle hashes. Fresh isolated installer lifecycle: dry plan 83 without writing; install 83; doctor checked 83/issues 0; second install changed 0/noop 83 with identical 19764-byte state hash; uninstall left 0 skills, no state, temp home removed.
+- Read-only upstream check stayed `current` at the pinned 3f7f415a493a0d5d42c8a178469f0146e8e7f6a1.
+- **A — pstack-tdd** (SenseNova flash-lite low, n=3/arm): all six outputs correct; treatment actually loaded the skill 3/3. Broad test-first red-green 1/3 baseline vs 3/3 treatment; strict complete TDD including observed initial green 1/3 vs 2/3. No accuracy advantage or general quality-uplift claim.
+- **B — Comment Sicko held-out**: intended comment edits, protected comments, deletion counts and no application-code edits 3/3; only intended MUST KILL flags 2/3; exact opening signature on first visible text 1/3; full declared contract 1/3. The two deviations are disclosed, not treated as full compliance.
+- **C — Poteto Agent smoke**: first shipped v0.3 delegate attempt invalid due host-only tool; after the targeted bundle fix a fresh real subagent selected `dbstack-poteto-agent`, loaded `pstack-poteto-mode` as its first tool, edited test before source, passed 5/5 suite and 7/7 independent oracle. Single exploratory smoke, not a comparative effect or sandbox-isolation claim.
+
+### Explicit limits carried forward
+
+- No ledger status is upgraded: still 56 verified, 7 partial, 5 reference-only, 5 excluded-upstream-external. Existing verified still means discovery/load or preset activation where applicable.
+- One model, low effort, Windows and tiny fixtures; no statistical-significance or general model-quality conclusion. Lab inherits root tools and is not a desktop sandbox test. No full pstack parity, paid multi-vendor judge, unattended Slack/tracker write, TLC/Lean proof execution or video-rendering verification.
+
+
 ## [v1.0.0] — 2026-12-26 — Final reconciliation, upstream drift check, and maintenance evidence
 
 ### Added

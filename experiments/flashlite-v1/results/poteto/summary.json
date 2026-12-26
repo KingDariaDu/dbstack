@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "study": "C",
+  "label": "poteto-smoke-02",
+  "outcome": "delegation-worked-after-bundle-fix",
+  "runtime": {
+    "origin": "subagent",
+    "delegationDepth": 1,
+    "agentPreset": "dbstack-poteto-agent",
+    "model": {
+      "provider": "sensenova",
+      "model": "sensenova-6.8-flash-lite",
+      "reasoningEffort": "low"
+    },
+    "providerRequest": {
+      "provider": "sensenova",
+      "model": "sensenova-6.8-flash-lite",
+      "reasoningEffort": "low",
+      "maxTokens": 65535
+    }
+  },
+  "personaEvidence": {
+    "isCodingDelegate": true,
+    "requiresModeLoadedBeforeWork": true
+  },
+  "root": {
+    "tools": [
+      "poteto_agent",
+      "wait_agent",
+      "wait_agent",
+      "wait_agent"
+    ],
+    "model": "sensenova/sensenova-6.8-flash-lite",
+    "reasoningEffort": "low",
+    "totalCompletedProcessExit": 0
+  },
+  "delegatedChild": {
+    "sessionId": "c6ac9286-4b22-42cd-bbb0-d8e4d3b3fcea",
+    "toolNames": [
+      "skill",
+      "read",
+      "glob",
+      "glob",
+      "read",
+      "read",
+      "pwsh",
+      "edit",
+      "pwsh",
+      "edit",
+      "pwsh",
+      "pwsh",
+      "read",
+      "send_message"
+    ],
+    "firstTool": {
+      "name": "skill",
+      "requestedSkill": "pstack-poteto-mode",
+      "completed": true,
+      "actualSkillContentReturned": true
+    },
+    "loadedOtherSkills": [],
+    "fileEditOrder": [
+      "test/wordcount.test.mjs",
+      "src/wordcount.mjs"
+    ],
+    "finalReportArtifact": "results/poteto-transcripts/poteto-smoke-02.json"
+  },
+  "independentCheck": {
+    "suite": {
+      "exit": 0,
+      "tests": 5,
+      "pass": 5,
+      "fail": 0
+    },
+    "oracleCases": 7,
+    "mismatches": [],
+    "oraclePassed": true,
+    "sourceSha256": "46d87cae52f2740a78be6fbcabfdf3f37aeda13882d3a7da90575bc33043d680"
+  },
+  "scope": {
+    "applicationCodeChanged": true,
+    "testsAdded": true,
+    "noCommitOrPush": "fixture is not a git repo; no commit/push tool call observed"
+  },
+  "evidenceBoundaries": [
+    "Actual child selected dbstack-poteto-agent, loaded pstack-poteto-mode as its first tool, edited tests before source, and passed independent checks.",
+    "Only the mode entry skill was loaded by the child; no other principle skill call was observed.",
+    "Lab exposes inherited host tools to child; not a sandbox isolation proof.",
+    "This is one exploratory smoke, not a comparative effect estimate."
+  ],
+  "discardedAttempt": {
+    "label": "poteto-smoke-01",
+    "outcome": "invalid-for-Poteto-evaluation",
+    "finding": "First shipped v0.3 tool failed three times with tool-cordis waiting for cordisInspect; root then misused comment_sicko as a coding fallback. This was a bundle compatibility defect plus wrong-role fallback, not evidence that Poteto role worked. The generator now removes host-only Cordis introspection from the Poteto delegate; new fresh run poteto-smoke-02 succeeded."
+  }
+}

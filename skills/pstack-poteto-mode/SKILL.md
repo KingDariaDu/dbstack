@@ -37,6 +37,8 @@ This is a deliberately slim DSH adaptation of the Poteto mode entry point. It de
 - Keep a decision trail for long autonomous work (pstack-show-me-your-work). The trail records actual evidence and supersedes errors; it never becomes a second story invented after the fact.
 - Match verification to risk. Run the tests or probes that can fail on the defect, plus the necessary regression and diff review. Never claim a UI, platform, or unrun model evaluation was verified because a parser or mock passed.
 
-## v0.2 scope
+## Scope and evidence
 
-This release includes the pstack principles and core entry skills under the pstack- name prefix. The 19 original Poteto playbooks, worker and complaint helper, and Bun watch-pr and GitHub automation were not ported. For work that would use them, say the specific playbook is unavailable and apply the general methods here instead of inventing a script or claiming the workflow ran. Agent roles, swarm, and the benny automation equivalent remain later work. See the repository README and coverage ledger for exact status.
+This entry remains deliberately slim. The pstack principles and core skills are available under the pstack- name prefix; the optional `dsh-dbstack` bundle can supply the experimental Poteto Agent coding delegate and the Comment Sicko comment-audit delegate. Poteto Agent is a real DSH subagent that starts by loading this mode, but it is not a full port of the upstream role or of all Poteto playbooks. The 19 original playbooks, worker and complaint helper, and Bun watch-pr and GitHub automation remain unported. For work that would need one of those, say the specific playbook is unavailable and apply the general methods here instead of inventing a script or claiming the workflow ran.
+
+The [v1.1 flash-lite experiment report](../../experiments/flashlite-v1/REPORT.md) records one small smoke test in which a delegated session loaded this entry and worked test-first. That is limited evidence for the entry being used, not proof of model compliance or parity. See the repository README and coverage ledger for exact status.
