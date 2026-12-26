@@ -1,0 +1,2 @@
+# Preserve exact bytes across platforms; upstream and skill digests are byte-based.
+* -text

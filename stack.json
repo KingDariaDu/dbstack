@@ -1,0 +1,164 @@
+{
+  "schemaVersion": 1,
+  "name": "dbstack",
+  "version": "0.1.0",
+  "description": "A portable DSH-native engineering stack: a provenance-preserving pstack upstream plus a curated, installable skill pack.",
+  "license": "MIT",
+  "repository": "https://github.com/KingDariaDu/dbstack",
+  "releaseChannel": "v0.1 portable foundation",
+  "requires": {
+    "dshTested": [
+      "0.4.0-alpha.1"
+    ],
+    "node": ">=20"
+  },
+  "upstream": {
+    "lock": "upstream/UPSTREAM.json",
+    "directory": "upstream/pstack",
+    "policy": "Read-only provenance snapshot; never auto-installed or treated as adapted."
+  },
+  "skills": [
+    {
+      "name": "architect",
+      "path": "skills/architect",
+      "origin": "third-party:Nagi Studio",
+      "license": "MIT"
+    },
+    {
+      "name": "checkup",
+      "path": "skills/checkup",
+      "origin": "third-party:Nagi Studio",
+      "license": "MIT"
+    },
+    {
+      "name": "code-review",
+      "path": "skills/code-review",
+      "origin": "third-party:Matt Pocock",
+      "license": "MIT"
+    },
+    {
+      "name": "codebase-design",
+      "path": "skills/codebase-design",
+      "origin": "third-party:Matt Pocock",
+      "license": "MIT"
+    },
+    {
+      "name": "de-slop",
+      "path": "skills/de-slop",
+      "origin": "third-party:Nagi Studio",
+      "license": "MIT"
+    },
+    {
+      "name": "diagnosing-bugs",
+      "path": "skills/diagnosing-bugs",
+      "origin": "third-party:Matt Pocock",
+      "license": "MIT"
+    },
+    {
+      "name": "domain-modeling",
+      "path": "skills/domain-modeling",
+      "origin": "third-party:Matt Pocock",
+      "license": "MIT"
+    },
+    {
+      "name": "dsh-client-plugin-bundle-verification",
+      "path": "skills/dsh-client-plugin-bundle-verification",
+      "origin": "dbstack-authored",
+      "license": "MIT"
+    },
+    {
+      "name": "dsh-run-code-script-authoring",
+      "path": "skills/dsh-run-code-script-authoring",
+      "origin": "dbstack-authored",
+      "license": "MIT"
+    },
+    {
+      "name": "engineering-loop",
+      "path": "skills/engineering-loop",
+      "origin": "dbstack-authored",
+      "license": "MIT"
+    },
+    {
+      "name": "frontend-design",
+      "path": "skills/frontend-design",
+      "origin": "third-party:Apache-2.0 publisher not stated",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "grill-with-docs",
+      "path": "skills/grill-with-docs",
+      "origin": "third-party:Matt Pocock",
+      "license": "MIT"
+    },
+    {
+      "name": "grilling",
+      "path": "skills/grilling",
+      "origin": "third-party:Matt Pocock",
+      "license": "MIT"
+    },
+    {
+      "name": "playwright",
+      "path": "skills/playwright",
+      "origin": "third-party:Microsoft",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "prove-it",
+      "path": "skills/prove-it",
+      "origin": "third-party:Nagi Studio",
+      "license": "MIT"
+    },
+    {
+      "name": "security-best-practices",
+      "path": "skills/security-best-practices",
+      "origin": "third-party:Apache-2.0 publisher not stated",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "setup-matt-pocock-skills",
+      "path": "skills/setup-matt-pocock-skills",
+      "origin": "third-party:Matt Pocock",
+      "license": "MIT"
+    },
+    {
+      "name": "sharpen",
+      "path": "skills/sharpen",
+      "origin": "dbstack-authored",
+      "license": "MIT"
+    },
+    {
+      "name": "skill-creator",
+      "path": "skills/skill-creator",
+      "origin": "third-party:Anthropic",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "tdd",
+      "path": "skills/tdd",
+      "origin": "third-party:Matt Pocock",
+      "license": "MIT"
+    },
+    {
+      "name": "tidy",
+      "path": "skills/tidy",
+      "origin": "third-party:Nagi Studio",
+      "license": "MIT"
+    }
+  ],
+  "plugins": [
+    {
+      "name": "dsh-persistent-mode",
+      "version": "0.7.0",
+      "repository": "https://github.com/KingDariaDu/dsh-persistent-mode",
+      "status": "referenced-not-auto-installed",
+      "note": "An optional DSH-native companion plugin; its release lifecycle stays in its own repository."
+    }
+  ],
+  "coverage": "coverage.json",
+  "maturity": {
+    "localSkills": "curated source pack",
+    "pstackAdaptation": "not started; see coverage.json",
+    "pluginInstallation": "manual; plugin_manager/CLI",
+    "platform": "Windows verified only for DSH 0.4.0-alpha.1"
+  }
+}

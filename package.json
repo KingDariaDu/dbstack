@@ -1,0 +1,17 @@
+{
+  "name": "dbstack",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A portable, provenance-aware DSH-native engineering stack that fuses pstack principles with local engineering tooling.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "verify": "node scripts/verify.mjs",
+    "doctor": "node scripts/doctor.mjs",
+    "install": "node scripts/install.mjs"
+  }
+}

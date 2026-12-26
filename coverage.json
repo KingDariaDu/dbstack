@@ -1,0 +1,686 @@
+{
+  "schemaVersion": 1,
+  "upstreamVersion": "0.15.51",
+  "upstreamCommit": "3f7f415a493a0d5d42c8a178469f0146e8e7f6a1",
+  "policy": "Completeness is always relative to the pinned upstream lock. Every runtime component and explicit external dependency is accounted for; captured means source is preserved, not that DSH behavior is verified.",
+  "summary": {
+    "upstreamSkills": 60,
+    "principles": 24,
+    "agents": 2,
+    "automationPacks": 1,
+    "explicitExternalReferences": 5,
+    "referenceGroups": 5,
+    "adaptedAndVerified": 0,
+    "statusVocabulary": [
+      "captured-not-adapted",
+      "adapted-untested",
+      "verified",
+      "blocked-with-reason"
+    ]
+  },
+  "items": [
+    {
+      "id": "skill:architect",
+      "kind": "skill",
+      "upstreamPath": "upstream/pstack/skills/architect/SKILL.md",
+      "disposition": "planned-adaptation",
+      "status": "captured-not-adapted",
+      "plannedRelease": "v0.2",
+      "verification": []
+    },
+    {
+      "id": "skill:arena",
+      "kind": "skill",
+      "upstreamPath": "upstream/pstack/skills/arena/SKILL.md",
+      "disposition": "planned-adaptation",
+      "status": "captured-not-adapted",
+      "plannedRelease": "v0.3",
+      "verification": []
+    },
+    {
+      "id": "skill:automate-me",
+      "kind": "skill",
+      "upstreamPath": "upstream/pstack/skills/automate-me/SKILL.md",
+      "disposition": "planned-adaptation",
+      "status": "captured-not-adapted",
+      "plannedRelease": "v0.3",
+      "verification": []
+    },
+    {
+      "id": "skill:benchmark-checklist",
+      "kind": "skill",
+      "upstreamPath": "upstream/pstack/skills/benchmark-checklist/SKILL.md",
+      "disposition": "planned-adaptation",
+      "status": "captured-not-adapted",
+      "plannedRelease": "v0.2",
+      "verification": []
+    },
+    {
+      "id": "skill:blast-radius",
+      "kind": "skill",
+      "upstreamPath": "upstream/pstack/skills/blast-radius/SKILL.md",
+      "disposition": "planned-adaptation",
+      "status": "captured-not-adapted",
+      "plannedRelease": "v0.2",
+      "verification": []
+    },
+    {
+      "id": "skill:bro",
+      "kind": "skill",
+      "upstreamPath": "upstream/pstack/skills/bro/SKILL.md",
+      "disposition": "planned-adaptation",
+      "status": "captured-not-adapted",
+      "plannedRelease": "v0.3",
+      "verification": []
+    },
+    {
+      "id": "skill:correct",
+      "kind": "skill",
+      "upstreamPath": "upstream/pstack/skills/correct/SKILL.md",
+      "disposition": "planned-adaptation",
+      "status": "captured-not-adapted",
+      "plannedRelease": "v0.2",
+      "verification": []
+    },
+    {
+      "id": "skill:create-formal-verification-skill",
+      "kind": "skill",
+      "upstreamPath": "upstream/pstack/skills/create-formal-verification-skill/SKILL.md",
+      "disposition": "planned-adaptation",
+      "status": "captured-not-adapted",
+      "plannedRelease": "v0.3",
+      "verification": []
+    },
+    {
+      "id": "skill:create-verification-skill",
+      "kind": "skill",
+      "upstreamPath": "upstream/pstack/skills/create-verification-skill/SKILL.md",
+      "disposition": "planned-adaptation",
+      "status": "captured-not-adapted",
+      "plannedRelease": "v0.3",
+      "verification": []
+    },
+    {
+      "id": "skill:figure-it-out",
+      "kind": "skill",
+      "upstreamPath": "upstream/pstack/skills/figure-it-out/SKILL.md",
+      "disposition": "planned-adaptation",
+      "status": "captured-not-adapted",
+      "plannedRelease": "v0.2",
+      "verification": []
+    },
+    {
+      "id": "skill:how",
+      "kind": "skill",
+      "upstreamPath": "upstream/pstack/skills/how/SKILL.md",
+      "disposition": "planned-adaptation",
+      "status": "captured-not-adapted",
+      "plannedRelease": "v0.2",
+      "verification": []
+    },
+    {
+      "id": "skill:in-your-own-words",
+      "kind": "skill",
+      "upstreamPath": "upstream/pstack/skills/in-your-own-words/SKILL.md",
+      "disposition": "planned-adaptation",
+      "status": "captured-not-adapted",
+      "plannedRelease": "v0.3",
+      "verification": []
+    },
+    {
+      "id": "skill:interrogate",
+      "kind": "skill",
+      "upstreamPath": "upstream/pstack/skills/interrogate/SKILL.md",
+      "disposition": "planned-adaptation",
+      "status": "captured-not-adapted",
+      "plannedRelease": "v0.3",
+      "verification": []
+    },
+    {
+      "id": "skill:ketchup",
+      "kind": "skill",
+      "upstreamPath": "upstream/pstack/skills/ketchup/SKILL.md",
+      "disposition": "planned-adaptation",
+      "status": "captured-not-adapted",
+      "plannedRelease": "v0.3",
+      "verification": []
+    },
+    {
+      "id": "skill:ketchup-video",
+      "kind": "skill",
+      "upstreamPath": "upstream/pstack/skills/ketchup-video/SKILL.md",
+      "disposition": "planned-adaptation",
+      "status": "captured-not-adapted",
+      "plannedRelease": "v0.3",
+      "verification": []
+    },
+    {
+      "id": "skill:maintain-formal-verification-skill",
+      "kind": "skill",
+      "upstreamPath": "upstream/pstack/skills/maintain-formal-verification-skill/SKILL.md",
+      "disposition": "planned-adaptation",
+      "status": "captured-not-adapted",
+      "plannedRelease": "v0.3",
+      "verification": []
+    },
+    {
+      "id": "skill:maintain-verification-skill",
+      "kind": "skill",
+      "upstreamPath": "upstream/pstack/skills/maintain-verification-skill/SKILL.md",
+      "disposition": "planned-adaptation",
+      "status": "captured-not-adapted",
+      "plannedRelease": "v0.3",
+      "verification": []
+    },
+    {
+      "id": "skill:make-bot-ui",
+      "kind": "skill",
+      "upstreamPath": "upstream/pstack/skills/make-bot-ui/SKILL.md",
+      "disposition": "planned-adaptation",
+      "status": "captured-not-adapted",
+      "plannedRelease": "v0.3",
+      "verification": []
+    },
+    {
+      "id": "skill:no-comments",
+      "kind": "skill",
+      "upstreamPath": "upstream/pstack/skills/no-comments/SKILL.md",
+      "disposition": "planned-adaptation",
+      "status": "captured-not-adapted",
+      "plannedRelease": "v0.2",
+      "verification": []
+    },
+    {
+      "id": "skill:no-prose",
+      "kind": "skill",
+      "upstreamPath": "upstream/pstack/skills/no-prose/SKILL.md",
+      "disposition": "planned-adaptation",
+      "status": "captured-not-adapted",
+      "plannedRelease": "v0.2",
+      "verification": []
+    },
+    {
+      "id": "skill:poteto-help",
+      "kind": "skill",
+      "upstreamPath": "upstream/pstack/skills/poteto-help/SKILL.md",
+      "disposition": "planned-adaptation",
+      "status": "captured-not-adapted",
+      "plannedRelease": "v0.2",
+      "verification": []
+    },
+    {
+      "id": "skill:poteto-mode",
+      "kind": "skill",
+      "upstreamPath": "upstream/pstack/skills/poteto-mode/SKILL.md",
+      "disposition": "planned-adaptation",
+      "status": "captured-not-adapted",
+      "plannedRelease": "v0.2",
+      "verification": []
+    },
+    {
+      "id": "skill:principle-attack-the-premise",
+      "kind": "skill",
+      "upstreamPath": "upstream/pstack/skills/principle-attack-the-premise/SKILL.md",
+      "disposition": "planned-adaptation",
+      "status": "captured-not-adapted",
+      "plannedRelease": "v0.2",
+      "verification": []
+    },
+    {
+      "id": "skill:principle-boundary-discipline",
+      "kind": "skill",
+      "upstreamPath": "upstream/pstack/skills/principle-boundary-discipline/SKILL.md",
+      "disposition": "planned-adaptation",
+      "status": "captured-not-adapted",
+      "plannedRelease": "v0.2",
+      "verification": []
+    },
+    {
+      "id": "skill:principle-build-the-lever",
+      "kind": "skill",
+      "upstreamPath": "upstream/pstack/skills/principle-build-the-lever/SKILL.md",
+      "disposition": "planned-adaptation",
+      "status": "captured-not-adapted",
+      "plannedRelease": "v0.2",
+      "verification": []
+    },
+    {
+      "id": "skill:principle-encode-lessons-in-structure",
+      "kind": "skill",
+      "upstreamPath": "upstream/pstack/skills/principle-encode-lessons-in-structure/SKILL.md",
+      "disposition": "planned-adaptation",
+      "status": "captured-not-adapted",
+      "plannedRelease": "v0.2",
+      "verification": []
+    },
+    {
+      "id": "skill:principle-exhaust-the-design-space",
+      "kind": "skill",
+      "upstreamPath": "upstream/pstack/skills/principle-exhaust-the-design-space/SKILL.md",
+      "disposition": "planned-adaptation",
+      "status": "captured-not-adapted",
+      "plannedRelease": "v0.2",
+      "verification": []
+    },
+    {
+      "id": "skill:principle-experience-first",
+      "kind": "skill",
+      "upstreamPath": "upstream/pstack/skills/principle-experience-first/SKILL.md",
+      "disposition": "planned-adaptation",
+      "status": "captured-not-adapted",
+      "plannedRelease": "v0.2",
+      "verification": []
+    },
+    {
+      "id": "skill:principle-explain-the-number",
+      "kind": "skill",
+      "upstreamPath": "upstream/pstack/skills/principle-explain-the-number/SKILL.md",
+      "disposition": "planned-adaptation",
+      "status": "captured-not-adapted",
+      "plannedRelease": "v0.2",
+      "verification": []
+    },
+    {
+      "id": "skill:principle-fix-root-causes",
+      "kind": "skill",
+      "upstreamPath": "upstream/pstack/skills/principle-fix-root-causes/SKILL.md",
+      "disposition": "planned-adaptation",
+      "status": "captured-not-adapted",
+      "plannedRelease": "v0.2",
+      "verification": []
+    },
+    {
+      "id": "skill:principle-foundational-thinking",
+      "kind": "skill",
+      "upstreamPath": "upstream/pstack/skills/principle-foundational-thinking/SKILL.md",
+      "disposition": "planned-adaptation",
+      "status": "captured-not-adapted",
+      "plannedRelease": "v0.2",
+      "verification": []
+    },
+    {
+      "id": "skill:principle-guard-the-context-window",
+      "kind": "skill",
+      "upstreamPath": "upstream/pstack/skills/principle-guard-the-context-window/SKILL.md",
+      "disposition": "planned-adaptation",
+      "status": "captured-not-adapted",
+      "plannedRelease": "v0.2",
+      "verification": []
+    },
+    {
+      "id": "skill:principle-laziness-protocol",
+      "kind": "skill",
+      "upstreamPath": "upstream/pstack/skills/principle-laziness-protocol/SKILL.md",
+      "disposition": "planned-adaptation",
+      "status": "captured-not-adapted",
+      "plannedRelease": "v0.2",
+      "verification": []
+    },
+    {
+      "id": "skill:principle-make-operations-idempotent",
+      "kind": "skill",
+      "upstreamPath": "upstream/pstack/skills/principle-make-operations-idempotent/SKILL.md",
+      "disposition": "planned-adaptation",
+      "status": "captured-not-adapted",
+      "plannedRelease": "v0.2",
+      "verification": []
+    },
+    {
+      "id": "skill:principle-migrate-callers-then-delete-legacy-apis",
+      "kind": "skill",
+      "upstreamPath": "upstream/pstack/skills/principle-migrate-callers-then-delete-legacy-apis/SKILL.md",
+      "disposition": "planned-adaptation",
+      "status": "captured-not-adapted",
+      "plannedRelease": "v0.2",
+      "verification": []
+    },
+    {
+      "id": "skill:principle-minimize-reader-load",
+      "kind": "skill",
+      "upstreamPath": "upstream/pstack/skills/principle-minimize-reader-load/SKILL.md",
+      "disposition": "planned-adaptation",
+      "status": "captured-not-adapted",
+      "plannedRelease": "v0.2",
+      "verification": []
+    },
+    {
+      "id": "skill:principle-model-the-domain",
+      "kind": "skill",
+      "upstreamPath": "upstream/pstack/skills/principle-model-the-domain/SKILL.md",
+      "disposition": "planned-adaptation",
+      "status": "captured-not-adapted",
+      "plannedRelease": "v0.2",
+      "verification": []
+    },
+    {
+      "id": "skill:principle-never-block-on-the-human",
+      "kind": "skill",
+      "upstreamPath": "upstream/pstack/skills/principle-never-block-on-the-human/SKILL.md",
+      "disposition": "planned-adaptation",
+      "status": "captured-not-adapted",
+      "plannedRelease": "v0.2",
+      "verification": []
+    },
+    {
+      "id": "skill:principle-outcome-oriented-execution",
+      "kind": "skill",
+      "upstreamPath": "upstream/pstack/skills/principle-outcome-oriented-execution/SKILL.md",
+      "disposition": "planned-adaptation",
+      "status": "captured-not-adapted",
+      "plannedRelease": "v0.2",
+      "verification": []
+    },
+    {
+      "id": "skill:principle-prove-it-works",
+      "kind": "skill",
+      "upstreamPath": "upstream/pstack/skills/principle-prove-it-works/SKILL.md",
+      "disposition": "planned-adaptation",
+      "status": "captured-not-adapted",
+      "plannedRelease": "v0.2",
+      "verification": []
+    },
+    {
+      "id": "skill:principle-redesign-from-first-principles",
+      "kind": "skill",
+      "upstreamPath": "upstream/pstack/skills/principle-redesign-from-first-principles/SKILL.md",
+      "disposition": "planned-adaptation",
+      "status": "captured-not-adapted",
+      "plannedRelease": "v0.2",
+      "verification": []
+    },
+    {
+      "id": "skill:principle-separate-before-serializing-shared-state",
+      "kind": "skill",
+      "upstreamPath": "upstream/pstack/skills/principle-separate-before-serializing-shared-state/SKILL.md",
+      "disposition": "planned-adaptation",
+      "status": "captured-not-adapted",
+      "plannedRelease": "v0.2",
+      "verification": []
+    },
+    {
+      "id": "skill:principle-sequence-verifiable-units",
+      "kind": "skill",
+      "upstreamPath": "upstream/pstack/skills/principle-sequence-verifiable-units/SKILL.md",
+      "disposition": "planned-adaptation",
+      "status": "captured-not-adapted",
+      "plannedRelease": "v0.2",
+      "verification": []
+    },
+    {
+      "id": "skill:principle-subtract-before-you-add",
+      "kind": "skill",
+      "upstreamPath": "upstream/pstack/skills/principle-subtract-before-you-add/SKILL.md",
+      "disposition": "planned-adaptation",
+      "status": "captured-not-adapted",
+      "plannedRelease": "v0.2",
+      "verification": []
+    },
+    {
+      "id": "skill:principle-test-behavior-not-implementation",
+      "kind": "skill",
+      "upstreamPath": "upstream/pstack/skills/principle-test-behavior-not-implementation/SKILL.md",
+      "disposition": "planned-adaptation",
+      "status": "captured-not-adapted",
+      "plannedRelease": "v0.2",
+      "verification": []
+    },
+    {
+      "id": "skill:principle-type-system-discipline",
+      "kind": "skill",
+      "upstreamPath": "upstream/pstack/skills/principle-type-system-discipline/SKILL.md",
+      "disposition": "planned-adaptation",
+      "status": "captured-not-adapted",
+      "plannedRelease": "v0.2",
+      "verification": []
+    },
+    {
+      "id": "skill:recall",
+      "kind": "skill",
+      "upstreamPath": "upstream/pstack/skills/recall/SKILL.md",
+      "disposition": "planned-adaptation",
+      "status": "captured-not-adapted",
+      "plannedRelease": "v0.3",
+      "verification": []
+    },
+    {
+      "id": "skill:reflect",
+      "kind": "skill",
+      "upstreamPath": "upstream/pstack/skills/reflect/SKILL.md",
+      "disposition": "planned-adaptation",
+      "status": "captured-not-adapted",
+      "plannedRelease": "v0.2",
+      "verification": []
+    },
+    {
+      "id": "skill:reframe",
+      "kind": "skill",
+      "upstreamPath": "upstream/pstack/skills/reframe/SKILL.md",
+      "disposition": "planned-adaptation",
+      "status": "captured-not-adapted",
+      "plannedRelease": "v0.3",
+      "verification": []
+    },
+    {
+      "id": "skill:setup-pstack",
+      "kind": "skill",
+      "upstreamPath": "upstream/pstack/skills/setup-pstack/SKILL.md",
+      "disposition": "planned-adaptation",
+      "status": "captured-not-adapted",
+      "plannedRelease": "v0.3",
+      "verification": []
+    },
+    {
+      "id": "skill:sharpen",
+      "kind": "skill",
+      "upstreamPath": "upstream/pstack/skills/sharpen/SKILL.md",
+      "disposition": "planned-adaptation",
+      "status": "captured-not-adapted",
+      "plannedRelease": "v0.2",
+      "verification": []
+    },
+    {
+      "id": "skill:show-me-your-work",
+      "kind": "skill",
+      "upstreamPath": "upstream/pstack/skills/show-me-your-work/SKILL.md",
+      "disposition": "planned-adaptation",
+      "status": "captured-not-adapted",
+      "plannedRelease": "v0.2",
+      "verification": []
+    },
+    {
+      "id": "skill:statechart",
+      "kind": "skill",
+      "upstreamPath": "upstream/pstack/skills/statechart/SKILL.md",
+      "disposition": "planned-adaptation",
+      "status": "captured-not-adapted",
+      "plannedRelease": "v0.3",
+      "verification": []
+    },
+    {
+      "id": "skill:swarm",
+      "kind": "skill",
+      "upstreamPath": "upstream/pstack/skills/swarm/SKILL.md",
+      "disposition": "planned-adaptation",
+      "status": "captured-not-adapted",
+      "plannedRelease": "v0.3",
+      "verification": []
+    },
+    {
+      "id": "skill:tdd",
+      "kind": "skill",
+      "upstreamPath": "upstream/pstack/skills/tdd/SKILL.md",
+      "disposition": "planned-adaptation",
+      "status": "captured-not-adapted",
+      "plannedRelease": "v0.2",
+      "verification": []
+    },
+    {
+      "id": "skill:teach",
+      "kind": "skill",
+      "upstreamPath": "upstream/pstack/skills/teach/SKILL.md",
+      "disposition": "planned-adaptation",
+      "status": "captured-not-adapted",
+      "plannedRelease": "v0.3",
+      "verification": []
+    },
+    {
+      "id": "skill:technical-writing",
+      "kind": "skill",
+      "upstreamPath": "upstream/pstack/skills/technical-writing/SKILL.md",
+      "disposition": "planned-adaptation",
+      "status": "captured-not-adapted",
+      "plannedRelease": "v0.2",
+      "verification": []
+    },
+    {
+      "id": "skill:typescript-best-practices",
+      "kind": "skill",
+      "upstreamPath": "upstream/pstack/skills/typescript-best-practices/SKILL.md",
+      "disposition": "planned-adaptation",
+      "status": "captured-not-adapted",
+      "plannedRelease": "v0.2",
+      "verification": []
+    },
+    {
+      "id": "skill:unslop",
+      "kind": "skill",
+      "upstreamPath": "upstream/pstack/skills/unslop/SKILL.md",
+      "disposition": "planned-adaptation",
+      "status": "captured-not-adapted",
+      "plannedRelease": "v0.2",
+      "verification": []
+    },
+    {
+      "id": "skill:why",
+      "kind": "skill",
+      "upstreamPath": "upstream/pstack/skills/why/SKILL.md",
+      "disposition": "planned-adaptation",
+      "status": "captured-not-adapted",
+      "plannedRelease": "v0.2",
+      "verification": []
+    },
+    {
+      "id": "agent:comment-sicko",
+      "kind": "agent-role",
+      "upstreamPath": "upstream/pstack/agents/comment-sicko.md",
+      "disposition": "planned-dsh-native-role",
+      "status": "captured-not-adapted",
+      "plannedRelease": "v0.3",
+      "verification": []
+    },
+    {
+      "id": "agent:poteto-agent",
+      "kind": "agent-role",
+      "upstreamPath": "upstream/pstack/agents/poteto-agent.md",
+      "disposition": "planned-dsh-native-role",
+      "status": "captured-not-adapted",
+      "plannedRelease": "v0.3",
+      "verification": []
+    },
+    {
+      "id": "automation:benny",
+      "kind": "automation-pack",
+      "upstreamPath": "upstream/pstack/automations/benny",
+      "disposition": "planned-dsh-native-equivalent",
+      "status": "captured-not-adapted",
+      "plannedRelease": "v0.3",
+      "upstreamRunsOn": "Cursor automations (upstream marks this pack cursor-only)",
+      "verification": []
+    },
+    {
+      "id": "reference:plugin-manifest",
+      "kind": "reference",
+      "upstreamPath": "upstream/pstack/plugin.json",
+      "disposition": "preserved-reference",
+      "status": "captured-not-adapted",
+      "note": "Captured upstream manifest only; this is not a DSH bundle manifest.",
+      "verification": []
+    },
+    {
+      "id": "reference:guide",
+      "kind": "reference",
+      "upstreamPath": "upstream/pstack/docs/guide",
+      "disposition": "preserved-reference",
+      "status": "captured-not-adapted",
+      "note": "10-chapter guide plus images: preserved reference for adaptation and provenance.",
+      "verification": []
+    },
+    {
+      "id": "reference:harness-doc",
+      "kind": "reference",
+      "upstreamPath": "upstream/pstack/docs/harness/claude-code.md",
+      "disposition": "preserved-reference",
+      "status": "captured-not-adapted",
+      "note": "Reference for non-Cursor harness adaptation; DSH behavior must be independently verified.",
+      "verification": []
+    },
+    {
+      "id": "reference:upstream-assets",
+      "kind": "reference",
+      "upstreamPath": "upstream/pstack/assets",
+      "disposition": "preserved-reference",
+      "status": "captured-not-adapted",
+      "note": "Brand/reference assets retained with upstream; no redistribution claim beyond upstream MIT.",
+      "verification": []
+    },
+    {
+      "id": "reference:cursor-plugin-pointer",
+      "kind": "reference",
+      "upstreamPath": "upstream/pstack/.cursor-plugin",
+      "disposition": "preserved-reference",
+      "status": "captured-not-adapted",
+      "note": "Cursor-specific registration metadata; retained only as upstream source.",
+      "verification": []
+    },
+    {
+      "id": "external:deslop",
+      "kind": "explicit-upstream-reference",
+      "upstreamPath": "upstream/pstack/README.md#not-shipped-here",
+      "disposition": "external-not-vendored",
+      "status": "needs-dsh-capability-review",
+      "plannedReview": "v0.3",
+      "note": "Upstream says /deslop and the deslop skill ship in cursor-team-kit, not pstack. Candidate local de-slop is not assumed equivalent.",
+      "verification": []
+    },
+    {
+      "id": "external:control-cli",
+      "kind": "explicit-upstream-reference",
+      "upstreamPath": "upstream/pstack/README.md#not-shipped-here",
+      "disposition": "external-not-vendored",
+      "status": "needs-dsh-capability-review",
+      "plannedReview": "v0.3",
+      "note": "Upstream references cursor-team-kit control-cli for CLI/TUI control; not bundled in pstack.",
+      "verification": []
+    },
+    {
+      "id": "external:control-ui",
+      "kind": "explicit-upstream-reference",
+      "upstreamPath": "upstream/pstack/README.md#not-shipped-here",
+      "disposition": "external-not-vendored",
+      "status": "needs-dsh-capability-review",
+      "plannedReview": "v0.3",
+      "note": "Upstream references cursor-team-kit control-ui for browser/Electron/web control; not bundled in pstack.",
+      "verification": []
+    },
+    {
+      "id": "external:create-skill",
+      "kind": "explicit-upstream-reference",
+      "upstreamPath": "upstream/pstack/README.md#not-shipped-here",
+      "disposition": "external-not-vendored",
+      "status": "needs-dsh-capability-review",
+      "plannedReview": "v0.3",
+      "note": "Upstream references the Cursor built-in /create-skill; local skill-creator exists but equivalence is unverified.",
+      "verification": []
+    },
+    {
+      "id": "external:autopilot",
+      "kind": "explicit-upstream-reference",
+      "upstreamPath": "upstream/pstack/README.md#not-shipped-here",
+      "disposition": "external-not-vendored",
+      "status": "needs-dsh-capability-review",
+      "plannedReview": "v0.3",
+      "note": "Upstream references Cursor built-in /autopilot for watching a PR; poteto-mode points to its babysit playbook instead. DSH equivalent is unverified.",
+      "verification": []
+    }
+  ]
+}
