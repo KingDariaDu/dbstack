@@ -12,6 +12,17 @@ async function main() {
   const pkg = await readJson(path.join(REPO_ROOT, 'package.json'));
   check(pkg.version === manifest.version, 'package.json and stack.json versions differ');
   check(pkg.license === 'MIT' && manifest.license === 'MIT', 'project license must be MIT');
+  check(Array.isArray(manifest.optionalBundles) && manifest.optionalBundles.length === 1, 'v0.3 needs one explicitly optional preset bundle');
+  if (Array.isArray(manifest.optionalBundles) && manifest.optionalBundles.length === 1) {
+    const bundle = manifest.optionalBundles[0];
+    const bundleDir = path.join(REPO_ROOT, bundle.path);
+    const bundlePkg = await readJson(path.join(bundleDir, 'package.json'));
+    check(bundle.name === 'dsh-dbstack' && bundlePkg.name === bundle.name && bundlePkg.version === bundle.version && bundle.version === manifest.version, 'optional bundle identity/version differs from manifest');
+    check(bundlePkg.dsh?.bundle?.patch === './cordis.patch.yml', 'optional bundle patch entry missing');
+    const patch = await text(path.join(bundleDir, 'cordis.patch.yml'));
+    for (const id of ['preset-dbstack', 'preset-dbstack-poteto-agent', 'preset-dbstack-comment-sicko']) check(patch.includes(`id: ${id}`), `${id}: preset absent from optional bundle`);
+    for (const tool of ['poteto_agent', 'comment_sicko']) check(patch.includes(`toolName: ${tool}`), `${tool}: role tool absent from optional bundle`);
+  }
   const skillDirs = (await fs.readdir(path.join(REPO_ROOT, 'skills'), { withFileTypes: true })).filter((e) => e.isDirectory()).map((e) => e.name).sort();
   const manifestNames = manifest.skills.map((s) => s.name).sort();
   check(JSON.stringify(skillDirs) === JSON.stringify(manifestNames), 'skills/ directories do not match stack.json');
@@ -58,21 +69,40 @@ async function main() {
         check(Number.isFinite(Date.parse(evidence.observedAt)), `${item.id}: invalid evidence timestamp`);
         check(await pathExists(path.join(REPO_ROOT, evidence.test || 'missing')), `${item.id}: evidence test file missing`);
       }
-      const skill = manifest.skills.find((entry) => entry.coverageId === item.id);
-      check(skill && skill.name === item.adaptedName && skill.path === item.adaptedPath, `${item.id}: adapted skill missing from manifest`);
+      if (item.kind === 'skill') {
+        const skill = manifest.skills.find((entry) => entry.coverageId === item.id);
+        check(skill && skill.name === item.adaptedName && skill.path === item.adaptedPath, `${item.id}: adapted skill missing from manifest`);
+      } else if (item.kind === 'agent-role') {
+        check(await pathExists(path.join(REPO_ROOT, item.adaptedPath || 'missing')), `${item.id}: adapted role bundle file missing`);
+        const patch = await text(path.join(REPO_ROOT, 'plugins', 'dsh-dbstack', 'cordis.patch.yml'));
+        check(typeof item.adaptedPreset === 'string' && patch.includes(`id: ${item.adaptedPreset}`), `${item.id}: adapted native preset missing`);
+      } else if (item.kind === 'automation-pack') {
+        check(Array.isArray(item.adaptedPaths) && item.adaptedPaths.length === 2 && item.adaptedPaths.every((p) => item.adaptedNames?.includes(path.basename(p))), `${item.id}: automation adaptation paths are incomplete`);
+        for (const adaptedPath of item.adaptedPaths || []) check(await pathExists(path.join(REPO_ROOT, adaptedPath, 'SKILL.md')), `${item.id}: automation skill missing ${adaptedPath}`);
+      } else check(false, `${item.id}: unexpected adapted item kind`);
       check(item.disposition && /dsh-native/.test(item.disposition), `${item.id}: adaptation disposition missing`);
     }
     if (item.status === 'partial-adaptation') check(item.residual && item.residual.length > 80, `${item.id}: partial adaptation needs an explicit residual`);
     check(!/^v0\.1/.test(item.plannedRelease || ''), `${item.id}: pstack adaptation incorrectly scheduled in v0.1`);
   }
   for (const skill of manifest.skills.filter((entry) => entry.origin === 'third-party:pstack')) {
-    check(skill.coverageId && skill.upstreamName && skill.upstreamPath === `upstream/pstack/skills/${skill.upstreamName}/SKILL.md`, `${skill.name}: missing pstack provenance`);
-    check(['manual-dsh-rewrite', 'upstream-derived-dsh-names'].includes(skill.adaptation), `${skill.name}: missing adaptation method`);
     const item = coverage.items.find((entry) => entry.id === skill.coverageId);
-    check(item && item.adaptedPath === skill.path && item.adaptedName === skill.name, `${skill.name}: coverage pointer mismatch`);
+    if (item?.kind === 'skill') {
+      check(skill.upstreamName && skill.upstreamPath === `upstream/pstack/skills/${skill.upstreamName}/SKILL.md`, `${skill.name}: missing pstack skill provenance`);
+      check(item && item.adaptedPath === skill.path && item.adaptedName === skill.name, `${skill.name}: coverage pointer mismatch`);
+    } else {
+      check(item?.kind === 'automation-pack' && skill.upstreamAutomation === item.upstreamPath, `${skill.name}: missing pstack automation provenance`);
+      check(skill.upstreamSource && await pathExists(path.join(REPO_ROOT, skill.upstreamSource)), `${skill.name}: upstream automation source missing`);
+      check(item?.adaptedPaths?.includes(skill.path) && item.adaptedNames?.includes(skill.name), `${skill.name}: automation coverage pointer mismatch`);
+    }
+    check(['manual-dsh-rewrite', 'upstream-derived-dsh-names'].includes(skill.adaptation), `${skill.name}: missing adaptation method`);
   }
   const scheduled = coverage.items.filter((item) => item.plannedRelease === 'v0.2');
   check(scheduled.length === 42 && scheduled.every((item) => ['verified', 'partial-adaptation'].includes(item.status)), 'v0.2 coverage is incomplete');
+  const scheduledV03 = coverage.items.filter((item) => item.plannedRelease === 'v0.3');
+  check(scheduledV03.length === 21 && scheduledV03.every((item) => ['verified', 'partial-adaptation'].includes(item.status)), 'v0.3 coverage is incomplete');
+  check(coverage.items.filter((item) => item.kind === 'skill' && item.adaptedPath).length === coverage.summary.upstreamSkills, 'not every upstream skill is adapted');
+  check(coverage.summary.verifiedSkills === coverage.items.filter((item) => item.kind === 'skill' && item.status === 'verified').length && coverage.summary.partiallyAdaptedSkills === coverage.items.filter((item) => item.kind === 'skill' && item.status === 'partial-adaptation').length, 'skill-level counts differ from coverage items');
   check(coverage.summary.adaptedAndVerified === verified.length && coverage.summary.verifiedAdaptations === verified.length, 'verified coverage summary differs from items');
   check(coverage.summary.partiallyAdapted === partial.length && coverage.summary.adaptedEntryPoints === adapted.length, 'partial coverage summary differs from items');
   check(verified.length + partial.length === adapted.length, 'adapted coverage status counts differ');
@@ -84,7 +114,7 @@ async function main() {
     if (a.bundled) check(manifest.skills.some((s) => s.name === a.name), `${a.name}: bundled asset missing from manifest`);
     else check(!manifest.skills.some((s) => s.name === a.name), `${a.name}: excluded asset leaked into manifest`);
   }
-  const roots = ['skills', 'docs', 'scripts', 'tests', 'inventory'];
+  const roots = ['skills', 'docs', 'scripts', 'tests', 'inventory', 'plugins'];
   const scan = [];
   for (const dir of roots) { const full = path.join(REPO_ROOT, dir); if (await pathExists(full)) { for (const rel of await walkFiles(full)) scan.push(path.join(full, ...rel.split('/'))); } }
   for (const file of ['README.md', 'README.zh-CN.md', 'LICENSE', 'stack.json', 'coverage.json', 'THIRD_PARTY_NOTICES.md']) { const p = path.join(REPO_ROOT, file); if (await pathExists(p)) scan.push(p); }

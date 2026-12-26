@@ -8,9 +8,15 @@ dbstack combines original work with third-party skills whose licenses are retain
 - License: MIT, Copyright (c) 2026 Lauren Tan. Full text: [upstream/pstack/LICENSE](upstream/pstack/LICENSE).
 - Snapshot: original bytes under `upstream/pstack/`, including its own manifest, docs, agents, automation and skill files. It is not installed by the installer and is not claimed DSH-compatible as raw source.
 
-## Adapted pstack skills (v0.2)
+## Adapted pstack skills (v0.2–v0.3)
 
-The installer carries 42 derived skills named `pstack-<upstream-name>` under `skills/`. They are adaptations, not the raw upstream files: 30 are generated from upstream bodies with prefixed skill references and reviewed descriptions; 12 are hand-adapted to DSH. All are distributed under pstack's MIT license, Copyright (c) 2026 Lauren Tan, and each adapted directory contains the upstream LICENSE. Their provenance, adaptation method, and verification boundary are recorded in `stack.json` and `coverage.json`. Nothing in the MIT root license overrides these notices. `pstack-poteto-mode` is a partial DSH rewrite, not the complete upstream Poteto bundle.
+The installer carries 62 pstack-derived skills named `pstack-<upstream-name>` (and two benny workflow names) under `skills/`. They are adaptations, not the raw upstream files: all 60 upstream skills are included (42 added in v0.2 and 18 in v0.3), plus two on-demand workflows adapted from the MIT benny automation pack. Of these, 37 skill entries are generated from upstream bodies with prefixed skill references and reviewed descriptions, and 25 are hand-adapted to DSH. All are distributed under pstack's MIT license, Copyright (c) 2026 Lauren Tan; each adapted directory contains the upstream LICENSE. The `pstack-statechart` adaptation also carries the upstream MIT-licensed TypeScript scripts/reference files it invokes (the upstream test tree is omitted). Provenance, adaptation method, and verification boundary are recorded in `stack.json` and `coverage.json`. Nothing in the MIT root license overrides these notices. `pstack-poteto-mode` is a partial DSH rewrite, not the complete upstream Poteto bundle; the benny automations are not ported as unattended services.
+
+## Extracted DSH preset template (optional bundle only)
+
+- Source: DSH `@deepseek-ai/dsh-web-app` v0.4.0-alpha.1, `presets/standard.patch.yml` from the installed DSH distribution.
+- License metadata: MIT (`license: MIT` in the installed DSH desktop and dsh-web-app package metadata; desktop author metadata names Hangzhou DeepSeek Artificial Intelligence Co., Ltd.).
+- Stored as `scripts/templates/dsh-standard-plugins.v0.4.0-alpha.1.yml` to compose the optional `dsh-dbstack` bundle's preset module lists and adapted roles. It is configuration reference, not a modified DSH application or an independent DeepSeek plugin release. DSH names are used only to identify compatibility; no endorsement is claimed.
 
 ## Bundled skills
 

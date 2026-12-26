@@ -1,9 +1,9 @@
 {
   "name": "dbstack",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
-  "description": "A portable, provenance-aware DSH-native engineering stack that fuses pstack principles with local engineering tooling.",
+  "description": "dbstack: a portable, provenance-aware DSH-native engineering stack, including adapted skills and optional native agent presets.",
   "license": "MIT",
   "engines": {
     "node": ">=20"

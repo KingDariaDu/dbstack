@@ -10,12 +10,12 @@ import { HEADER, sanitizeCell } from '../skills/pstack-show-me-your-work/scripts
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const manifest = JSON.parse(await fs.readFile(path.join(ROOT, 'stack.json'), 'utf8'));
 const coverage = JSON.parse(await fs.readFile(path.join(ROOT, 'coverage.json'), 'utf8'));
-const pstack = manifest.skills.filter((s) => s.name.startsWith('pstack-'));
+const pstack = manifest.skills.filter((s) => coverage.items.some((i) => i.kind === 'skill' && i.plannedRelease === 'v0.2' && i.adaptedPath === s.path));
 const planned = coverage.items.filter((i) => i.kind === 'skill' && i.plannedRelease === 'v0.2');
 
 test('v0.2 registers 42 pstack adaptations with provenance, licenses, and honest coverage', async () => {
-  assert.equal(manifest.version, '0.2.0');
-  assert.equal(manifest.skills.length, 63);
+  assert.equal(manifest.version, '0.3.0');
+  assert.equal(manifest.skills.length, 83);
   assert.equal(pstack.length, 42);
   assert.equal(planned.length, 42);
   const byId = new Map(coverage.items.map((i) => [i.id, i]));
@@ -70,9 +70,10 @@ test('v0.2 registers 42 pstack adaptations with provenance, licenses, and honest
     }
   }
   assert.ok(resolved.has('skills/pstack-benchmark-checklist/SKILL.md'), 'principle cross-link was not rewritten');
-  assert.equal(coverage.summary.adaptedAndVerified, 41);
-  assert.equal(coverage.summary.partiallyAdapted, 1);
-  assert.equal(coverage.summary.verifiedAdaptations, pstack.filter((s) => byId.get(s.coverageId).status === 'verified').length);
+  assert.equal(coverage.summary.adaptedAndVerified, 56);
+  assert.equal(coverage.summary.partiallyAdapted, 7);
+  assert.equal(coverage.summary.verifiedSkills, 54);
+  assert.equal(pstack.filter((s) => byId.get(s.coverageId).status === 'verified').length, 41);
   for (const item of coverage.items) {
     if (item.plannedRelease === 'v0.2' || item.adaptedPath) continue;
     assert.notEqual(item.status, 'verified', item.id + ': unadapted item claims verified');
@@ -121,7 +122,7 @@ test('portable decision-log helper stamps, sanitizes, and appends TSV rows safel
   } finally { await fs.rm(tmp, { recursive: true, force: true }); }
 });
 
-test('installed DSH provider discovers all 63 entries and exposes every pstack adaptation to the model', { skip: process.env.DBSTACK_DSH_PROVIDER ? false : 'Set DBSTACK_DSH_PROVIDER to the installed dsh-skill-filesystem entry to run this target-runtime check' }, async () => {
+test('installed DSH provider discovers every manifest entry and exposes every pstack adaptation to the model', { skip: process.env.DBSTACK_DSH_PROVIDER ? false : 'Set DBSTACK_DSH_PROVIDER to the installed dsh-skill-filesystem entry to run this target-runtime check' }, async () => {
   const configured = process.env.DBSTACK_DSH_PROVIDER;
   const url = configured.startsWith('file:') ? configured : pathToFileURL(path.resolve(configured)).href;
   const module = await import(url);

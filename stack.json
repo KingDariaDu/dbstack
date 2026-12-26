@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "name": "dbstack",
-  "version": "0.2.0",
-  "description": "A portable, provenance-aware DSH-native engineering stack: curated local skills plus adapted pstack principles and core workflows, with the immutable upstream snapshot retained.",
+  "version": "0.3.0",
+  "description": "A portable, provenance-aware DSH-native engineering stack: curated local skills, all 60 pstack upstream skills adapted under the pstack- namespace, two on-demand benny workflows, and an optional native role preset bundle; the immutable upstream snapshot is retained.",
   "license": "MIT",
   "repository": "https://github.com/KingDariaDu/dbstack",
-  "releaseChannel": "v0.2 DSH-native pstack core",
+  "releaseChannel": "v0.3 DSH-native skills, optional role presets, and benny workflows",
   "requires": {
     "dshTested": [
       "0.4.0-alpha.1"
@@ -155,6 +155,26 @@
       "adaptation": "manual-dsh-rewrite"
     },
     {
+      "name": "pstack-arena",
+      "path": "skills/pstack-arena",
+      "origin": "third-party:pstack",
+      "license": "MIT",
+      "upstreamName": "arena",
+      "upstreamPath": "upstream/pstack/skills/arena/SKILL.md",
+      "coverageId": "skill:arena",
+      "adaptation": "manual-dsh-rewrite"
+    },
+    {
+      "name": "pstack-automate-me",
+      "path": "skills/pstack-automate-me",
+      "origin": "third-party:pstack",
+      "license": "MIT",
+      "upstreamName": "automate-me",
+      "upstreamPath": "upstream/pstack/skills/automate-me/SKILL.md",
+      "coverageId": "skill:automate-me",
+      "adaptation": "manual-dsh-rewrite"
+    },
+    {
       "name": "pstack-benchmark-checklist",
       "path": "skills/pstack-benchmark-checklist",
       "origin": "third-party:pstack",
@@ -162,6 +182,26 @@
       "upstreamName": "benchmark-checklist",
       "upstreamPath": "upstream/pstack/skills/benchmark-checklist/SKILL.md",
       "coverageId": "skill:benchmark-checklist",
+      "adaptation": "manual-dsh-rewrite"
+    },
+    {
+      "name": "pstack-benny-reproduce",
+      "path": "skills/pstack-benny-reproduce",
+      "origin": "third-party:pstack",
+      "license": "MIT",
+      "upstreamAutomation": "upstream/pstack/automations/benny",
+      "upstreamSource": "upstream/pstack/automations/benny/skills/reproduce-and-fix-issues/SKILL.md",
+      "coverageId": "automation:benny",
+      "adaptation": "manual-dsh-rewrite"
+    },
+    {
+      "name": "pstack-benny-triage",
+      "path": "skills/pstack-benny-triage",
+      "origin": "third-party:pstack",
+      "license": "MIT",
+      "upstreamAutomation": "upstream/pstack/automations/benny",
+      "upstreamSource": "upstream/pstack/automations/benny/skills/triage-issue-reports/SKILL.md",
+      "coverageId": "automation:benny",
       "adaptation": "manual-dsh-rewrite"
     },
     {
@@ -175,6 +215,16 @@
       "adaptation": "manual-dsh-rewrite"
     },
     {
+      "name": "pstack-bro",
+      "path": "skills/pstack-bro",
+      "origin": "third-party:pstack",
+      "license": "MIT",
+      "upstreamName": "bro",
+      "upstreamPath": "upstream/pstack/skills/bro/SKILL.md",
+      "coverageId": "skill:bro",
+      "adaptation": "upstream-derived-dsh-names"
+    },
+    {
       "name": "pstack-correct",
       "path": "skills/pstack-correct",
       "origin": "third-party:pstack",
@@ -183,6 +233,26 @@
       "upstreamPath": "upstream/pstack/skills/correct/SKILL.md",
       "coverageId": "skill:correct",
       "adaptation": "manual-dsh-rewrite"
+    },
+    {
+      "name": "pstack-create-formal-verification-skill",
+      "path": "skills/pstack-create-formal-verification-skill",
+      "origin": "third-party:pstack",
+      "license": "MIT",
+      "upstreamName": "create-formal-verification-skill",
+      "upstreamPath": "upstream/pstack/skills/create-formal-verification-skill/SKILL.md",
+      "coverageId": "skill:create-formal-verification-skill",
+      "adaptation": "upstream-derived-dsh-names"
+    },
+    {
+      "name": "pstack-create-verification-skill",
+      "path": "skills/pstack-create-verification-skill",
+      "origin": "third-party:pstack",
+      "license": "MIT",
+      "upstreamName": "create-verification-skill",
+      "upstreamPath": "upstream/pstack/skills/create-verification-skill/SKILL.md",
+      "coverageId": "skill:create-verification-skill",
+      "adaptation": "upstream-derived-dsh-names"
     },
     {
       "name": "pstack-figure-it-out",
@@ -202,6 +272,76 @@
       "upstreamName": "how",
       "upstreamPath": "upstream/pstack/skills/how/SKILL.md",
       "coverageId": "skill:how",
+      "adaptation": "manual-dsh-rewrite"
+    },
+    {
+      "name": "pstack-in-your-own-words",
+      "path": "skills/pstack-in-your-own-words",
+      "origin": "third-party:pstack",
+      "license": "MIT",
+      "upstreamName": "in-your-own-words",
+      "upstreamPath": "upstream/pstack/skills/in-your-own-words/SKILL.md",
+      "coverageId": "skill:in-your-own-words",
+      "adaptation": "upstream-derived-dsh-names"
+    },
+    {
+      "name": "pstack-interrogate",
+      "path": "skills/pstack-interrogate",
+      "origin": "third-party:pstack",
+      "license": "MIT",
+      "upstreamName": "interrogate",
+      "upstreamPath": "upstream/pstack/skills/interrogate/SKILL.md",
+      "coverageId": "skill:interrogate",
+      "adaptation": "manual-dsh-rewrite"
+    },
+    {
+      "name": "pstack-ketchup",
+      "path": "skills/pstack-ketchup",
+      "origin": "third-party:pstack",
+      "license": "MIT",
+      "upstreamName": "ketchup",
+      "upstreamPath": "upstream/pstack/skills/ketchup/SKILL.md",
+      "coverageId": "skill:ketchup",
+      "adaptation": "manual-dsh-rewrite"
+    },
+    {
+      "name": "pstack-ketchup-video",
+      "path": "skills/pstack-ketchup-video",
+      "origin": "third-party:pstack",
+      "license": "MIT",
+      "upstreamName": "ketchup-video",
+      "upstreamPath": "upstream/pstack/skills/ketchup-video/SKILL.md",
+      "coverageId": "skill:ketchup-video",
+      "adaptation": "manual-dsh-rewrite"
+    },
+    {
+      "name": "pstack-maintain-formal-verification-skill",
+      "path": "skills/pstack-maintain-formal-verification-skill",
+      "origin": "third-party:pstack",
+      "license": "MIT",
+      "upstreamName": "maintain-formal-verification-skill",
+      "upstreamPath": "upstream/pstack/skills/maintain-formal-verification-skill/SKILL.md",
+      "coverageId": "skill:maintain-formal-verification-skill",
+      "adaptation": "upstream-derived-dsh-names"
+    },
+    {
+      "name": "pstack-maintain-verification-skill",
+      "path": "skills/pstack-maintain-verification-skill",
+      "origin": "third-party:pstack",
+      "license": "MIT",
+      "upstreamName": "maintain-verification-skill",
+      "upstreamPath": "upstream/pstack/skills/maintain-verification-skill/SKILL.md",
+      "coverageId": "skill:maintain-verification-skill",
+      "adaptation": "manual-dsh-rewrite"
+    },
+    {
+      "name": "pstack-make-bot-ui",
+      "path": "skills/pstack-make-bot-ui",
+      "origin": "third-party:pstack",
+      "license": "MIT",
+      "upstreamName": "make-bot-ui",
+      "upstreamPath": "upstream/pstack/skills/make-bot-ui/SKILL.md",
+      "coverageId": "skill:make-bot-ui",
       "adaptation": "manual-dsh-rewrite"
     },
     {
@@ -485,6 +625,16 @@
       "adaptation": "upstream-derived-dsh-names"
     },
     {
+      "name": "pstack-recall",
+      "path": "skills/pstack-recall",
+      "origin": "third-party:pstack",
+      "license": "MIT",
+      "upstreamName": "recall",
+      "upstreamPath": "upstream/pstack/skills/recall/SKILL.md",
+      "coverageId": "skill:recall",
+      "adaptation": "manual-dsh-rewrite"
+    },
+    {
       "name": "pstack-reflect",
       "path": "skills/pstack-reflect",
       "origin": "third-party:pstack",
@@ -492,6 +642,26 @@
       "upstreamName": "reflect",
       "upstreamPath": "upstream/pstack/skills/reflect/SKILL.md",
       "coverageId": "skill:reflect",
+      "adaptation": "manual-dsh-rewrite"
+    },
+    {
+      "name": "pstack-reframe",
+      "path": "skills/pstack-reframe",
+      "origin": "third-party:pstack",
+      "license": "MIT",
+      "upstreamName": "reframe",
+      "upstreamPath": "upstream/pstack/skills/reframe/SKILL.md",
+      "coverageId": "skill:reframe",
+      "adaptation": "upstream-derived-dsh-names"
+    },
+    {
+      "name": "pstack-setup-pstack",
+      "path": "skills/pstack-setup-pstack",
+      "origin": "third-party:pstack",
+      "license": "MIT",
+      "upstreamName": "setup-pstack",
+      "upstreamPath": "upstream/pstack/skills/setup-pstack/SKILL.md",
+      "coverageId": "skill:setup-pstack",
       "adaptation": "manual-dsh-rewrite"
     },
     {
@@ -515,6 +685,26 @@
       "adaptation": "manual-dsh-rewrite"
     },
     {
+      "name": "pstack-statechart",
+      "path": "skills/pstack-statechart",
+      "origin": "third-party:pstack",
+      "license": "MIT",
+      "upstreamName": "statechart",
+      "upstreamPath": "upstream/pstack/skills/statechart/SKILL.md",
+      "coverageId": "skill:statechart",
+      "adaptation": "upstream-derived-dsh-names"
+    },
+    {
+      "name": "pstack-swarm",
+      "path": "skills/pstack-swarm",
+      "origin": "third-party:pstack",
+      "license": "MIT",
+      "upstreamName": "swarm",
+      "upstreamPath": "upstream/pstack/skills/swarm/SKILL.md",
+      "coverageId": "skill:swarm",
+      "adaptation": "manual-dsh-rewrite"
+    },
+    {
       "name": "pstack-tdd",
       "path": "skills/pstack-tdd",
       "origin": "third-party:pstack",
@@ -523,6 +713,16 @@
       "upstreamPath": "upstream/pstack/skills/tdd/SKILL.md",
       "coverageId": "skill:tdd",
       "adaptation": "upstream-derived-dsh-names"
+    },
+    {
+      "name": "pstack-teach",
+      "path": "skills/pstack-teach",
+      "origin": "third-party:pstack",
+      "license": "MIT",
+      "upstreamName": "teach",
+      "upstreamPath": "upstream/pstack/skills/teach/SKILL.md",
+      "coverageId": "skill:teach",
+      "adaptation": "manual-dsh-rewrite"
     },
     {
       "name": "pstack-technical-writing",
@@ -576,9 +776,18 @@
   ],
   "coverage": "coverage.json",
   "maturity": {
-    "localSkills": "curated source pack",
-    "pstackAdaptation": "v0.2: 41 adapted entrypoints verified for DSH discovery/load; pstack-poteto-mode partial; later playbooks/roles/packs remain planned. See coverage.json",
-    "pluginInstallation": "manual; plugin_manager/CLI",
+    "localSkills": "21 curated source skills; adapted as needed for portability, not a verbatim copy of the local profile",
+    "pstackAdaptation": "v0.3: all 60 upstream skills have DSH-native entrypoints (54 verified, 6 partial). Both native agent role presets activated in an isolated DSH profile; benny is a partial two-workflow adaptation. Verified means runtime discovery/load or preset activation, not full behavioral parity or LLM compliance. See coverage.json.",
+    "pluginInstallation": "manual; skill pack via scripts/install.mjs or plugin_manager/CLI; optional preset bundle installations are explicit and not automatic",
     "platform": "Windows verified only for DSH 0.4.0-alpha.1"
-  }
+  },
+  "optionalBundles": [
+    {
+      "name": "dsh-dbstack",
+      "path": "plugins/dsh-dbstack",
+      "version": "0.3.0",
+      "status": "optional-not-auto-installed",
+      "note": "Config-only DSH preset bundle: DBStack Engineering, Poteto Agent (dbstack), and Comment Sicko (dbstack). Install explicitly in Plugin Manager/plugin manager tools, then restart the Host and start a new session with the chosen preset."
+    }
+  ]
 }

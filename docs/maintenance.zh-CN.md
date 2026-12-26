@@ -2,35 +2,45 @@
 
 ## 锁定上游
 
-- 上游：https://github.com/cursor/plugins/tree/main/pstack 。`backnotprop/pstack` 是独立镜像，不作为这里的真源。
-- 锁：`upstream/UPSTREAM.json`。哈希是对 `upstream/pstack/` 下全部常规文件的相对 POSIX 路径排序后，逐项更新 `路径 + NUL + 字节 + NUL` 取得；不跟随符号链接。文件数与字节数一并核对。
-- `upstream/pstack/` 保持原样。不要在里面直接修 DSH 内容或升级依赖；在适配层修改，再把映射与验证结果记进 `coverage.json`。
-- 仓库用 `.gitattributes` 禁止文本行尾转换，以免不同平台取出的上游快照字节不同。
+- 上游真源：https://github.com/cursor/plugins/tree/main/pstack 。`backnotprop/pstack` 是独立镜像，不作为真源。
+- 锁：`upstream/UPSTREAM.json`。哈希对 `upstream/pstack/` 全部常规文件按相对 POSIX 路径排序，逐项更新“路径 + NUL + 字节 + NUL”；不跟随符号链接。文件数、字节数与版本一并核对。
+- `upstream/pstack/` 保持原样，不直接修或升级；修改在适配层，映射与实测写进 `stack.json`／`coverage.json`。`.gitattributes` 禁止行尾转换，确保跨平台取出的快照一致。
 
 ## 更新检查单
 
-1. 先确认新的上游 commit 和 pstack 版本，保留旧锁与旧账本以便比较。
-2. 在新 commit 下审阅增删和许可证变化，重新生成快照锁与覆盖账本。新增项不得静默丢失，移除项要更新理由。
-3. 将“上游已变化”“已有 DSH 适配”“适配已在该 DSH 版本验证”分开记录；验证数组只能由可复现实测支撑。
-4. 重新运行 `node scripts/verify.mjs` 和 `node --test tests/*.test.mjs`，并在隔离 `--home` 做安装、幂等、修改保护、回滚与卸载。
-5. 只有需要让用户获得的版本才单独提交、标签、发布并推送；不为凑版本号发布空壳。
+1. 确认新上游 commit 与 pstack 版本，保留旧锁、旧账本和旧验证记录用于比较。
+2. 审阅新增、删除、改名、许可证变化，重生成快照锁；新增与消失项都要有来源和去向，不能悄悄丢失。
+3. 把“上游已有”“dbstack 已适配”“在哪个 DSH 版本实测到哪一步”分开记录。`verified` 只能由能复查的证据支撑；行为没测就不写行为已验证。
+4. 运行 `node scripts/verify.mjs` 和 `node --test tests/*.test.mjs`；在隔离 `--home` 做全新安装、doctor、幂等、升级、本地修改保护、冲突和回滚；用真正 DSH 运行时重跑 opt-in 探测。
+5. 单独提交、annotated tag、推送、创建非草稿 GitHub Release，再从公开标签全新克隆复验；没有实际交付就不为凑版本号发空壳。
 
-## v0.2 适配维护
+## 技能适配维护（v0.2 与 v0.3）
 
-- `coverage.json` 的 `plannedRelease: "v0.2"` 是当前适配边界；`stack.json` 中每个 `third-party:pstack` 条目有 `upstreamName`、`upstreamPath`、`coverageId` 与 `adaptation`。不要直接把 `upstream/pstack/skills` 复制到 `skills/`，那样会带入隐藏模型调用的 frontmatter、Cursor 工具和不存在的引用。
-- 30 个自动派生条目可用 `node scripts/build-pstack-v02.mjs` 重建；脚本读不可变上游和覆盖账本，只覆盖它的目标，不改 21 个本地成品或 12 个手工适配。动手改派生规则后要重新跑校验、运行时探测和安装验收，并复核 `stack.json` 与 `coverage.json` 的证据没有被误留为旧版本。
-- 手工适配集合：`architect`、`benchmark-checklist`、`blast-radius`、`correct`、`figure-it-out`、`how`、`no-comments`、`no-prose`、`poteto-help`、`poteto-mode`、`reflect`、`show-me-your-work`。它们不是 gemini/OpenAI 等外部模型评测产物；修改时必须沿用 DSH 会话真实存在的工具，缺失时说明回退或未执行，不引入付费调用。
-- `pstack-show-me-your-work/scripts/log.mjs` 是正式随包程序，修改后运行 `tests/pstack-v02.test.mjs` 的日志行为测试。不要拿旧 Bash 脚本冒充 Windows DSH 可用。
-- `tests/pstack-v02.test.mjs` 的第三个用例由 `DBSTACK_DSH_PROVIDER` 启用，普通 Node 缺这个环境变量时明确 skipped，不算通过。可达安装模块的环境里设置该模块入口 URL 或路径运行；本机 asar 场景用 DSH 的 asar 感知运行时实例化提供器，结果写进验收记录。`verified` 只表示发现／载入等对应证据；改变措辞使实际证据不再支持它时，应降级而不是保留绿灯。
-- `pstack-poteto-mode` 的 `partial-adaptation` 和 `residual` 是诚实的版本边界，不应为了凑 `adaptedAndVerified` 数目改成 verified；移植后续 playbook 或自动化需单独验证并记录。
+- 构造脚本读不可变上游与覆盖账本：`scripts/build-pstack-v02.mjs` 负责 v0.2 的 30 个派生技能；`scripts/build-pstack-v03.mjs` 负责 v0.3 的 7 个派生技能与每个新目录的 MIT 许可。两边都有真正的手工改写集合，不要整棵复制到 `skills/`；那会把隐藏模型调用的 frontmatter、Cursor 工具和不存在的引用带进来。
+- v0.2 手工：`architect`、`benchmark-checklist`、`blast-radius`、`correct`、`figure-it-out`、`how`、`no-comments`、`no-prose`、`poteto-help`、`poteto-mode`、`reflect`、`show-me-your-work`。
+- v0.3 手工：`arena`、`automate-me`、`interrogate`、`ketchup`、`ketchup-video`、`maintain-verification-skill`、`make-bot-ui`、`recall`、`setup-pstack`、`swarm`、`teach`；另外 `pstack-benny-triage`、`pstack-benny-reproduce` 改编自 MIT benny 自动化包，不是新增上游技能。
+- 原则：只承诺当前 DSH 真有的工具；无独立子 Agent、渲染器、记忆源、网络或权限时说明没有执行或给诚实回退。不引入硬编码付费模型、不自动路由付费调用、不从聊天或日志挖秘密。
+- `pstack-show-me-your-work/scripts/log.mjs` 是有测试的随包程序；`pstack-statechart/scripts/` 和 references 来自上游 MIT（不随其测试）。修改 statechart 后重建/测试启动行为还需单独验证真正 TLC/Lean，不可拿 usage 当证明。
+- 修改派生的规则后重跑构造、校验、提供器探测、配置激活、自动测试和安装验收；不要保留 v0.2 的时间戳或计数当 v0.3 证据。
 
-## DSH 兼容
+## 覆盖账本与部分适配
 
-v0.2 在 Windows、DSH `0.4.0-alpha.1` 下实测了真实文件系统提供器对 63 个候选的发现和载入，以及临时 DSH_HOME 的安装契约；v0.1 当时只有文件级证据。直接调用提供器仍不等于实际新 GUI 会话已加载或模型遵循技能，也不等于其他平台／DSH 版本兼容。DSH 升级后先审阅变更，再在隔离环境复验；不要修改 DSH 安装目录来固化个人规则。
+- `coverage.json` 是机器可读真源。v0.3 有 73 项：全部 60 个上游技能有 `adaptedPath`；另有 2 个原生角色、1 个 benny 自动化适配项，共 63 项有指针。54 个技能 verified、6 个技能 partial；加 2 个角色 verified 和 1 个自动化 partial，共 56 verified／7 partial。安装目录有 83 个。
+- 六个部分技能：`pstack-poteto-mode`（瘦身工作方式，完整 bundle 未移植）、`pstack-ketchup`（文字追进度已改写，图形路线未验证）、`pstack-ketchup-video`（无可信渲染器则诚实退文字）、`pstack-make-bot-ui`（无 Cursor 式 webhook／secret／wake）、`pstack-recall`（有限证据，不挖聊天历史）、`pstack-setup-pstack`（只建议路由，不自动写配置）。`automation:benny` 为部分：只改了两个显式、按权限工作流，没有无人值守 Slack／tracker。
+- 不要为保证“全 verified”而改状态。未来补上真正缺口时另写证据、更新 residual；仍缺就保留 partial 或明确不可用。上游 5 个显式外部引用与 5 组参考资料仍不算随包功能。
+- `tests/pstack-v02.test.mjs`、`tests/pstack-v03.test.mjs` 的提供器用例由 `DBSTACK_DSH_PROVIDER` 启用；普通系统 Node 若不具 asar 能力会显式跳过，跳过不是通过。要用能载入安装模块的 DSH 运行时做实际探测，记录时间与结果；修改断言或正文导致证据不再支持时必须降级。
 
-## 发布 dbstack 本身
+## 可选预设 bundle 维护
 
-- 每个版本独立 commit、annotated tag、GitHub Release、push，发布后核对远端标签与提交一致。
-- 根 LICENSE 只覆盖 dbstack 自写部分；第三方许可不可被它覆盖。校验程序检查随附第三方许可、来源、覆盖账本与私人数据标记。
-- `dsh-persistent-mode` 是单独仓库：版本、标签、Release、安装与验证在它自己的历史里，不把该插件拷贝进 dbstack 冒充独立发布。
-- 不发布 `node_modules`、临时克隆、测试 home、凭据、缓存或本机日志。
+- `plugins/dsh-dbstack` 是可选、配置型 bundle，包名 `dsh-dbstack` 版本与 dbstack 同步（v0.3.0）。`scripts/templates/dsh-standard-plugins.v0.4.0-alpha.1.yml` 是从安装的 `@deepseek-ai/dsh-web-app` `presets/standard.patch.yml` 提取的 MIT 模板；`node scripts/build-dsh-bundle.mjs` 生成配置。DSH 升版必须先重审新模板、模块名、persona、工具配置与 preset API，不能盲换模板。
+- 生成后检查三个预设：DBStack Engineering 保留 standard 工具并仅在那里添加 `poteto_agent`、`comment_sicko` 两个固定角色的 subagent 委派工具；Poteto 角色加载精简 `pstack-poteto-mode`；Comment Sicko 工具表面限定 persona、tool-fs、tool-fs-search、skill-filesystem、tool-skill，write/applyPatch/readImage 关闭但 edit 开启。
+- **不是安全沙箱：** 文件编辑工具仍能改代码；指令约束不能替代宿主权限、测试、diff 审查。不要把角色描述改成已实现内核级 comments-only 强制。
+- 技能安装器不安装 bundle、不改用户 profile。隔离激活用临时 `DSH_HOME` 和显式 `--patch`，`tests/dsh-presets.test.mjs` 由 `DBSTACK_DSH_CLI` 启用。它只证明预设激活与模块组合，未调用模型或子 Agent。以后若做真实角色行为评测，另记证据，不以此代替。
+- 安装 bundle 后必须重启 Host；只刷新客户端不可靠。实际插件管理器安装流程没有在本 bundle 上验收前，不要写成已验证。
+
+## 发布与隐私
+
+- 每个版本独立 commit、annotated tag、GitHub Release、push；发布后核对远端 main、标签解引与提交、从远端标签克隆复验。
+- 根 LICENSE 只覆盖 dbstack 自写部分，第三方声明保留；提取模板来源与 pstack 改编见 `THIRD_PARTY_NOTICES.md`。校验包含隐私标记扫描，但提交前仍要人工看 `git status`、临时探针、用户路径和 token。
+- 不上传临时 clone、测试 home、依赖缓存、会话、日志、凭据或 `.dsh` 配置。
+- `dsh-persistent-mode` 是独立仓库，不把其发布混进 dbstack 版本。

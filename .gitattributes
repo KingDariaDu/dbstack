@@ -1,2 +1,10 @@
 # Preserve exact bytes across platforms; upstream and skill digests are byte-based.
 * -text
+
+# Copied third-party runtime/reference/license files keep upstream bytes,
+# including CRLF. They are not hand-edited by dbstack; skip whitespace linting
+# for these trees while continuing to lint adapted SKILL.md and own code.
+skills/pstack-statechart/scripts/** -whitespace
+skills/pstack-statechart/references/** -whitespace
+skills/pstack-create-verification-skill/references/** -whitespace
+skills/pstack-benny-*/LICENSE -whitespace
