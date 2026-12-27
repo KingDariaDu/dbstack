@@ -4,6 +4,25 @@ All milestones are separate releases. `captured` or `planned` does not mean impl
 
 
 
+## [v1.5.0] — 2026-12-28 — Deterministic ketchup diagrams and captioned video
+
+### Added
+
+- `skills/pstack-ketchup/scripts/ketchup-visual.mjs`: zero-dependency Node validator/layout/SVG renderer plus Edge/Chrome rasterization. Authored connected acyclic facts are limited to 2–6 nodes and at most eight words per label; invalid, disconnected, cyclic, over-dense or unknown input fails explicitly. Emits deterministic 1280×720 SVG and real PNG, never a fabricated screenshot. The skill embeds the actual authored route diagram (`assets/managed-routes.png` and SVG).
+- `skills/pstack-ketchup-video/scripts/ketchup-video.mjs`: preflight, plan, render and verify workflow for 1–10 supplied PNG/JPEG pages with single-line author subtitles, explicit label inventories, same-diagram highlights and fade or cut. Uses local Edge/Chrome plus FFmpeg/FFprobe to compose a silent H.264/yuv420p 30 fps 1280×832 MP4, with a dedicated bottom 112 px subtitle strip. Writes/checks a temporary video before publishing; missing tools or failed validation do not yield a claimed success.
+- `tests/ketchup.test.mjs`: nine pure tests and two opt-in real-tool integration tests covering facts/schema, deterministic layout, failures, exact word/hold rules, screenshot-text exclusion, authored label inventories and actual rasterization/video verification. Shipped `examples/managed-routes-video.json`, rendered three-page assets, machine report and decoded verification frames provide an independent concrete example.
+
+### Changed
+
+- Rewrote both `pstack-ketchup/SKILL.md` and `pstack-ketchup-video/SKILL.md` around the bundled tools, human visual checks, portable evidence and text fallback when tools are absent. Stack/package version **1.5.0**; the optional `dsh-dbstack` bundle remains **0.5.0**, the 83-skill manifest and immutable upstream lock are unchanged.
+- Ledger now **73 = 60 verified + 3 partial + 5 reference-only + 5 excluded-upstream-external**: 58 verified skills and two partial skills, two verified native roles and one partial benny automation. Only `skill:ketchup` and `skill:ketchup-video` are promoted after v1.5 evidence; all earlier evidence and decisions remain. Active tests, coverage/maintenance/preset docs and READMEs now disclose v1.5 rather than stale counts. v1.4 verification/reconciliation are archived.
+
+### Verified / limits
+
+- Focused real-tool suite: **11/11 pass**, no skips, with Chrome/Edge rasterization and Edge + FFmpeg/FFprobe integration. Default full suite on Windows Node 24.15.0: **41 tests, 36 pass, 0 fail, 5 explicit opt-in skips**; real tools were then run separately, not counted as default passes. Repository verifier and installed-runtime self-check PASS without model calls; runtime still reports DSH 0.4.0-rc.1 provider 83/83 loaded and isolated preset activation 1/1.
+- Shipped video: **15.600 s, 468 frames**, H.264/yuv420p, 1280×832, 30 fps, silent. Two 300 ms fades contribute eight blended frames excluded from pure holds. Actual decoded pure holds **8.100 / 3.166667 / 4.066667 s** satisfy **8 / 3 / 4 s** required for **23 / 9 / 10** added subtitle-plus-declared-label words. All three actual frames were visually checked at full size and the last frame also at half size.
+- Bounded capability, not universal semantic or behavior proof: authored acyclic process diagrams rather than screenshots; explicit labels rather than OCR (undeclared screenshot text is not counted); bitmap inputs, single-line subtitles, fade/cut, no audio or arbitrary animation; Windows toolchain tested. Automated checks use template matching/PTS/subtitle-strip pixel evidence and cannot establish truth or universal readability.
+
 ## [v1.4.0] — 2026-12-27 — Managed pstack route policy
 
 ### Added

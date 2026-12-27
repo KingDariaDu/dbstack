@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "title": "Advice becomes a managed policy",
+  "orientation": "horizontal",
+  "nodes": [
+    {
+      "id": "discover",
+      "label": "Discover available routes"
+    },
+    {
+      "id": "approve",
+      "label": "User approves policy"
+    },
+    {
+      "id": "apply",
+      "label": "Write user AGENTS.md"
+    }
+  ],
+  "edges": [
+    {
+      "from": "discover",
+      "to": "approve"
+    },
+    {
+      "from": "approve",
+      "to": "apply"
+    }
+  ],
+  "highlight": [
+    "apply"
+  ]
+}

@@ -1,6 +1,8 @@
+> 归档：以下为 v1.4.0 发布时的账本。现行说明见 [v1.5.0 对账](reconciliation-v1.5.zh-CN.md)。
+
 # dbstack v1.4.0：当前对账
 
-这是 v1.4.0 的现行账本说明；[v1.3.0 历史对账](reconciliation-v1.3.zh-CN.md)与 [v1.0.0 历史对账](reconciliation-v1.0.zh-CN.md)保留当时计数。锁定上游不变：cursor/plugins pstack v0.15.51，commit `3f7f415a493a0d5d42c8a178469f0146e8e7f6a1`，MIT；原始快照与许可证未改。当前安装清单仍为 **83 项技能**，可选 bundle 仍为 **0.5.0**。
+这是 v1.4.0 发布时的账本说明；[v1.3.0 历史对账](reconciliation-v1.3.zh-CN.md)与 [v1.0.0 历史对账](reconciliation-v1.0.zh-CN.md)保留当时计数。锁定上游不变：cursor/plugins pstack v0.15.51，commit `3f7f415a493a0d5d42c8a178469f0146e8e7f6a1`，MIT；原始快照与许可证未改。当前安装清单仍为 **83 项技能**，可选 bundle 仍为 **0.5.0**。
 
 ## 现行数量
 
@@ -34,4 +36,4 @@ v1.3 留下的缺口是只有建议路由，不能把选择持久写出并复核
 
 - `node scripts/verify.mjs`：锁定上游、覆盖分组、指针、隐私与计数一致。`tests/maintenance.test.mjs` 及各版本适配断言防止悄悄改变当前版本或统计。
 - `node --test tests/pstack-routes.test.mjs`：8/8。`node --test tests/*.test.mjs`：30 项中 27 passed、0 failed、3 explicit opt-in skips；真实 DSH 层用 `node scripts/check-runtime.mjs` 单跑，三项 PASS（rc.1；零模型调用）。
-- [v1.4.0 本轮验收记录](verification.zh-CN.md)保存结果与未验证边界。无法归为已验证的缺口必须继续明示。
+- [v1.4.0 本轮验收记录存档](verification-v1.4.0.zh-CN.md)保存结果与未验证边界。无法归为已验证的缺口必须继续明示。

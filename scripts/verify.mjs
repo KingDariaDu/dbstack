@@ -117,7 +117,7 @@ async function main() {
     check(!item.adaptedPath && !item.adaptedPaths && (item.verification || []).length === 0, `${item.id}: non-adapted item claims adaptation evidence`);
   }
   const rec = coverage.reconciliation;
-  check(rec?.release === 'v1.4.0' && rec.lockedCommit === lock.commit && rec.lockedVersion === lock.pluginVersion, 'coverage reconciliation is not tied to the locked release');
+  check(rec?.release === 'v1.5.0' && rec.lockedCommit === lock.commit && rec.lockedVersion === lock.pluginVersion, 'coverage reconciliation is not tied to the locked release');
   check(rec?.counts?.verified === verified.length && rec?.counts?.partiallyAdapted === partial.length && rec?.counts?.referenceOnly === referenceOnly.length && rec?.counts?.explicitlyExcluded === excluded.length && rec?.counts?.unreconciled === 0, 'coverage reconciliation counts differ from items');
   check(verified.length + partial.length + referenceOnly.length + excluded.length === coverage.items.length, 'not every coverage item has a final disposition');
   check(coverage.summary.referenceOnly === referenceOnly.length && coverage.summary.explicitlyExcluded === excluded.length && coverage.summary.unreconciled === 0, 'coverage summary reconciliation counts differ');

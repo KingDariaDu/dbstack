@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "measurement": "Decoded grayscale thumbnails of the actual encoded video are compared with each expected composited frame. Pure frames are within MAE 2.2/255; fade frames are not counted as hold. Per-frame durations come from ffprobe timestamps.",
+  "file": "managed-routes-demo.mp4",
+  "bytes": 189845,
+  "codec": "h264",
+  "pixelFormat": "yuv420p",
+  "width": 1280,
+  "height": 832,
+  "pixFmt": "yuv420p",
+  "fps": 30,
+  "frameCount": 468,
+  "plannedFrameCount": 468,
+  "actualDurationMs": 15600,
+  "plannedDurationMs": 15600,
+  "maxPtsJitterMs": 0.0007,
+  "averageFrameMs": 33.33333404710921,
+  "fadeFramesNotCounted": 8,
+  "pureThresholdMae": 2.2,
+  "decodedFrames": 468,
+  "allFramesMatchAPureSlide": false,
+  "subtitleStrip": {
+    "yFrom": 720,
+    "yToExclusive": 832,
+    "heightPx": 112,
+    "design": "dedicated solid strip below the 1280x720 picture; subtitle is burned in by the compositor and verified on decoded encoded frames"
+  },
+  "slides": [
+    {
+      "index": 1,
+      "subtitle": "The skill only discovers which model routes are available.",
+      "sourceImage": "../assets/route-discover.png",
+      "addedWords": 23,
+      "subtitleWords": 9,
+      "labelWords": 14,
+      "newLabelWords": 14,
+      "requiredHoldMs": 8000,
+      "plannedHoldMs": 8000,
+      "plannedHoldFrames": 240,
+      "measuredHoldMs": 8100,
+      "pureFrames": 243,
+      "firstPureFrame": 0,
+      "lastPureFrame": 242,
+      "visibleFrameRange": [
+        0,
+        242
+      ],
+      "midFrame": 121,
+      "midPtsSeconds": 4.033333,
+      "medianFrameError": 0.695,
+      "evidenceFrame": "verification/slide-01.png",
+      "subtitleCheck": {
+        "checked": true,
+        "fontPx": 38,
+        "glyphPixels": 9242,
+        "peakGray": 255,
+        "backgroundGray": 34,
+        "bbox": {
+          "xMin": 151,
+          "xMax": 1127,
+          "yMin": 760,
+          "yMax": 797
+        },
+        "insideDedicatedStrip": true,
+        "contrastGap": 221
+      },
+      "ok": true
+    },
+    {
+      "index": 2,
+      "subtitle": "You review the proposed routes and approve the policy.",
+      "sourceImage": "../assets/route-approve.png",
+      "addedWords": 9,
+      "subtitleWords": 9,
+      "labelWords": 14,
+      "newLabelWords": 0,
+      "requiredHoldMs": 3000,
+      "plannedHoldMs": 3000,
+      "plannedHoldFrames": 90,
+      "measuredHoldMs": 3166.667,
+      "pureFrames": 95,
+      "firstPureFrame": 247,
+      "lastPureFrame": 341,
+      "visibleFrameRange": [
+        247,
+        341
+      ],
+      "midFrame": 294,
+      "midPtsSeconds": 9.8,
+      "medianFrameError": 0.68,
+      "evidenceFrame": "verification/slide-02.png",
+      "subtitleCheck": {
+        "checked": true,
+        "fontPx": 38,
+        "glyphPixels": 9036,
+        "peakGray": 255,
+        "backgroundGray": 34,
+        "bbox": {
+          "xMin": 160,
+          "xMax": 1117,
+          "yMin": 760,
+          "yMax": 797
+        },
+        "insideDedicatedStrip": true,
+        "contrastGap": 221
+      },
+      "ok": true
+    },
+    {
+      "index": 3,
+      "subtitle": "Approval writes the managed block; the remove command undoes it.",
+      "sourceImage": "../assets/route-apply.png",
+      "addedWords": 10,
+      "subtitleWords": 10,
+      "labelWords": 14,
+      "newLabelWords": 0,
+      "requiredHoldMs": 4000,
+      "plannedHoldMs": 4000,
+      "plannedHoldFrames": 120,
+      "measuredHoldMs": 4066.667,
+      "pureFrames": 122,
+      "firstPureFrame": 346,
+      "lastPureFrame": 467,
+      "visibleFrameRange": [
+        346,
+        467
+      ],
+      "midFrame": 407,
+      "midPtsSeconds": 13.566667,
+      "medianFrameError": 0.702,
+      "evidenceFrame": "verification/slide-03.png",
+      "subtitleCheck": {
+        "checked": true,
+        "fontPx": 34,
+        "glyphPixels": 9160,
+        "peakGray": 255,
+        "backgroundGray": 34,
+        "bbox": {
+          "xMin": 107,
+          "xMax": 1171,
+          "yMin": 761,
+          "yMax": 794
+        },
+        "insideDedicatedStrip": true,
+        "contrastGap": 221
+      },
+      "ok": true
+    }
+  ],
+  "failures": [],
+  "ok": true
+}

@@ -2,16 +2,16 @@
 
 **一套可迁移、对 DSH 原生友好的工程栈。** 方法论来自 [cursor/plugins 中的 pstack](https://github.com/cursor/plugins/tree/main/pstack)。dbstack 保留不可变上游快照和逐项来源，把经过整理的本地技能与 DSH 适配合分层、分版本发布。
 
-> **当前 v1.4.0「可持久生效的 pstack 路由策略」**：`pstack-setup-pstack` 现在提供明确且需用户批准的流程：核对已安装提供器的真实目录与推理强度、写受管用户级 `AGENTS.md` 策略块及结构化 `pstack-routes.json`，再验证幂等、漂移、修复和移除。这是原生 always-applied 的指令级路由，不是调度器拦截，也不承诺每个模型都会遵守；隔离测试未改真实桌面 profile。技能清单仍是 **83 个**；当前账本 **73 = 58 verified + 5 partial + 5 仅参考 + 5 上游显式排除**。详见[验收记录](docs/verification.zh-CN.md)、[v1.3.0 原生召回证据](experiments/native-recall-v1.3/REPORT.md)与[当前对账](docs/reconciliation-v1.4.zh-CN.md)。可选 bundle 仍为 0.5.0。
+> **当前 v1.5.0「已验证的 ketchup 小图与字幕视频」**：`pstack-ketchup` 随包提供从作者声明的有向无环事实生成小图的确定性渲染器；`pstack-ketchup-video` 把至多十张已提供图片与烧录在底部单行字幕组成静音 MP4，并实测每页新增字幕/标签词对应的纯停留时长。两项均用真实、零模型工具运行升级为 verified，同时保留明确边界：图不是截图，标签必须由作者声明，不做 OCR。技能清单仍为 **83 个**、可选 bundle 仍为 **0.5.0**；当前账本 **73 = 60 verified + 3 partial + 5 仅参考 + 5 上游显式排除**。详见[v1.5.0 验收记录](docs/verification.zh-CN.md)与[当前对账](docs/reconciliation-v1.5.zh-CN.md)；v1.4 路由、v1.3 原生召回的有限证据继续保留。
 
-[English](README.md) · [v1.4 当前对账](docs/reconciliation-v1.4.zh-CN.md) · [v1.3 历史对账](docs/reconciliation-v1.3.zh-CN.md) · [v1.0 历史对账](docs/reconciliation-v1.0.zh-CN.md) · [逐项覆盖账本](docs/coverage.zh-CN.md) · [v1.3.0 验收存档](docs/verification-v1.3.0.zh-CN.md) · [v1.2.0 验收存档](docs/verification-v1.2.0.zh-CN.md) · [v1.1.0 验收存档](docs/verification-v1.1.0.zh-CN.md) · [v1.0.0 验收存档](docs/verification-v1.0.0.zh-CN.md) · [原生角色预设](docs/presets.zh-CN.md) · [v0.3.0 验收存档](docs/verification-v0.3.0.zh-CN.md) · [v0.2.0 验收存档](docs/verification-v0.2.0.zh-CN.md) · [v0.1.0 验收存档](docs/verification-v0.1.0.zh-CN.md)
+[English](README.md) · [v1.5 当前对账](docs/reconciliation-v1.5.zh-CN.md) · [v1.4 路由历史对账](docs/reconciliation-v1.4.zh-CN.md) · [v1.3 历史对账](docs/reconciliation-v1.3.zh-CN.md) · [v1.0 历史对账](docs/reconciliation-v1.0.zh-CN.md) · [逐项覆盖账本](docs/coverage.zh-CN.md) · [v1.4.0 验收存档](docs/verification-v1.4.0.zh-CN.md) · [v1.3.0 验收存档](docs/verification-v1.3.0.zh-CN.md) · [v1.2.0 验收存档](docs/verification-v1.2.0.zh-CN.md) · [v1.1.0 验收存档](docs/verification-v1.1.0.zh-CN.md) · [v1.0.0 验收存档](docs/verification-v1.0.0.zh-CN.md) · [原生角色预设](docs/presets.zh-CN.md) · [v0.3.0 验收存档](docs/verification-v0.3.0.zh-CN.md) · [v0.2.0 验收存档](docs/verification-v0.2.0.zh-CN.md) · [v0.1.0 验收存档](docs/verification-v0.1.0.zh-CN.md)
 
 ## 新设备：先在隔离 home 试用
 
-需要 Node.js 20 或更新版本。v1.4 路由契约与真实运行时自检已在 Windows + DSH `0.4.0-rc.1` 实测；更早的证据层保留各自记录的 `0.4.0-alpha.1` 运行，无需 npm install。
+需要 Node.js 20 或更新版本，无 npm 依赖；核心安装与校验只需要 Node。可选 ketchup 小图另需本机 Edge/Chrome 可执行文件，视频还需 FFmpeg 与 FFprobe；生成前先确认工具可用，缺失时按各技能说明回退，不伪造产物。v1.5 在 Windows、Node 24.15.0、Edge 159、FFmpeg/FFprobe 9.0.2 实测，零模型调用。v1.4 路由契约与运行时自检另在 Windows + DSH `0.4.0-rc.1` 实测；更早证据保留各自记录的 `0.4.0-alpha.1` 运行。
 
 ```powershell
-git clone --branch v1.4.0 --depth 1 https://github.com/KingDariaDu/dbstack.git
+git clone --branch v1.5.0 --depth 1 https://github.com/KingDariaDu/dbstack.git
 cd dbstack
 node scripts/verify.mjs
 node scripts/install.mjs --home D:\temp\dsh-dbstack --dry-run
@@ -25,24 +25,25 @@ node scripts/doctor.mjs --home D:\temp\dsh-dbstack --json
 
 同名同内容且未受管的技能原样保留；未受管冲突默认拒绝，`--force` 先备份再替换，`--uninstall` 可恢复备份；受管技能的本地修改默认保留。详见 `node scripts/install.mjs --help`。
 
-## 交付内容与验证层级（v1.4 当前账本；保留此前证据层级）
+## 交付内容与验证层级（v1.5 当前账本；保留此前证据层级）
 
 | 组件 | 实际交付与边界 |
 |---|---|
 | 本地精选 | 21 个，沿用 v0.1 审计结果。原 `architect`、`sharpen`、`tdd` 与同名 `pstack-*` 仍相互独立。 |
-| pstack 全部 60 个上游技能 | 24 条原则、v0.2 的 18 个核心、v0.3 新增 18 个，统一用 `pstack-<上游名>`。**56 个技能 verified，4 个技能 partial；60 个入口都已适配并可被发现、载入。** 逐项以 `coverage.json` 为准。 |
-| v0.3 新增 18 个技能 | `arena`、`automate-me`、`bro`、`create-formal-verification-skill`、`create-verification-skill`、`in-your-own-words`、`interrogate`、`ketchup`、`ketchup-video`、`maintain-formal-verification-skill`、`maintain-verification-skill`、`make-bot-ui`、`recall`、`reframe`、`setup-pstack`、`statechart`、`swarm`、`teach`。其中 7 个由上游文本派生、11 个手工改成 DSH 版。 |
-| 剩余四个技能部分适配 | `pstack-poteto-mode`：精简工作方式，原版完整包未移植；`pstack-ketchup`：只读文本追进度，未验证图形路线；`pstack-ketchup-video`：没有随包且验证过的视频渲染器；`pstack-make-bot-ui`：没有 Cursor webhook、secret-request、Grok wake 等价物。每项 `residual` 明说缺口。`pstack-recall` 在 v1.3、`pstack-setup-pstack` 在 v1.4 分别追加证据后升级。 |
+| pstack 全部 60 个上游技能 | 24 条原则、v0.2 的 18 个核心、v0.3 的 18 个，统一用 `pstack-<上游名>`。**58 个技能 verified，2 个技能 partial；60 个入口都已适配并可被发现、载入。** 逐项以 `coverage.json` 为准。 |
+| v0.3 新增 18 个技能 | `arena`、`automate-me`、`bro`、`create-formal-verification-skill`、`create-verification-skill`、`in-your-own-words`、`interrogate`、`ketchup`、`ketchup-video`、`maintain-formal-verification-skill`、`maintain-verification-skill`、`make-bot-ui`、`recall`、`reframe`、`setup-pstack`、`statechart`、`swarm`、`teach`。其中 7 个由上游文本派生，其余为手工 DSH 版（含 v1.3–v1.5 升级）。 |
+| 剩余两个技能部分适配 | `pstack-poteto-mode`：精简工作方式，完整 playbooks/worker 未移植；`pstack-make-bot-ui`：没有 Cursor webhook、secret-request、Grok wake 等价物。`pstack-recall`、`pstack-setup-pstack`、`pstack-ketchup`、`pstack-ketchup-video` 分别在 v1.3、v1.4、v1.5 追加证据升级为 verified，有限验证不等同于完全行为等价。 |
 | benny 两个按需工作流 | `pstack-benny-triage`、`pstack-benny-reproduce` 由 pstack 自动化 MIT 材料手工改写；只在用户选定报告或授权复现时调用，没有后台监听，没有 Slack 状态回写、tracker 适配或自动发布。自动化包整体仍是 `partial-adaptation`。 |
 | 可选原生 bundle `dsh-dbstack` v0.5.0 | 配置型独立 bundle，在 `plugins/dsh-dbstack/`；贡献 **DBStack Engineering**、**Poteto Agent (dbstack)**、**Comment Sicko (dbstack)** 三个预设，并组合官方的原生会话检索工具组。技能安装器不会自动安装，也不改已有 standard 会话预设。保留 Comment Sicko 的完整适配契约和去掉阻塞性宿主 Cordis introspection 的 Poteto 委派；Engineering 标准工具保持。 |
 | 运行时载入与激活证据（v1.0 基础） | 安装的 DSH `0.4.0-alpha.1` 文件系统提供器发现 83、载入正文 83；60 个 `pstack-*` 全部 `modelInvocable:true`、`userInvocable:true`。隔离 web profile 启动可选 bundle 后，三个预设全部列出且模块组合正确，无 broken、无 leakedServices。该层证据本身没有调用模型或子 Agent。 |
 | 小样本真实模型行为证据（v1.1 新增） | 独立临时 profile、仅授权 flash-lite low。TDD 每臂 3 次：全部正确、treatment 加载技能 3/3、先测红绿 1/3 对 3/3、严格完整 TDD 1/3 对 2/3；无正确率优势结论。[报告](experiments/flashlite-v1/REPORT.md)逐项列出偏差。原生 Poteto 首次实际委派因 `tool-cordis` 等待而失败，已丢弃为行为证据；修复后的新会话成功。Comment Sicko 的编辑结果 3/3，但首次签名与报告边界各有偏离，完整契约 1/3。 |
 | 原生跨会话召回（v1.3 新增） | `pstack-recall` 使用五个 DSH 原生只读工具：`session_search`、`session_event_search`、`session_trace`、`session_event_trace`、`session_event_read`；它们按精确工作区授权并始终排除发起查询的当前会话。一个全新临时 `DSH_HOME` 里仅预先写入合成事实，第二个真实 flash-lite low 会话加载技能后检索，取回了 square widgets、保留 audit log、原型已检查但未交付；因为空工作区没有实际产物，模型正确把该状态标为 reported/unverified。隔离激活检查还确认可选 bundle 已注册全部五个工具。这只是小历史验证，不证明超大真实历史总能及时索引。 |
 | 受管的 pstack 路由（v1.4 新增） | `skills/pstack-setup-pstack/scripts/pstack-routes.mjs` 用捕获的真实可选目录结构校验 `provider` / `model` / `reasoning_effort`，拒绝不可用或有歧义的值，为九个 pstack 角色输出有序策略。apply 必须显式批准并指定 home；写入该 home 的 always-applied `AGENTS.md` 中受限的 `dbstack:pstack-routes` 块及 `pstack-routes.json`。隔离测试覆盖保留无关指令和 CRLF、未知提供器/模型/effort、未授权不写、幂等、漂移、修复与移除。没有改真实桌面 home，没有调用模型。 |
+| 确定性小图与字幕视频（v1.5 新增） | `skills/pstack-ketchup/scripts/ketchup-visual.mjs` 校验作者声明的有向无环事实（2–6 框，每标签至多八词），经本地 Edge/Chrome 确定性输出 1280×720 SVG/PNG；随包样例是作者声明的流程示意图，不是截图。`skills/pstack-ketchup-video/scripts/ketchup-video.mjs` 接受 1–10 张 PNG/JPEG、显式字幕与标签清单，在图片下方独立条烧录字幕并合成 H.264/yuv420p、30 fps、fade/cut、静音 MP4。时长把字幕词加上相对紧邻前页新增的显式标签词，以 `ceil(newWords/3)` 秒要求纯停留，fade 不计；检验实际解码帧顺序、停留与字幕像素。随包样例 15.600 秒、468 帧，实测纯停留 8.100/3.166667/4.066667 秒，对应要求 8/3/4 秒；所有实际帧已人工检查。边界：需本机工具，不含 OCR、音频、任意动画或普适语义证明。 |
 | 可执行的无模型运行时自检（v1.2） | `node scripts/check-runtime.mjs` 做三项只读检查：仓库校验；安装的 DSH 文件系统提供器报告 **83/83** 正文载入、**81** 个允许模型调用、**83** 个允许用户调用、**62/62** 个 pstack 条目允许模型调用，只有两个本地精选用户专用技能对模型隐藏；隔离原生预设回归 **1 个测试，1 通过，0 失败，0 跳过**。JSON 记录 `modelCalls: 0` 与 `writesToInstalledProfileOrSkills: false`。 |
 | 安装、诊断、测试 | 自动测试在隔离 home 安装全部 83 个，doctor 全通过，第二次安装 `changed:0` 且状态文件逐字节相同；还覆盖冲突备份恢复、受管升级、本地修改保护。普通 Node 默认套件仍把两个 asar 提供器用例和一个 CLI 激活用例显式 opt-in；新增自检通过安装自身的 asar 运行时跑真实提供器与隔离预设回归，不改变这些默认跳过项。 |
-| v1.4 当前对账 | 73 项都有终态、证据或明确的排除理由。5 组参考材料只作参考，5 个上游明确引用的外部项目不收录；5 个部分适配继续明说缺口，recall 与 setup-pstack 的升级各有追加证据。详见 [当前对账](docs/reconciliation-v1.4.zh-CN.md)与 [v1.0 历史对账](docs/reconciliation-v1.0.zh-CN.md)。 |
-| 维护入口 | `node scripts/check-upstream.mjs` 只读比较锁定 commit 与上游 `main`；发现漂移退出 3，不修改任何文件。`node scripts/check-runtime.mjs` 是已安装运行时的回归入口；校验器和测试强制最终账本闭合并保留缺口，隐私扫描覆盖 `experiments/`。可选 bundle 独立版本 `0.5.0`，随栈版本 `1.4.0` 发布。 |
+| v1.5 当前对账 | 73 项都有终态、证据或明确的排除理由。5 组参考只作参考，5 个上游明确引用的外部项目不收录；仍保留 3 个部分适配项（上述两个技能加 `automation:benny`）。recall、setup-pstack 与两个 ketchup 技能均追加证据后升级。详见[当前对账](docs/reconciliation-v1.5.zh-CN.md)与 [v1.4 历史对账](docs/reconciliation-v1.4.zh-CN.md)。 |
+| 维护入口 | `node scripts/check-upstream.mjs` 只读比较锁定 commit 与上游 `main`；发现漂移退出 3，不改任何文件。`node scripts/check-runtime.mjs` 是安装运行时回归入口；校验器与测试强制当前账本闭合，隐私扫描覆盖 `experiments/`。可选 bundle 独立版本 `0.5.0`，随栈 `1.5.0` 发布。 |
 | 伴侣插件 | [dsh-persistent-mode v0.7.0](https://github.com/KingDariaDu/dsh-persistent-mode) 在独立仓库和 Release；dbstack 只引用，不自动安装。 |
 
 ### 可选原生角色预设：需要你明确安装
@@ -58,9 +59,9 @@ node scripts/doctor.mjs --home D:\temp\dsh-dbstack --json
 
 - **不可变上游：** cursor/plugins commit `3f7f415a493a0d5d42c8a178469f0146e8e7f6a1` 的 pstack v0.15.51 原样保留，643 文件、MIT。`upstream/pstack/` 仅供溯源，安装器不会把它当技能装进去。
 - **命名空间：** 所有上游技能适配为 `pstack-<上游名>`，不覆盖本地精选。适配移除了上游的 `disable-model-invocation: true`；名字、描述、方法、许可和证据在 [stack.json](stack.json) 与 [coverage.json](coverage.json)。v1.4 的 setup-pstack 升级要求用户显式批准并改写 always-applied 指令块，不构成硬性调度拦截。
-- **状态阈值：** 普通技能 `verified` 的起点是 DSH 接受、发现、载入且开放模型调用；角色 `verified` 指隔离 profile 中预设激活、模块组合符合预期、没有报告 broken 或泄漏服务。v1.3 对 recall 还要求实际原生工具调用成功并记录限制；v1.4 对 setup-pstack 要求路由参数经真实目录校验且有隔离受管文件测试，不声称已验证行为合规；v1.1 的行为观察没有升级任何状态。`partial-adaptation` 必须保留 `residual`。任何状态或小样本都不等于模型总会遵守方法、索引总能成功或行为与上游完全等价。当前合计 58 verified、5 partial、5 仅参考、5 上游显式排除。
+- **状态阈值：** 普通技能 `verified` 的起点是 DSH 接受、发现、载入且开放模型调用；角色 `verified` 指隔离 profile 中预设激活、模块组合符合预期、没有报告 broken 或泄漏服务。v1.3 对 recall 追加真实原生工具运行；v1.4 对 setup-pstack 要求路由参数经真实目录校验及隔离受管文件测试；v1.5 对两个 ketchup 技能要求真实排版出图 / 产出并检验视频，工具不可用必须明确失败。v1.1 的行为观察没有升级任何状态。`partial-adaptation` 必须保留 `residual`。任何状态或小样本都不等于模型总会遵守、索引总能成功或与上游完全等价。当前合计 60 verified、3 partial、5 仅参考、5 上游显式排除。
 - **不复制私人环境：** 凭据、cookie、会话、私人 AGENTS 规则、账号、缓存、机器例外都不入库。第三方许可原样保留。`statechart` 随包带 MIT 许可的上游脚本和参考（不带其测试）；Node 24 下仅验证启动脚本能打印 usage／报未知 `--help`，没有执行 TLC/Lean 证明，也没验证外部 Java、mise、TLC、Lean 工具链。
-- **其余账本项：** 73 项全部定性：58 verified、5 partial、5 仅参考、5 上游显式外部排除，无待审项。五个外部引用是上游说明属于 Cursor 内置或 cursor-team-kit、并不在 pstack 源码的能力；本地精选 `de-slop`、`skill-creator` 有独立来源，不冒充其等价移植。
+- **其余账本项：** 73 项全部定性：60 verified、3 partial、5 仅参考、5 上游显式外部排除，无待审项。五个外部引用是上游说明属于 Cursor 内置或 cursor-team-kit、并不在 pstack 源码的能力；本地精选 `de-slop`、`skill-creator` 有独立来源，不冒充其等价移植。
 
 ## 路线与发布
 
@@ -72,7 +73,8 @@ node scripts/doctor.mjs --home D:\temp\dsh-dbstack --json
 - **v1.2.0 可迁移的无模型运行时自检（已发布）**：新增 `scripts/check-runtime.mjs`、asar 感知探测和可执行回归。命令依次运行仓库校验、真实已安装提供器检查、在临时 `DSH_HOME` 激活可选预设，并给出机器可读证据；全程零模型调用。技能、上游源码、bundle 配置和账本终态均未改，也不取代 v1.1 的有限行为证据。
 
 - **v1.3.0 通过可选 bundle 原生跨会话召回（已发布）**：加入官方工作区授权会话检索组，围绕五个原生工具重写 `pstack-recall`；只把 recall 升为 verified，附小样本 flash-lite 真实证据、脱敏轨迹和明确的超大历史／运行时限制。栈 1.3.0，bundle 0.5.0。
-- **v1.4.0 受管 pstack 路由策略（本次发布）**：新增 `pstack-routes.mjs` 与重写的 `pstack-setup-pstack` 流程：从真实目录发现路由、提出显式角色和候选池、要求批准，只写用户级 `AGENTS.md` 的 `dbstack:pstack-routes` 受管块与 `pstack-routes.json`；检测漂移、可修复或移除且不碰无关文本。仅把 `skill:setup-pstack` 升为 verified，使账本为 **58 verified、5 partial**。未新增模型调用、调度器拦截、bundle 变更或 Cursor 档位到 effort 的自动换算。
+- **v1.5.0 ketchup 确定性小图与可验证字幕视频（本次发布）**：新增本地 Node/Edge 图像渲染与 Node/Edge/FFmpeg 静音视频工作流，带真实随包样例、人工可读的帧证据与逐页实测停留。只把 `skill:ketchup` 和 `skill:ketchup-video` 升为 verified，账本为 **60 verified、3 partial**；没有新增模型调用、音频、OCR、任意视觉或 bundle 变更，具体限制写入技能。
+- **v1.4.0 受管 pstack 路由策略（已发布）**：新增 `pstack-routes.mjs` 与重写的 `pstack-setup-pstack` 流程：从真实目录发现路由、提出显式角色和候选池、要求批准，只写用户级 `AGENTS.md` 的 `dbstack:pstack-routes` 受管块与 `pstack-routes.json`；检测漂移、可修复或移除且不碰无关文本。该版只把 `skill:setup-pstack` 升为 verified，未实现调度器拦截或 Cursor 档位到 effort 的自动换算。
 
 ## 许可
 

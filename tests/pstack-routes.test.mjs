@@ -166,8 +166,8 @@ test('the setup-pstack ledger entry points to its contract evidence and current 
   assert.equal(last.kind, 'dsh-native-managed-routing'); assert.equal(last.release, 'v1.4.0'); assert.equal(last.test, 'tests/pstack-routes.test.mjs');
   assert.match(last.runtime, /^DSH 0\.4\.0-rc\.1 \/ Windows$/);
   assert.match(last.result, /7\/7 focused tests pass/); assert.match(last.result, /no model call verified runtime compliance/);
-  assert.equal(coverage.summary.verifiedSkills, 56); assert.equal(coverage.summary.partiallyAdaptedSkills, 4);
-  assert.equal(coverage.summary.verifiedAdaptations, 58); assert.equal(coverage.summary.partiallyAdapted, 5);
-  assert.equal(coverage.reconciliation.release, 'v1.4.0');
+  assert.equal(coverage.summary.verifiedSkills, 58); assert.equal(coverage.summary.partiallyAdaptedSkills, 2);
+  assert.equal(coverage.summary.verifiedAdaptations, 60); assert.equal(coverage.summary.partiallyAdapted, 3);
+  assert.equal(coverage.reconciliation.release, 'v1.5.0');
   for (const rel of ['docs/verification.zh-CN.md', 'docs/verification-v1.3.0.zh-CN.md', 'docs/reconciliation-v1.4.zh-CN.md']) await fs.access(path.join(root, rel));
 });

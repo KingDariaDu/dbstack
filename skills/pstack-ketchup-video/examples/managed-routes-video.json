@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "transition": "fade",
+  "transitionMs": 300,
+  "slides": [
+    {
+      "image": "../assets/route-discover.png",
+      "subtitle": "The skill only discovers which model routes are available.",
+      "labels": [
+        "Advice becomes a managed policy",
+        "Discover available routes",
+        "User approves policy",
+        "Write user AGENTS.md"
+      ]
+    },
+    {
+      "image": "../assets/route-approve.png",
+      "subtitle": "You review the proposed routes and approve the policy.",
+      "labels": [
+        "Advice becomes a managed policy",
+        "Discover available routes",
+        "User approves policy",
+        "Write user AGENTS.md"
+      ]
+    },
+    {
+      "image": "../assets/route-apply.png",
+      "subtitle": "Approval writes the managed block; the remove command undoes it.",
+      "labels": [
+        "Advice becomes a managed policy",
+        "Discover available routes",
+        "User approves policy",
+        "Write user AGENTS.md"
+      ]
+    }
+  ]
+}

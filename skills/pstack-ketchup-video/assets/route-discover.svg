@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-label="Advice becomes a managed policy">
+<defs>
+<pattern id="ketchup-dots" width="32" height="32" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="#172334" opacity="0.075"/></pattern>
+<marker id="ketchup-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#26364B"/></marker>
+<filter id="ketchup-shadow" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="9" stdDeviation="9" flood-color="#172334" flood-opacity="0.16"/></filter>
+</defs>
+<rect width="1280" height="720" fill="#F7F0E5"/>
+<rect width="1280" height="720" fill="url(#ketchup-dots)"/>
+<circle cx="1230" cy="36" r="188" fill="#C9402C" opacity="0.085"/>
+<circle cx="58" cy="692" r="128" fill="#172334" opacity="0.045"/>
+<rect x="76" y="49" width="52" height="8" rx="4" fill="#C9402C"/>
+<text x="76" y="111" font-family="Segoe UI, Aptos, Arial, Microsoft YaHei UI, sans-serif" font-size="48" font-weight="700" letter-spacing="-0.8" fill="#172334">Advice becomes a managed policy</text>
+<path d="M 400 407 C 440.32 407, 443.68 407, 484 407" fill="none" stroke="#26364B" stroke-width="4.5" stroke-linecap="round" marker-end="url(#ketchup-arrow)"/>
+<path d="M 792 407 C 832.32 407, 835.68 407, 876 407" fill="none" stroke="#26364B" stroke-width="4.5" stroke-linecap="round" marker-end="url(#ketchup-arrow)"/>
+<g><rect x="96" y="345" width="304" height="124" rx="24" fill="#C9402C" filter="url(#ketchup-shadow)"/>
+<text font-family="Segoe UI, Aptos, Arial, Microsoft YaHei UI, sans-serif" font-size="32" font-weight="600" text-anchor="middle" fill="#FFF9F1"><tspan x="248" y="399">Discover</tspan><tspan x="248" dy="40">available routes</tspan></text></g>
+<g><rect x="488" y="345" width="304" height="124" rx="24" fill="#172334" filter="url(#ketchup-shadow)"/>
+<text font-family="Segoe UI, Aptos, Arial, Microsoft YaHei UI, sans-serif" font-size="32" font-weight="600" text-anchor="middle" fill="#FFF9F1"><tspan x="640" y="399">User approves</tspan><tspan x="640" dy="40">policy</tspan></text></g>
+<g><rect x="880" y="345" width="304" height="124" rx="24" fill="#172334" filter="url(#ketchup-shadow)"/>
+<text font-family="Segoe UI, Aptos, Arial, Microsoft YaHei UI, sans-serif" font-size="32" font-weight="600" text-anchor="middle" fill="#FFF9F1"><tspan x="1032" y="399">Write user</tspan><tspan x="1032" dy="40">AGENTS.md</tspan></text></g>
+</svg>

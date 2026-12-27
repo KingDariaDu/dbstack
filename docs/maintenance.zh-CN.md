@@ -30,8 +30,8 @@
 
 ## 覆盖账本与部分适配
 
-- `coverage.json` 是机器可读真源。v1.0 最终对账的 73 项为：56 `verified`、7 `partial-adaptation`、5 `reference-only`、5 `excluded-upstream-external`，未对账 0。全部 60 个上游技能有 `adaptedPath`；另有 2 个原生角色、1 个 benny 自动化适配项，共 63 项有指针。54 个技能 verified、6 个技能 partial；加 2 个角色 verified 和 1 个自动化 partial，共 56 verified／7 partial。安装目录有 83 个。v1.1 只向 `skill:tdd`、`skill:poteto-mode`、`agent:poteto-agent`、`agent:comment-sicko` 的 `verification` 追加独立标注的有限真实模型观察，`release:'v1.1.0'`，不改变计数、旧状态、旧证据或 `finalDecision`。更新 `verificationMeaning` 解释两层证据，行为偏差和无效尝试在 `experiments/flashlite-v1/REPORT.md` 保留。不要把追加证据解读为整类角色在所有任务已达到完全合规；若未来要以此升级 partial/verified，必须另定可复查标准与发布。v1.2.0 的无模型自检不新增或改写覆盖观察、状态与计数，只把 runtime 证据做成可重跑工具。**v1.4.0 当前为 58 verified、5 partial、5 reference-only、5 excluded-upstream-external；技能为 56 verified／4 partial。** v1.4 的唯一升级是 `skill:setup-pstack`：追加 `dsh-native-managed-routing` 隔离契约测试、释放旧的残余说明并保留边界；v1.1 的旧观察、v1.3 的 recall 证据和 v1.0 的 `finalDecision` 没有删除。
-- 当前四个部分技能：`pstack-poteto-mode`（瘦身工作方式，完整 bundle 未移植）、`pstack-ketchup`（文字追进度已改写，原视觉路线未补齐）、`pstack-ketchup-video`（没有随包验证的渲染器则诚实退文字）、`pstack-make-bot-ui`（无 DSH 的 Cursor 式 routine／secret-request／wake 等价管线）。`automation:benny` 为部分：只改了两个显式、有权限边界的工作流，没有无人值守 Slack／tracker。`pstack-recall` 在 v1.3.0 已由原生会话工具补到 verified；`pstack-setup-pstack` 在 v1.4.0 因受管路由契约和隔离测试升级，不能再抄旧表把它算 partial。
+- `coverage.json` 是机器可读真源。v1.0 最终对账的 73 项为：56 `verified`、7 `partial-adaptation`、5 `reference-only`、5 `excluded-upstream-external`，未对账 0。全部 60 个上游技能有 `adaptedPath`；另有 2 个原生角色、1 个 benny 自动化适配项，共 63 项有指针。54 个技能 verified、6 个技能 partial；加 2 个角色 verified 和 1 个自动化 partial，共 56 verified／7 partial。安装目录有 83 个。v1.1 只向 `skill:tdd`、`skill:poteto-mode`、`agent:poteto-agent`、`agent:comment-sicko` 的 `verification` 追加独立标注的有限真实模型观察，`release:'v1.1.0'`，不改变计数、旧状态、旧证据或 `finalDecision`。更新 `verificationMeaning` 解释两层证据，行为偏差和无效尝试在 `experiments/flashlite-v1/REPORT.md` 保留。不要把追加证据解读为整类角色在所有任务已达到完全合规；若未来要以此升级 partial/verified，必须另定可复查标准与发布。v1.2.0 的无模型自检不新增或改写覆盖观察、状态与计数，只把 runtime 证据做成可重跑工具。**v1.5.0 当前为 60 verified、3 partial、5 reference-only、5 excluded-upstream-external；技能为 58 verified／2 partial。** v1.3 只升级 recall，v1.4 只升级 setup-pstack，v1.5 只升级 `skill:ketchup` 与 `skill:ketchup-video`：分别追加实际原生工具/受管契约/图像与视频生产的证据，释放过时的残余说明但保留边界。v1.1 的旧观察、旧状态与 `finalDecision` 没有删除。
+- 当前仅两个部分技能：`pstack-poteto-mode`（瘦身工作方式，完整 playbooks/worker 未移植）、`pstack-make-bot-ui`（无 DSH 的 Cursor 式 routine／secret-request／wake 等价管线）。`automation:benny` 为部分：只改了两个显式、有权限边界的手工工作流，没有无人值守 Slack／tracker。`pstack-recall` 在 v1.3.0 已由原生会话工具补到 verified；`pstack-setup-pstack` 在 v1.4.0 因受管路由契约和隔离测试升级；`pstack-ketchup` 与 `pstack-ketchup-video` 在 v1.5.0 因真实本地渲染工作流和检查升级。不能再抄旧表把它们算 partial。
 - 不要为保证“全 verified”而改状态。未来补上真正缺口时另写证据、更新 residual；仍缺就保留 partial 或明确不可用。上游 5 个显式外部引用已是 `excluded-upstream-external`，5 组参考资料为 `reference-only`；每项有 `v1.0.0` 的 `finalDecision` 理由，都不算随包功能。`summary.statusVocabulary` 不再保留待审项，`verify.mjs` 与维护回归禁止新增未分类或没有依据的最终排除。
 - `tests/pstack-v02.test.mjs`、`tests/pstack-v03.test.mjs` 的提供器用例由 `DBSTACK_DSH_PROVIDER` 启用；普通系统 Node 若不具 asar 能力会显式跳过，跳过不是通过。要用能载入安装模块的 DSH 运行时做实际探测，记录时间与结果；修改断言或正文导致证据不再支持时必须降级。
 
@@ -58,6 +58,15 @@
 - `validate` 只读且不需批准；`apply` 必须显式 `--confirm-user-approved --home <path>`，任何无效或不在目录、未经授权的写入都会失败而不落盘。策略写指定 home 的 `AGENTS.md` 受管块与 `pstack-routes.json`，不直接编辑 `MEMORY.md`／`USER.md`，不读取或打印凭据，也不自动写运行中的真实 profile。测试只用临时 home。
 - 该策略依赖 DSH 原生 always-applied 用户级 `AGENTS.md` 加载以及模型按提示向子 Agent 传参。**不是**调度器 hook、内核强制、模型合规实证或 Cursor `budget` 标签到实际 effort 的自动换算。能力表升级只代表准备、校验、授权与文件生命周期契约已被测试，不能把将来模型行为写成已验证。
 - 改动目录格式或 DSH 发现接口时先重新取得真实 `list_subagent_models` 回包，更新技能和测试，再跑 `node --test tests/pstack-routes.test.mjs`、全量默认回归与 `node scripts/check-runtime.mjs`。若运行格式变化而工具尚未兼容，应报告不支持而不是伪造成功；注意 `status` 的漂移检查与 `apply` 修复都只改本工具的受管块。
+
+## Ketchup 本地渲染维护（v1.5）
+
+- `skills/pstack-ketchup/scripts/ketchup-visual.mjs` 是纯 Node 验证/布局/SVG 渲染库和 CLI；PNG 由本机 Edge/Chrome headless 将 SVG 真正栅格化。保持零第三方依赖，不调用模型或外部服务。输入只接受明确 schema 的 2–6 节点、标签至多八词、连通有向无环事实图；未知字段、环、断连、标签超限或不可读排版宁可拒绝，不静默裁字或臆造图。输出是事实示意图，不是屏幕截图。
+- 可用 `preflight --json` 先确认 browser；找不到时报告不可用并由技能退回文字/省略图，不杜撰 PNG。`validate` 只读；`render` 需要 `--spec`、`--out`，可选 `--svg`、`--browser`；若不显式 `--force`，不得覆盖已有输出。临时 browser profile 和 ROM 临时 PNG 必须清理，最终只保留明确产物。修改布局/样式后实际重出随包样例并打开 PNG 检查文字可读性、是否越界与是否遮挡；不要仅凭 SVG 字符串或测试断了就当视觉正确。
+- `skills/pstack-ketchup-video/scripts/ketchup-video.mjs` 复用真实 Edge PNG 合成，要求可用的 Edge/Chrome、FFmpeg、FFprobe。它接受 1–10 页作者提供的 PNG/JPEG、单行字幕及显式标签清单；`plan` 的词数/要求停留是纯逻辑，`render` 才写实际产物。标签不是 OCR：截图文字若未声明就不计入；作者必须诚实列全。不能把依赖缺失、编码失败或后期验证失败写成成功，也不能发布故障生成的半成品。
+- 每页停留要求 `ceil((字幕词数 + 相对紧邻前页新增的标签词数)/3)` 秒；字幕每页重新计。`fade` 毫秒值限制为 100–1000 并在 30 fps 取整，混合帧排除纯停留；`cut` 必须精确。改动计词、字体或时间规则必须同步 SKILL、机器报告、样例与 `tests/ketchup.test.mjs`。验证用实际 FFprobe 流属性、整片解码缩略图的预期帧模板匹配、纯停留排序/长度，以及每页真实帧字幕区间像素检查；这不是语义判真，也不是任意播放器/平台的普适可读性证明。
+- 默认 `node --test tests/ketchup.test.mjs` 只跑纯逻辑并显式跳过真实工具用例。需要验真实工具时在有 Edge 和 FFmpeg 的 Windows 节点设 `$env:KETCHUP_RENDER_TESTS='1'` 再跑；两例真实集成会写入临时目录并验证，不是跳过即通过。样例目前是 1280×832、30 fps、H.264/yuv420p 静音 MP4；若改字体或布局，重新打开实际每页全尺寸/半尺寸帧与过渡帧检查。证据报告不写私有机器路径，视频/PNG 是有意提交的样例产物，临时工作目录不入库。
+- 已知边界保留在 SKILL 和账本：Windows 工具链、位图输入、显式标签、静音、单行字幕、fade/cut，无 OCR、音频或任意动画。browser 与 FFmpeg 版本行为变化后重跑 preflight/真实 opt-in，不要宣称跨平台已验。
 
 ## 发布与隐私
 

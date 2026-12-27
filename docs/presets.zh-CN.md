@@ -1,6 +1,6 @@
-# 可选原生角色预设（bundle v0.5.0，栈 v1.4.0）
+# 可选原生角色预设（bundle v0.5.0，栈 v1.5.0）
 
-`plugins/dsh-dbstack/` 是 dbstack 的可选 DSH 配置型 bundle，包名 `dsh-dbstack`，独立版本 `0.5.0`，随栈 v1.4.0 发布（bundle 自 v1.3.0 起未变）；此前依次是 v0.4.0（v1.1.0 起）和 v0.3.0。它不包含新的模型或凭据，也没有默认启动后台任务；给一个 profile 注册三个 `agent-preset`、把已随 dbstack 安装的技能交给角色使用，并显式组合 DSH 自带的实验性会话检索组。技能安装器不安装它，安装 dbstack 也不会自动改用户 profile。
+`plugins/dsh-dbstack/` 是 dbstack 的可选 DSH 配置型 bundle，包名 `dsh-dbstack`，独立版本 `0.5.0`，随栈 v1.5.0 发布（bundle 自 v1.3.0 起未变）；此前依次是 v0.4.0（v1.1.0 起）和 v0.3.0。它不包含新的模型或凭据，也没有默认启动后台任务；给一个 profile 注册三个 `agent-preset`、把已随 dbstack 安装的技能交给角色使用，并显式组合 DSH 自带的实验性会话检索组。技能安装器不安装它，安装 dbstack 也不会自动改用户 profile。
 
 ## 如何显式启用
 

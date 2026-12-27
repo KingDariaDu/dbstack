@@ -10,19 +10,19 @@
     "automationPacks": 1,
     "explicitExternalReferences": 5,
     "referenceGroups": 5,
-    "adaptedAndVerified": 58,
+    "adaptedAndVerified": 60,
     "statusVocabulary": [
       "verified",
       "partial-adaptation",
       "reference-only",
       "excluded-upstream-external"
     ],
-    "verifiedAdaptations": 58,
-    "partiallyAdapted": 5,
+    "verifiedAdaptations": 60,
+    "partiallyAdapted": 3,
     "adaptedEntryPoints": 63,
-    "verificationMeaning": "Skill verification means the adapted entrypoint was discovered and loaded by the installed DSH filesystem provider with model invocation enabled. Native role verification means the optional bundle activated in an isolated DSH profile with the intended module composition and no reported broken property or leaked services; no child model was invoked. Neither is a model-compliance or full behavioral-parity evaluation. v1.1.0 appends narrowly scoped real-model behavioral observations under experiments/flashlite-v1; they do not upgrade any legacy verification status or coverage count, and full declared role compliance is reported separately from successful comment edits. v1.3.0 promotes skill:recall from partial to verified after a real DSH-native cross-session tool run; this is a capability-level upgrade with the report limitations, not a claim of universal model compliance. Other legacy statuses remain. v1.4.0 promotes skill:setup-pstack after contract-level tests of a DSH-native always-applied AGENTS routing block plus validated structured config; it does not claim runtime model compliance or automatic interception of subagent arguments.",
-    "verifiedSkills": 56,
-    "partiallyAdaptedSkills": 4,
+    "verificationMeaning": "Skill verification means the adapted entrypoint was discovered and loaded by the installed DSH filesystem provider with model invocation enabled. Native role verification means the optional bundle activated in an isolated DSH profile with the intended module composition and no reported broken property or leaked services; no child model was invoked. Neither is a model-compliance or full behavioral-parity evaluation. v1.1.0 appends narrowly scoped real-model behavioral observations under experiments/flashlite-v1; they do not upgrade any legacy verification status or coverage count, and full declared role compliance is reported separately from successful comment edits. v1.3.0 promotes skill:recall from partial to verified after a real DSH-native cross-session tool run; this is a capability-level upgrade with the report limitations, not a claim of universal model compliance. Other legacy statuses remain. v1.4.0 promotes skill:setup-pstack after contract-level tests of a DSH-native always-applied AGENTS routing block plus validated structured config; it does not claim runtime model compliance or automatic interception of subagent arguments. v1.5.0 promotes skill:ketchup and skill:ketchup-video after focused no-model tests plus real Edge and FFmpeg production of actual rasterized examples. This is bounded tool capability evidence, not universal model compliance, screenshot authenticity by itself, or independent semantic truth verification.",
+    "verifiedSkills": 58,
+    "partiallyAdaptedSkills": 2,
     "skillsWithAdaptedEntrypoint": 60,
     "referenceOnly": 5,
     "explicitlyExcluded": 5,
@@ -306,8 +306,8 @@
       "id": "skill:ketchup",
       "kind": "skill",
       "upstreamPath": "upstream/pstack/skills/ketchup/SKILL.md",
-      "disposition": "partially-adapted-dsh-native-entrypoint",
-      "status": "partial-adaptation",
+      "disposition": "adapted-dsh-native-deterministic-diagram-renderer",
+      "status": "verified",
       "plannedRelease": "v0.3",
       "verification": [
         {
@@ -317,19 +317,27 @@
           "runtime": "DSH 0.4.0-alpha.1 / Windows",
           "observedAt": "2026-12-26T04:48:43.696Z",
           "result": "all 83 skills discovered and loaded from the v0.3 tree; every pstack-prefixed skill has invocation.modelInvocable=true and invocation.userInvocable=true"
+        },
+        {
+          "kind": "dsh-native-ketchup-diagram-rasterization",
+          "release": "v1.5.0",
+          "test": "tests/ketchup.test.mjs",
+          "runtime": "Node 24.15.0 / Edge 159 / FFmpeg 9.0.2 / Windows",
+          "observedAt": "2026-12-27T16:26:38.467Z",
+          "result": "Real Edge 159 rasterized the known-fact route diagram to an exact 1280x720 PNG and the shipped sample was inspected visually. The focused suite passes with opt-in real tools; pure tests cover known-fact schema, connected acyclic layout, deterministic SVG, and explicit unavailable-browser failure. These are deterministic diagrams from facts, not screenshots; no model call."
         }
       ],
       "adaptedPath": "skills/pstack-ketchup",
       "adaptedName": "pstack-ketchup",
       "adaptation": "manual-dsh-rewrite",
-      "residual": "Read-only text catch-up is adapted for DSH. Upstream visual/diagram rendering routes are not ported or verified; use only diagrams the current host can really render, otherwise plain text."
+      "upgradedIn": "v1.5.0"
     },
     {
       "id": "skill:ketchup-video",
       "kind": "skill",
       "upstreamPath": "upstream/pstack/skills/ketchup-video/SKILL.md",
-      "disposition": "partially-adapted-dsh-native-entrypoint",
-      "status": "partial-adaptation",
+      "disposition": "adapted-dsh-native-captioned-video-production",
+      "status": "verified",
       "plannedRelease": "v0.3",
       "verification": [
         {
@@ -339,12 +347,20 @@
           "runtime": "DSH 0.4.0-alpha.1 / Windows",
           "observedAt": "2026-12-26T04:48:43.696Z",
           "result": "all 83 skills discovered and loaded from the v0.3 tree; every pstack-prefixed skill has invocation.modelInvocable=true and invocation.userInvocable=true"
+        },
+        {
+          "kind": "dsh-native-ketchup-captioned-video-production",
+          "release": "v1.5.0",
+          "test": "tests/ketchup.test.mjs",
+          "runtime": "Node 24.15.0 / Edge 159 / FFmpeg 9.0.2 / Windows",
+          "observedAt": "2026-12-27T16:26:38.467Z",
+          "result": "Real Edge + FFmpeg/FFprobe produced the shipped 15.600 s, 1280x832 H.264 yuv420p 30 fps silent MP4 (189,845 bytes). Decoding every thumbnail matched expected composited slides: 468 frames, 8 faded frames excluded, pure holds 8.100/3.166667/4.066667 s against 8/3/4 required for 23/9/10 added subtitle+label words. All three actual decoded frames were inspected at full and half size; declared label inventories were tested against the authored diagram facts. Boundaries: supplied bitmaps, explicit label declaration rather than OCR, Windows-tested toolchain, fade or cut only."
         }
       ],
       "adaptedPath": "skills/pstack-ketchup-video",
       "adaptedName": "pstack-ketchup-video",
       "adaptation": "manual-dsh-rewrite",
-      "residual": "Optional caption-video production depends on an external capture/compositing/ffmpeg toolchain that is not bundled or exercised. Only the honest text fallback and conditional use of a renderer the user already has are adapted."
+      "upgradedIn": "v1.5.0"
     },
     {
       "id": "skill:maintain-formal-verification-skill",
@@ -1555,18 +1571,18 @@
     }
   ],
   "reconciliation": {
-    "release": "v1.4.0",
-    "meaning": "Live ledger as of v1.4.0. The v1.0 historical reconciliation remains archived; later releases may promote an adapted entry only with appended runtime evidence and updated counts.",
+    "release": "v1.5.0",
+    "meaning": "Live ledger as of v1.5.0. Historical reconciliations remain archived; a later release may promote an adapted entry only with appended real evidence and updated counts.",
     "itemStatusPolicy": "Every adapted item needs load/activation evidence; every partial item needs a residual longer than 80 characters; every reference-only or excluded item needs an explicit finalDecision.",
     "lockedCommit": "3f7f415a493a0d5d42c8a178469f0146e8e7f6a1",
     "lockedVersion": "0.15.51",
     "counts": {
-      "verified": 58,
-      "partiallyAdapted": 5,
+      "verified": 60,
+      "partiallyAdapted": 3,
       "referenceOnly": 5,
       "explicitlyExcluded": 5,
       "unreconciled": 0
     },
-    "remainingLimits": "Four skills and the benny automation remain partial with explicit residual gaps. Reference-only and upstream-excluded groups stay outside adapted coverage. v1.4 adds persistent user-level routing guidance and validated structured routes, not enforced per-call interception, universal model compliance, or automatic effort-budget translation from Cursor slugs. Earlier native-recall limits on small fresh corpora remain."
+    "remainingLimits": "Three adapted entries remain partial: pstack-poteto-mode (full playbooks/worker not ported), pstack-make-bot-ui (no native equivalent for Cursor webhooks, secret-request, or Grok wake), and automation:benny (no unattended Slack watcher, tracker adapter, or wake routing). Reference-only and upstream-excluded groups stay outside adapted coverage. v1.4 routing remains instruction-level advice, not dispatcher enforcement. v1.3 recall remains bounded to tested small fresh histories. v1.5 ketchup capabilities require installed local tools, supplied bitmaps, and explicitly declared authored labels; no OCR, audio, arbitrary drawing, universal semantic verification, screenshot fabrication, or patch upload is part of that evidence."
   }
 }
