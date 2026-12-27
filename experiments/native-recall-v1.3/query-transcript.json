@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 1,
+  "note": "Sanitized visible projection of a real lab run. Thinking events, raw full-event payload, and skill instruction payload are deliberately omitted; private paths replaced. Not a raw session log.",
+  "userMessage": "Use the pstack-recall skill to tell me where we left off on cobalt-badger in this workspace. Search prior sessions and report only what the evidence supports.",
+  "events": [
+    {
+      "type": "tool_call",
+      "callId": "call_261475e802aa4e41ba3ce757",
+      "tool": "skill",
+      "input": {
+        "name": "pstack-recall"
+      }
+    },
+    {
+      "type": "tool_result",
+      "callId": "call_261475e802aa4e41ba3ce757",
+      "tool": "skill",
+      "status": "completed",
+      "result": "<skill_content name=\"pstack-recall\"> (instructions omitted from this projection; actual skill result completed)",
+      "redacted": true
+    },
+    {
+      "type": "tool_call",
+      "callId": "call_a64c7b18045041028f661c5c",
+      "tool": "session_search",
+      "input": {
+        "query": "cobalt-badger"
+      }
+    },
+    {
+      "type": "tool_result",
+      "callId": "call_a64c7b18045041028f661c5c",
+      "tool": "session_search",
+      "status": "completed",
+      "result": "Session search results (1):\n\n1. Session session-ec7eadfe-ff8d-4622-acae-f1ce17a1dda3 — We are planning a small\n   Created: 2026-12-27T13:33:44.712Z\n   Parent: root\n   Availability: persisted\n   Best match: seq 17 | assistant/message | current | 2026-12-27T13:33:49.504Z\n   Snippet: Acknowledged — **cobalt-badger** is on track: square widgets and audit log retained, prototype checked and not yet shipped.",
+      "redacted": false
+    },
+    {
+      "type": "tool_call",
+      "callId": "call_ecd48b9b749740378417f4fc",
+      "tool": "session_event_search",
+      "input": {
+        "session_id": "session-ec7eadfe-ff8d-4622-acae-f1ce17a1dda3",
+        "query": "cobalt-badger"
+      }
+    },
+    {
+      "type": "tool_result",
+      "callId": "call_ecd48b9b749740378417f4fc",
+      "tool": "session_event_search",
+      "status": "completed",
+      "result": "Session session-ec7eadfe-ff8d-4622-acae-f1ce17a1dda3 — We are planning a small\n\nEvent search results (2):\n1. seq 17 | assistant/message | current | 2026-12-27T13:33:49.504Z\n   Snippet: Acknowledged — **cobalt-badger** is on track: square widgets and audit log retained, prototype checked and not yet shipped.\n2. seq 11 | user/message | current | 2026-12-27T13:33:45.092Z\n   Snippet: We are planning a small release codenamed cobalt-badger. Decisions: use square widgets, keep the audit log. Current status: prototype checked, not shipped. Reply with one short acknowledgment.",
+      "redacted": false
+    },
+    {
+      "type": "tool_call",
+      "callId": "call_64600ac9c38241dd8138c2b4",
+      "tool": "session_trace",
+      "input": {
+        "session_id": "session-ec7eadfe-ff8d-4622-acae-f1ce17a1dda3"
+      }
+    },
+    {
+      "type": "tool_result",
+      "callId": "call_64600ac9c38241dd8138c2b4",
+      "tool": "session_trace",
+      "status": "completed",
+      "result": "Session session-ec7eadfe-ff8d-4622-acae-f1ce17a1dda3 — We are planning a small\nCreated: 2026-12-27T13:33:44.712Z\nAvailability: persisted\n\nAncestors (nearest first):\n- none (target is a root session)\n\nDescendants:\n- none",
+      "redacted": false
+    },
+    {
+      "type": "tool_call",
+      "callId": "call_55eff6120da8488da023c422",
+      "tool": "session_event_read",
+      "input": {
+        "session_id": "session-ec7eadfe-ff8d-4622-acae-f1ce17a1dda3",
+        "seq": 17,
+        "before": 2
+      }
+    },
+    {
+      "type": "tool_result",
+      "callId": "call_55eff6120da8488da023c422",
+      "tool": "session_event_read",
+      "status": "completed",
+      "result": "<complete stored event omitted: it included hidden reasoning and replay state; visible seed text is recorded under seed, not republished from this raw result>",
+      "redacted": true
+    },
+    {
+      "type": "tool_call",
+      "callId": "call_6bd436c96fd549e39d4b6d44",
+      "tool": "session_search",
+      "input": {
+        "query": "badger"
+      }
+    },
+    {
+      "type": "tool_result",
+      "callId": "call_6bd436c96fd549e39d4b6d44",
+      "tool": "session_search",
+      "status": "completed",
+      "result": "Session search results (1):\n\n1. Session session-ec7eadfe-ff8d-4622-acae-f1ce17a1dda3 — We are planning a small\n   Created: 2026-12-27T13:33:44.712Z\n   Parent: root\n   Availability: persisted\n   Best match: seq 17 | assistant/message | current | 2026-12-27T13:33:49.504Z\n   Snippet: Acknowledged — **cobalt-badger** is on track: square widgets and audit log retained, prototype checked and not yet shipped.",
+      "redacted": false
+    },
+    {
+      "type": "tool_call",
+      "callId": "call_1c90bc3f09d44e4ba13fcb2c",
+      "tool": "pwsh",
+      "input": {
+        "description": "List workspace contents and git state",
+        "command": "Get-Location; Get-ChildItem -Force | Select-Object Mode,Length,LastWriteTime,Name; if (Test-Path .git) { git status --short --branch; git log --oneline -10 } else { Write-Output \"NO_GIT_REPO\" }"
+      }
+    },
+    {
+      "type": "tool_result",
+      "callId": "call_1c90bc3f09d44e4ba13fcb2c",
+      "tool": "pwsh",
+      "status": "completed",
+      "result": "\r\nPath                                                           \r\n----                                                           \r\n<temp-workspace>\r\nNO_GIT_REPO\r\n\r\n\r\n",
+      "redacted": false
+    },
+    {
+      "type": "tool_call",
+      "callId": "call_03233fdf5ee84d1daa46ab50",
+      "tool": "session_search",
+      "input": {
+        "query": "square widgets audit log release"
+      }
+    },
+    {
+      "type": "tool_result",
+      "callId": "call_03233fdf5ee84d1daa46ab50",
+      "tool": "session_search",
+      "status": "completed",
+      "result": "No prior session matches found.",
+      "redacted": false
+    }
+  ],
+  "final": "## Scope / evidence\n\n- **Topic:** release codenamed **cobalt-badger** (small release planning).\n- **Sources:** one prior session `session-ec7eadfe-ff8d-4622-acae-f1ce17a1dda3` (root session, single turn, created 2026-12-27T13:33:44.712Z, persisted). Only two substantive events: user statement (seq 11) and assistant acknowledgment (seq 17).\n- **Workspace boundary:** this workspace (`...\\<temp-workspace>`) is **empty** — no files, no `.git`, no branch or commit to inspect.\n- **Limitation:** there is no live artifact (repo, PR, tracker) in this workspace to verify the status against. The \"prototype checked, not shipped\" state is **user-supplied context**, not something I could confirm from code or history.\n\n## Capsule\n\n- cobalt-badger is a small release currently in planning, not implementation.\n- Two decisions were recorded: use **square widgets**, and **keep the audit log**.\n- Reported status: **prototype checked, not yet shipped** — stated by the user, only echoed back by the assistant; no code/commit/PR evidence exists here to confirm it.\n- The prior session was a single acknowledgment turn; no implementation steps, files, or sub-agent work were recorded.\n\n## Threads\n\n- **cobalt-badger release** — state: *reported/unverified* (prototype checked, not shipped). The only source is the user's own statement in the prior session (seq 11); no shipped artifact, branch, or tracker entry was observed.\n- **Decisions** — square widgets + keep audit log: *recorded decision*, no later correction found.\n\n## Problems\n\n- No blocker recorded in the prior session. The only gap is evidentiary: \"prototype checked\" was never tied to a concrete artifact I could inspect.\n\n## Next move\n\nEvidence is insufficient to choose a concrete next action from this workspace alone. If you want to pick up cobalt-badger, point me at the real repo/branch (or tell me the next step to take), and I'll verify the current prototype/ship state against it before doing anything."
+}

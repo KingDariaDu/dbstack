@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "release": "v1.3.0",
+  "label": "native-recall-isolated-query",
+  "model": {
+    "provider": "sensenova",
+    "model": "sensenova-6.8-flash-lite",
+    "reasoningEffort": "low"
+  },
+  "runtime": {
+    "dsh": "0.4.0-alpha.1",
+    "platform": "Windows"
+  },
+  "setup": {
+    "dshHome": "fresh temporary DSH_HOME; copied dedicated lab profile only; not the user desktop host or its full history corpus",
+    "workspace": "fresh empty temporary directory",
+    "history": "one prior synthetic session seeded in the same temporary DSH_HOME and cwd",
+    "bundle": "dbstack plugins/dsh-dbstack v0.5.0, official optional-session-search composition plus skills overlay",
+    "modelCalls": 2,
+    "auxiliaryModelCalls": 0
+  },
+  "result": {
+    "completed": true,
+    "toolErrors": 0,
+    "toolCalls": {
+      "skill": 1,
+      "session_search": 3,
+      "session_event_search": 1,
+      "session_trace": 1,
+      "session_event_read": 1,
+      "pwsh": 1
+    },
+    "priorSessionsReturned": 1,
+    "priorSessionId": "session-ec7eadfe-ff8d-4622-acae-f1ce17a1dda3",
+    "foundDecisions": [
+      "square widgets",
+      "keep the audit log"
+    ],
+    "reportedStatus": "prototype checked, not shipped",
+    "liveArtifactVerified": false,
+    "responseKeptStatusUnverified": true
+  },
+  "privacy": {
+    "projectionOnly": true,
+    "hiddenThinkingOmitted": true,
+    "rawEventReadRedacted": true,
+    "privatePathsRedacted": true
+  }
+}

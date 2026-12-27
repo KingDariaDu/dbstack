@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "note": "Single synthetic setup turn in the same fresh isolated DSH_HOME and workspace. This is the only prior session available to the query.",
+  "sessionId": "session-ec7eadfe-ff8d-4622-acae-f1ce17a1dda3",
+  "userMessage": "We are planning a small release codenamed cobalt-badger. Decisions: use square widgets, keep the audit log. Current status: prototype checked, not shipped. Reply with one short acknowledgment.",
+  "assistantVisibleReply": "Acknowledged — **cobalt-badger** is on track: square widgets and audit log retained, prototype checked and not yet shipped.",
+  "toolsUsedBySeed": 0
+}

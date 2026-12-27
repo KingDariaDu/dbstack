@@ -8,11 +8,11 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (rel) => fs.readFile(path.join(ROOT, rel), 'utf8');
 const json = async (rel) => JSON.parse(await read(rel));
 
-test('optional bundle v0.4.0 carries the repaired role contracts and a portable Poteto delegate', async () => {
-  assert.equal((await json('package.json')).version, '1.2.0');
+test('optional bundle keeps the repaired role contracts and a portable Poteto delegate', async () => {
+  assert.equal((await json('package.json')).version, '1.3.0');
   const manifest = await json('stack.json');
   const bundle = await json('plugins/dsh-dbstack/package.json');
-  assert.equal(bundle.version, '0.4.0');
+  assert.equal(bundle.version, '0.5.0');
   assert.equal(manifest.optionalBundles[0].version, bundle.version);
   const patch = await read('plugins/dsh-dbstack/cordis.patch.yml');
   const poteto = patch.slice(patch.indexOf('    - id: preset-dbstack-poteto-agent'), patch.indexOf('    - id: preset-dbstack-comment-sicko'));

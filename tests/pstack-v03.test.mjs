@@ -11,11 +11,11 @@ const coverage = JSON.parse(await fs.readFile(path.join(ROOT, 'coverage.json'), 
 const v03 = manifest.skills.filter((s) => coverage.items.some((i) => i.kind === 'skill' && i.plannedRelease === 'v0.3' && i.adaptedPath === s.path));
 const benny = manifest.skills.filter((s) => s.coverageId === 'automation:benny');
 const byId = new Map(coverage.items.map((i) => [i.id, i]));
-const modeled = new Set(['bro', 'in-your-own-words', 'reframe', 'create-verification-skill', 'create-formal-verification-skill', 'maintain-formal-verification-skill', 'statechart', 'arena', 'automate-me', 'interrogate', 'swarm', 'teach', 'maintain-verification-skill']);
-const partial = new Set(['ketchup', 'ketchup-video', 'make-bot-ui', 'recall', 'setup-pstack']);
+const modeled = new Set(['bro', 'in-your-own-words', 'reframe', 'create-verification-skill', 'create-formal-verification-skill', 'maintain-formal-verification-skill', 'statechart', 'arena', 'automate-me', 'interrogate', 'swarm', 'teach', 'maintain-verification-skill', 'recall']);
+const partial = new Set(['ketchup', 'ketchup-video', 'make-bot-ui', 'setup-pstack']);
 
 test('v0.3 ships the remaining 18 pstack skills and two explicitly partial benny workflows', async () => {
-  assert.equal(manifest.version, '1.2.0');
+  assert.equal(manifest.version, '1.3.0');
   assert.equal(manifest.skills.length, 83);
   assert.equal(v03.length, 18);
   assert.equal(benny.length, 2);
@@ -55,10 +55,10 @@ test('v0.3 ships the remaining 18 pstack skills and two explicitly partial benny
     else assert.ok(item.residual.length > 80, skill.name + ': partial adaptation needs its limitation stated');
   }
   assert.equal(coverage.items.filter((i) => i.kind === 'skill' && i.adaptedPath).length, 60);
-  assert.equal(coverage.summary.verifiedSkills, 54);
-  assert.equal(coverage.summary.partiallyAdaptedSkills, 6);
-  assert.equal(coverage.summary.adaptedAndVerified, 56);
-  assert.equal(coverage.summary.partiallyAdapted, 7);
+  assert.equal(coverage.summary.verifiedSkills, 55);
+  assert.equal(coverage.summary.partiallyAdaptedSkills, 5);
+  assert.equal(coverage.summary.adaptedAndVerified, 57);
+  assert.equal(coverage.summary.partiallyAdapted, 6);
   assert.equal(coverage.summary.adaptedEntryPoints, 63);
 
   const statechart = await fs.readFile(path.join(ROOT, 'skills/pstack-statechart/SKILL.md'), 'utf8');
@@ -92,7 +92,7 @@ test('native roles are configured as separate opt-in presets with least-privileg
   const directory = path.join(ROOT, bundle.path);
   const pkg = JSON.parse(await fs.readFile(path.join(directory, 'package.json'), 'utf8'));
   assert.equal(pkg.name, bundle.name);
-  assert.equal(pkg.version, '0.4.0');
+  assert.equal(pkg.version, '0.5.0');
   assert.equal(pkg.dsh.bundle.patch, './cordis.patch.yml');
   const config = await fs.readFile(path.join(directory, 'cordis.patch.yml'), 'utf8');
   for (const preset of ['preset-dbstack', 'preset-dbstack-poteto-agent', 'preset-dbstack-comment-sicko']) assert.ok(config.includes('id: ' + preset));

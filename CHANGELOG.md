@@ -3,6 +3,24 @@
 All milestones are separate releases. `captured` or `planned` does not mean implemented or verified.
 
 
+## [v1.3.0] — 2026-12-27 — Native prior-session recall (optional experimental bundle)
+
+### Added
+
+- Optional `dsh-dbstack` bundle **0.5.0** mounts the installed DSH official `optional-session-search` group: isolated session-query SQLite (`:memory:`, first-search index) and the five native read-only prior-session tools, with a 180-second search setting. It is not auto-installed and does not modify the desktop profile.
+- `experiments/native-recall-v1.3/`: a fresh, two-turn synthetic-history run using only the authorized SenseNova 6.8 flash-lite low model. The second turn loaded the skill, found the seeded prior session, verified its trace and recovered both decisions; it correctly marked an unsupported reported status as unverified. Only a redacted visible tool/text projection is public.
+- `tests/native-recall.test.mjs`: configuration/tool coverage, privacy and evidence consistency, and the recall upgrade ledger checks.
+
+### Changed
+
+- `pstack-recall` now uses native same-workspace session search and trace tools, discloses missing tool/storage failures, and prohibits raw-file workarounds or exposing hidden reasoning/replay state from full stored events. Only `skill:recall` is promoted: coverage is **57 verified, 6 partial, 5 reference-only, 5 excluded-upstream-external** (55 verified skills, 5 partial skills; bundle 0.5.0). Historical v1.0 reconciliation and v1.1 observations are preserved.
+- README, coverage, maintenance, preset and v1.3 verification/reconciliation docs record the new evidence and remaining five skills plus benny automation gaps. v1.2 current verification archived to `docs/verification-v1.2.0.zh-CN.md`.
+
+### Verified / limits
+
+- Candidate Windows + DSH 0.4.0-alpha.1: default suite 22 tests, 19 pass, 0 fail, 3 explicit opt-ins skipped; real-DSH preset test separately 1/1 pass; no-model runtime self-check PASS, 83/83 provided, provider model pstack 62/62, `modelCalls:0`.
+- Recall evidence is a small fresh isolated corpus, not reliable indexing at arbitrary real-history scale. Exploratory separate headless processes against the full local history timed out and later returned `SESSION_QUERY_PERSISTENCE_FAILED`; root cause unresolved, not counted as a pass. See the report and verification record for scope.
+
 ## [v1.2.0] — 2026-12-27 — Portable, no-model runtime self-check
 
 ### Added

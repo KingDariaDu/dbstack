@@ -9,15 +9,17 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PROBE = [
   "export const name = 'dbstack-preset-probe';",
-  "export const inject = ['agentPresets'];",
+  "export const inject = ['agentPresets', 'tools'];",
   "export function apply(ctx) {",
   "  setTimeout(async () => {",
   "    try {",
   "      const list = await ctx.agentPresets.list();",
   "      const comps = ctx.agentPresets.inspectCompositions();",
   "      const wanted = ['dbstack', 'dbstack-poteto-agent', 'dbstack-comment-sicko'];",
+  "      const nativeNames = ['session_search', 'session_event_search', 'session_trace', 'session_event_trace', 'session_event_read'];",
   "      const output = wanted.map((id) => ({ id, listed: list.find((x) => x.id === id), modules: (comps.find((c) => c.id === id)?.modules || []).map((m) => m.moduleName), leakedServices: comps.find((c) => c.id === id)?.leakedServices ?? null }));",
-  "      process.stdout.write('DBSTACK_PROBE_RESULT ' + JSON.stringify(output) + '\\n');",
+  "      const nativeTools = Object.fromEntries(nativeNames.map((name) => [name, Boolean(ctx.tools.getRegistration && ctx.tools.getRegistration(name))]));",
+  "      process.stdout.write('DBSTACK_PROBE_RESULT ' + JSON.stringify({ entries: output, nativeTools }) + '\\n');",
   "      process.exit(0);",
   "    } catch (error) { process.stdout.write('DBSTACK_PROBE_ERROR ' + (error?.stack || String(error)) + '\\n'); process.exit(1); }",
   "  }, 1800);",
@@ -43,7 +45,9 @@ test('isolated DSH activates the optional three-preset bundle with the intended 
     assert.equal(result.status, 0, (result.stdout || '') + (result.stderr || ''));
     const marker = (result.stdout || '').split(/\r?\n/).find((line) => line.startsWith('DBSTACK_PROBE_RESULT '));
     assert.ok(marker, 'probe did not report: ' + (result.stdout || '') + (result.stderr || ''));
-    const entries = JSON.parse(marker.slice('DBSTACK_PROBE_RESULT '.length));
+    const probeResult = JSON.parse(marker.slice('DBSTACK_PROBE_RESULT '.length));
+    const entries = probeResult.entries;
+    for (const toolName of ['session_search', 'session_event_search', 'session_trace', 'session_event_trace', 'session_event_read']) assert.ok(probeResult.nativeTools[toolName] === true, 'native session tool missing: ' + toolName + '; got ' + JSON.stringify(probeResult.nativeTools));
     assert.deepEqual(entries.map((e) => e.id), ['dbstack', 'dbstack-poteto-agent', 'dbstack-comment-sicko']);
     for (const entry of entries) {
       assert.ok(entry.listed, entry.id + ': preset was not listed');

@@ -10,19 +10,19 @@
     "automationPacks": 1,
     "explicitExternalReferences": 5,
     "referenceGroups": 5,
-    "adaptedAndVerified": 56,
+    "adaptedAndVerified": 57,
     "statusVocabulary": [
       "verified",
       "partial-adaptation",
       "reference-only",
       "excluded-upstream-external"
     ],
-    "verifiedAdaptations": 56,
-    "partiallyAdapted": 7,
+    "verifiedAdaptations": 57,
+    "partiallyAdapted": 6,
     "adaptedEntryPoints": 63,
-    "verificationMeaning": "Skill verification means the adapted entrypoint was discovered and loaded by the installed DSH filesystem provider with model invocation enabled. Native role verification means the optional bundle activated in an isolated DSH profile with the intended module composition and no reported broken property or leaked services; no child model was invoked. Neither is a model-compliance or full behavioral-parity evaluation. v1.1.0 appends narrowly scoped real-model behavioral observations under experiments/flashlite-v1; they do not upgrade any legacy verification status or coverage count, and full declared role compliance is reported separately from successful comment edits.",
-    "verifiedSkills": 54,
-    "partiallyAdaptedSkills": 6,
+    "verificationMeaning": "Skill verification means the adapted entrypoint was discovered and loaded by the installed DSH filesystem provider with model invocation enabled. Native role verification means the optional bundle activated in an isolated DSH profile with the intended module composition and no reported broken property or leaked services; no child model was invoked. Neither is a model-compliance or full behavioral-parity evaluation. v1.1.0 appends narrowly scoped real-model behavioral observations under experiments/flashlite-v1; they do not upgrade any legacy verification status or coverage count, and full declared role compliance is reported separately from successful comment edits. v1.3.0 promotes skill:recall from partial to verified after a real DSH-native cross-session tool run; this is a capability-level upgrade with the report limitations, not a claim of universal model compliance. Other legacy statuses remain",
+    "verifiedSkills": 55,
+    "partiallyAdaptedSkills": 5,
     "skillsWithAdaptedEntrypoint": 60,
     "referenceOnly": 5,
     "explicitlyExcluded": 5,
@@ -1011,8 +1011,8 @@
       "id": "skill:recall",
       "kind": "skill",
       "upstreamPath": "upstream/pstack/skills/recall/SKILL.md",
-      "disposition": "partially-adapted-dsh-native-entrypoint",
-      "status": "partial-adaptation",
+      "disposition": "adapted-dsh-native-workflow-with-optional-session-search",
+      "status": "verified",
       "plannedRelease": "v0.3",
       "verification": [
         {
@@ -1022,12 +1022,21 @@
           "runtime": "DSH 0.4.0-alpha.1 / Windows",
           "observedAt": "2026-12-26T04:48:43.696Z",
           "result": "all 83 skills discovered and loaded from the v0.3 tree; every pstack-prefixed skill has invocation.modelInvocable=true and invocation.userInvocable=true"
+        },
+        {
+          "kind": "dsh-model-native-recall",
+          "release": "v1.3.0",
+          "test": "experiments/native-recall-v1.3/REPORT.md",
+          "runtime": "DSH 0.4.0-alpha.1 / Windows",
+          "model": "sensenova/sensenova-6.8-flash-lite low",
+          "observedAt": "2026-12-27T13:41:37.147Z",
+          "result": "Real two-session isolated-history run: pstack-recall loaded; native session_search returned the prior seeded session; session_event_search/trace/read also completed; the model recovered both decisions, kept the reported status unverified without live artifacts, and disclosed limits. Five native tools were registered by the optional bundle. This verifies the native workflow on a fresh small corpus, not universal recall quality or reliability on very large histories."
         }
       ],
       "adaptedPath": "skills/pstack-recall",
       "adaptedName": "pstack-recall",
       "adaptation": "manual-dsh-rewrite",
-      "residual": "Upstream cross-thread transcript mining and its external research stack are not ported. The DSH adaptation reads only bounded evidence from the current context or live tools the user authorizes and must report missing evidence rather than invent history."
+      "upgradedIn": "v1.3.0"
     },
     {
       "id": "skill:reflect",
@@ -1538,18 +1547,18 @@
     }
   ],
   "reconciliation": {
-    "release": "v1.0.0",
-    "meaning": "Final accounting of every item at the immutable pstack 0.15.51/3f7f415a493a snapshot. Verified means the adapted entrypoint or preset was actually loaded/activated under DSH 0.4.0-alpha.1 on Windows, not LLM compliance or full behavior parity. Partial means the entrypoint loads while the listed residual capability is not ported. Reference-only and explicitly excluded items are not adapted capability claims.",
+    "release": "v1.3.0",
+    "meaning": "Live ledger as of v1.3.0. The v1.0 historical reconciliation remains archived; later releases may promote an adapted entry only with appended runtime evidence and updated counts.",
     "itemStatusPolicy": "Every adapted item needs load/activation evidence; every partial item needs a residual longer than 80 characters; every reference-only or excluded item needs an explicit finalDecision.",
     "lockedCommit": "3f7f415a493a0d5d42c8a178469f0146e8e7f6a1",
     "lockedVersion": "0.15.51",
     "counts": {
-      "verified": 56,
-      "partiallyAdapted": 7,
+      "verified": 57,
+      "partiallyAdapted": 6,
       "referenceOnly": 5,
       "explicitlyExcluded": 5,
       "unreconciled": 0
     },
-    "remainingLimits": "Seven partial adaptations and their listed capability gaps remain real limits. v1.0 closes accounting at the locked upstream; it does not claim full pstack feature parity, external Cursor-host capabilities, automatic model routing, or unattended integrations."
+    "remainingLimits": "Five skills and the benny automation remain partial with explicit residual gaps. Reference-only and upstream-excluded groups stay outside adapted coverage. v1.3 plugs native prior-session recall through an optional DSH experimental bundle on a fresh small corpus; it does not establish reliable indexing on every large live history, broader external connectors, or complete pstack parity on unspecified hosts."
   }
 }

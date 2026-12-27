@@ -54,12 +54,12 @@ test('upstream maintenance check rejects malformed input and reports query error
 test('v1.0 reconciliation gives every pinned-upstream item a final evidence-backed disposition', async () => {
   const manifest = await readJson('stack.json');
   const coverage = await readJson('coverage.json');
-  assert.equal(manifest.version, '1.2.0');
+  assert.equal(manifest.version, '1.3.0');
   assert.equal(manifest.skills.length, 83);
   assert.equal(coverage.items.length, 73);
   const byStatus = {}; for (const item of coverage.items) (byStatus[item.status] ||= []).push(item);
-  assert.equal(byStatus.verified.length, 56);
-  assert.equal(byStatus['partial-adaptation'].length, 7);
+  assert.equal(byStatus.verified.length, 57);
+  assert.equal(byStatus['partial-adaptation'].length, 6);
   assert.equal(byStatus['reference-only'].length, 5);
   assert.equal(byStatus['excluded-upstream-external'].length, 5);
   assert.equal(Object.keys(byStatus).length, 4, 'no pending status may remain in the v1.0 ledger');
@@ -87,14 +87,15 @@ test('v1.0 reconciliation gives every pinned-upstream item a final evidence-back
     }
   }
   const rec = coverage.reconciliation;
-  assert.equal(rec.release, 'v1.0.0');
+  assert.equal(rec.release, 'v1.3.0');
   assert.equal(rec.lockedVersion, '0.15.51');
   assert.equal(rec.lockedCommit, '3f7f415a493a0d5d42c8a178469f0146e8e7f6a1');
-  assert.deepEqual(rec.counts, { verified: 56, partiallyAdapted: 7, referenceOnly: 5, explicitlyExcluded: 5, unreconciled: 0 });
+  assert.deepEqual(rec.counts, { verified: 57, partiallyAdapted: 6, referenceOnly: 5, explicitlyExcluded: 5, unreconciled: 0 });
   assert.equal(coverage.summary.referenceOnly, 5);
   assert.equal(coverage.summary.explicitlyExcluded, 5);
   assert.equal(coverage.summary.unreconciled, 0);
   assert.ok(!coverage.summary.statusVocabulary.includes('captured-not-adapted'));
   assert.ok(!coverage.summary.statusVocabulary.includes('needs-dsh-capability-review'));
   assert.ok(await fs.stat(path.join(ROOT, 'docs', 'reconciliation-v1.0.zh-CN.md')));
+  assert.ok(await fs.stat(path.join(ROOT, 'docs', 'reconciliation-v1.3.zh-CN.md')));
 });

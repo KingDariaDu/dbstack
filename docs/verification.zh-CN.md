@@ -1,56 +1,53 @@
-# v1.2.0 验收：可迁移的无模型运行时自检
+# v1.3.0 验收：原生跨会话召回
 
-日期：2026-12-27（Asia/Hong_Kong）。栈版本 **1.2.0**；可选 `dsh-dbstack` bundle 仍为 **0.4.0**。本次只在 Windows + DSH `0.4.0-alpha.1` 实测。上一版记录保留在 [v1.1.0 验收存档](verification-v1.1.0.zh-CN.md)。
+日期：2026-12-27（Asia/Hong_Kong）。栈 **1.3.0**，可选 `dsh-dbstack` bundle **0.5.0**。本版只在 Windows + DSH `0.4.0-alpha.1` 实测。上游快照、许可证和锁定 commit 不变，安装清单仍 83 项。上一版记录保留在 [v1.2.0 验收存档](verification-v1.2.0.zh-CN.md)。
 
-## 这一版交付什么
+## 交付与账面变化
 
-- `scripts/check-runtime.mjs`：一条命令依次执行仓库校验、真实已安装 DSH 技能提供器探测和隔离原生预设激活。支持人读输出、`--json`、`--dsh-cli`／`--dsh-node`／`--app-asar` 的显式路径以及有界超时。退出 `0` 是全通过，`2` 是检查失败或运行时不可用，`1` 是用法错误。
-- `scripts/probe-skills.mjs`：由安装自身能读 asar 的 Electron-as-Node 执行；导入真正打包的文件系统技能提供器，列出仓库 `skills/` 并逐项取出正文，核对数量、名字与调用可见性。不是用自造的假清单凑数。
-- `tests/runtime-check.test.mjs`：覆盖参数、缺失运行时、提供器输出篡改、TAP 计数、实机通过和错误 asar 的失败关闭。`package.json` 增加 `check-runtime` 脚本别名。
-- 技能正文、上游快照、可选 bundle 配置、账本终态均未改变。安装清单仍为 83；账本仍为 56 `verified`、7 `partial`、5 `reference-only`、5 `excluded-upstream-external`。这次没有新的模型行为结论。
+- `scripts/build-dsh-bundle.mjs` 生成的 bundle 0.5.0 增加官方 `optional-session-search` 组：`cordis:group`、`isolate.sessionQuery:true`、`@deepseek-ai/dsh-session-query-sqlite` 的 `:memory:`／`openAt:first-search` 和 `@deepseek-ai/dsh-tool-session-query` 的 `searchTimeoutMs:180000`。这是可选的实验性原生功能，不把后端源码假称 dbstack 自写，也不自动写进真实桌面 profile。
+- `skills/pstack-recall/SKILL.md` 改为使用五个原生会话工具；仅同工作区授权查询，失败／缺失明确披露降级，不允许绕过原生接口读取原始文件。完整事件可能带隐藏推理或重放状态，只能引用用户可见决定与真实产物证据。
+- `coverage.json` **仅升级 `skill:recall`**：追加 `dsh-model-native-recall` 证据并删除已补齐的残余说明；保留旧载入证据。当前账本 **57 verified／6 partial／5 reference-only／5 excluded-upstream-external**；技能为 55 verified／5 partial，另有 2 个角色 verified 与 1 个 benny 自动化 partial。v1.0 历史对账与 v1.1 行为观察没有改写。
+- 新增 `tests/native-recall.test.mjs`，更新 v1.3 配置/计数/证据断言；依赖、上游技能或私有运行器未新增到包内。
 
-## 1. 实际执行自检
+## 原生检索能力与真实模型运行
 
-清除 `DBSTACK_DSH_CLI` 与 `DBSTACK_DSH_PROVIDER` 后，以系统 Node v24.15.0 运行 `node scripts/check-runtime.mjs`，退出 **0**、stderr 为空。报告为 **PASS**，栈 `1.2.0` · `win32` · `x64` · Node v24.15.0。
+### 隔离挂载与注册
 
-| 检查 | 实测证据 | 耗时 |
-|---|---|---:|
-| repository | `dbstack verify OK: 1.2.0; 83 skills; upstream 0.15.51 locked at 3f7f415a493a (643 files); coverage 73 items, 56 verified adaptations, 7 partial; inventory 24 local assets with 3 exclusions.` | 787 ms |
-| skills-provider | 安装的 DSH `0.4.0-alpha.1`，自带 Node v24.22.3（Electron 44.11.5）：候选 83、载入正文 **83/83**、允许模型调用 **81**、允许用户调用 **83**、pstack 允许模型 **62/62**；对模型隐藏的恰是 `grill-with-docs`、`setup-matt-pocock-skills` | 515 ms |
-| preset-activation | 在临时 `DSH_HOME` 运行真实隔离 CLI 组合回归：测试 1、通过 1、失败 0、跳过 0 | 4713 ms |
+使用全新临时 `DSH_HOME` 和显式 `--patch` 加载 bundle；实际 DSH 预设服务列出三个既有预设，模块组合检查通过，`broken` 无报告、`leakedServices` 为 `[]`。工具服务实际 `getRegistration` 到 `session_search`、`session_event_search`、`session_trace`、`session_event_trace`、`session_event_read`。`tests/dsh-presets.test.mjs` 的隔离 opt-in 实测 **1 pass、0 fail、0 skip**，不调用模型。它确认组合与注册，不证明每个内置 chat 预设都为这些工具放行，也不表示已在真实 GUI 或桌面 profile 安装。
 
-整次 `check-runtime` JSON 实测总耗时 6424 ms；`"modelCalls":0`、`"writesToInstalledProfileOrSkills":false`。人读输出也明确提示预设激活使用隔离临时 home，且该自检只覆盖完整性、载入与组合，不是 LLM 行为评测。
+### 两回合真实召回（授权 flash-lite）
 
-紧接着实跑 `node scripts/check-runtime.mjs --json` 也退出 0。JSON 的 schemaVersion 为一，name 为 `dbstack-runtime-self-check`，三个检查都为 `pass`，`exitCode:0`；运行时版本 `0.4.0-alpha.1` 是从安装 CLI 的 `--version` 取得。这里只报告本次主机，不宣称其他安装布局无需传路径或可跨平台。
+只在授权的日日新 `sensenova/sensenova-6.8-flash-lite`、`low` 下进行；模型辅助调用 0。模型实际调用合计 2 次：第一回合在新临时 home 和独立空工作区写下合成种子；第二回合由另一个模型回合加载 `pstack-recall`，调用原生工具恢复它。没有将本机完整历史、真实用户资料或凭据复制进公开证据。
 
-## 2. 默认回归与校验
+| 第二回合工具 | 次数 | 实际结果 |
+|---|---:|---|
+| `skill` | 1 | 载入改写的 `pstack-recall` |
+| `session_search` | 3 | 首次查询命中一个先前合成会话；后续完成，最后更宽查询无匹配 |
+| `session_event_search` | 1 | 在命中的旧会话找到用户与助手两条相关事件 |
+| `session_trace` | 1 | 正确报告旧会话为 root、无祖先和后代 |
+| `session_event_read` | 1 | 完成；原始事件含隐藏推理／重放状态，公开投影已脱敏省略 |
+| `pwsh` | 1 | 核实新工作区为空、没有 git |
 
-清除可选环境后，`node scripts/verify.mjs` 退出 0，输出与上表 repository 相同。随后 `node --test tests/*.test.mjs` 退出 0：
+最终实际恢复两项决定：square widgets、保留 audit log；把“prototype checked, not shipped”标为报告中的陈述、未经 live artifact 验证，并说明没有代码、提交、PR 或 tracker 证据。回合 `completed`、exit 0、零工具错误；公开摘要的 `modelCalls:2` 包含种子和查询。证据为 `experiments/native-recall-v1.3/REPORT.md`、`summary.json`、`seed.json`、`query-transcript.json`；最后者是可见调用／结果投影，不是原始会话或隐藏推理。账本证据时间 **2026-12-27T13:41:37.147Z**。
 
-- **20 tests：17 passed，0 failed，3 skipped**，duration_ms 16949.5603（最终候选复跑窗口 2026-12-27T08:02:52Z–08:03:10Z）；
-- 三个跳过正是原有显式 opt-in：两个普通 Node 无法直接载入 asar 的提供器用例，以及需要 `DBSTACK_DSH_CLI` 的预设激活用例。跳过不算通过，自检用安装自身运行时实跑了真实提供器与隔离预设回归；
-- 新的三个运行时自检测试本次均实际运行通过。其中实机用例调用安装 DSH，检查真实版本、83/83 载入、可见性与隐藏项、预设 1/1 以及零模型字段；另有故意传错 asar 路径的负例，报告失败退出 2、提供器无伪证据、预设检查仍独立完成。
-- 未清除环境直接运行会启用更多 opt-in 用例；这里记录的是清掉可选环境后的默认套件数字，不把别的运行方式混算。
+### 这条证据的边界
 
-## 3. 实现中修复的验收问题
+它证明新的 DSH 原生工作流能在新鲜小语料上发现旧会话并核实来源，不证明召回准确率、任意大历史性能或所有模型都服从。分开 headless 进程针对用户约千个真实会话的早期探索，默认 30 秒超时，放宽到 180 秒后仍返回 `SESSION_QUERY_PERSISTENCE_FAILED`，根因未确立；该失败保留在报告，未移真实历史、未改桌面 profile，也未充当通过证据。公开证据审计发现原始事件读取会暴露隐藏推理／重放状态，因此技能和投影均明确隔离这些内容。独立隔离 home 只复制实验 profile 与临时凭据副本；交付前已核对绝对路径并清理该隔离目录，公开仓库不包含它们。
 
-- 预设回归作为 `node:test` 的子进程运行时会继承 `NODE_TEST_CONTEXT` 并被内层框架识别为递归调用而跳过，最初出现“子进程退出 0但实际 0 通过”的危险假象。现在启动子进程时显式删除该环境变量，并强制解析结果必须恰好 1 个测试通过、0 失败、0 跳过才算 PASS。
-- 提供器可见性断言不能只比总数：同时检查候选、正文载入和名字列表与 manifest 的缺失／多余／重复，用户与模型可调用计数、62 个 pstack 对模型可见数，以及隐藏项必须是已载入条目且与模型不可调用数相加等于载入数。
-- 启动器、运行时 exe 或 asar 缺失都失败退出 2 并给可操作提示；提供器输出损坏或退出非零不能留下空证据报 PASS。
+## 本轮实际检查结果
 
-## 4. 证明范围与未验证
+| 检查 | 实际结果 |
+|---|---|
+| `node scripts/build-dsh-bundle.mjs` | 从安装模板重新生成成功；bundle 0.5.0 内容与最终生成结果一致；不动上游和技能适配正文生成流程 |
+| `node scripts/verify.mjs` | exit 0：1.3.0；83 skills；上游 0.15.51、643 文件；73 项中 57 verified、6 partial；24 个本地资产、3 个排除 |
+| `node --test tests/*.test.mjs`（2026-12-27 21:54，Asia/Hong_Kong） | **22 tests：19 pass、0 fail、3 skip**；跳过的是需要显式运行时变量的 2 个真实提供器用例与 1 个隔离预设用例，不当作通过。新 native-recall 2 项通过；安装/冲突/升级/备份、账本和维护回归仍通过 |
+| `DBSTACK_DSH_CLI=<installed dsh.cmd> node --test tests/dsh-presets.test.mjs`（同日 21:55） | **1 pass、0 fail、0 skip**；真实隔离组合及五工具注册通过 |
+| `node scripts/check-runtime.mjs` 与 `--json`（开始 21:55:30，Asia/Hong_Kong） | 两者 exit 0；仓库 738 ms、提供器 493 ms、隔离预设 4322 ms，总 5908 ms；`modelCalls:0`、`writesToInstalledProfileOrSkills:false` |
 
-- **不调用模型。** 本次没有用日日新或任何其他模型跑新实验，没有新增费用、token 或角色合规证据；v1.1 的有限小样本和偏差仍以[实验报告](../experiments/flashlite-v1/REPORT.md)为准。
-- **不替代行为或能力验证。** 83 个技能可被发现和载入，不等于模型会触发、遵循或达到上游效果；三个预设激活不等于 Comment Sicko 每次都遵守注释契约，也不等于 Poteto 完整 parity。七个 partial 的缺口全部保留，TLC/Lean、视频渲染、Slack/tracker、跨会话挖掘等仍在账本中标明。
-- **无模型自检不改用户环境。** 仓库检查只读；提供器探测针对 clone 的 `skills/`；预设回归在隔离临时 `DSH_HOME` 运行并清理。没有把 bundle 安装到真实 desktop profile，也没有验收插件管理器的桌面安装 UI 或运行中桌面会话已经重载新技能。自检实现与测试没有模型凭据读取步骤，但这不是对宿主任意其他行为的系统级审计。
-- **平台边界。** 只验证本机 Windows、DSH `0.4.0-alpha.1` 及其打包 Electron-as-Node/asar 布局；macOS、Linux、其他 DSH 版本未验证。普通系统 Node 不能直接 import 安装目录的 asar 模块，所以自检需找到已安装的 DSH 运行时；其他布局应显式传参并按实际错误处理。
+自检报告 `PASS`：栈 1.3.0，宿主 Node v24.15.0；安装的 DSH `0.4.0-alpha.1` 自带 Node v24.22.3（Electron 44.11.5）。真实文件系统提供器从本仓库发现并载入 **83/83**，模型可见 81、用户可见 83、`pstack-*` 模型可见 **62/62**；仅 `grill-with-docs` 和 `setup-matt-pocock-skills` 两个本地精选技能对模型隐藏。自检的隔离预设 TAP 为 1/1。它没有凭自检宣称模型行为；真正的原生召回另见上节。
 
-## 5. 复跑入口
+## 如何解释与复验
 
-`powershell`
-`node scripts/verify.mjs`
-`node --test tests/*.test.mjs`
-`node scripts/check-runtime.mjs`
-`node scripts/check-runtime.mjs --json`
-
-要自行重建候选可先看[维护清单](maintenance.zh-CN.md)；发布前须完成独立 commit、tag、推送和公开 Release，并从公开标签复验。旧版本证据不因本次工具新增而重写。
+- 默认测试不调用模型、不读取真实历史；隔离模型实验记录的是受限小样本，不是 CI 默认重复动作。公开 `tests/native-recall.test.mjs` 只验证证据一致性与配置，要再测真实模型需要另行授权和隔离设置。
+- 只重跑 `check-runtime` 及测试不会自动让模型再次召回，也不会在本机验证完整历史性能；只应把它说成可重跑的无模型加载／组合回归。
+- 其余五个技能和 benny 自动化的明确缺口仍在 [v1.3 对账](reconciliation-v1.3.zh-CN.md) 与 `coverage.json`。原生 recall 缺口补齐不等于 73 项一切完成。
