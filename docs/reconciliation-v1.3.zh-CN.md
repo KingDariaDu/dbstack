@@ -1,4 +1,6 @@
-# dbstack v1.3.0：当前对账
+# dbstack v1.3.0：历史对账
+
+> 归档：以下为 v1.3.0 发布时的账本。现行说明见 [v1.4.0 对账](reconciliation-v1.4.zh-CN.md)。
 
 这是 v1.3.0 的当前账本说明。[v1.0.0 历史对账](reconciliation-v1.0.zh-CN.md)记录当时的 56 verified／7 partial 基线，不回写为当前计数。锁定上游不变：cursor/plugins 的 pstack v0.15.51，commit `3f7f415a493a0d5d42c8a178469f0146e8e7f6a1`，MIT，Copyright (c) 2026 Lauren Tan；`upstream/pstack/` 下 643 文件保持原样。
 

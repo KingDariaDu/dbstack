@@ -2,16 +2,16 @@
 
 **一套可迁移、对 DSH 原生友好的工程栈。** 方法论来自 [cursor/plugins 中的 pstack](https://github.com/cursor/plugins/tree/main/pstack)。dbstack 保留不可变上游快照和逐项来源，把经过整理的本地技能与 DSH 适配合分层、分版本发布。
 
-> **当前 v1.3.0「通过可选 bundle 接入 DSH 原生跨会话召回」**：可选 `dsh-dbstack` **0.5.0** 现在组合 DSH 官方的实验性会话检索工具，`pstack-recall` 经真实 flash-lite low 运行验证从部分适配升为 verified：在隔离的同工作区历史里找回上一会话的决定与状态。技能清单仍是 **83 个**；当前账本 **73 = 57 verified + 6 partial + 5 仅参考 + 5 上游显式排除**。详见 [v1.3.0 证据](experiments/native-recall-v1.3/REPORT.md)与[验收记录](docs/verification.zh-CN.md)。[v1.2.0 无模型自检](docs/verification-v1.2.0.zh-CN.md)存档仍可查，命令和回归也保留在仓库中。
+> **当前 v1.4.0「可持久生效的 pstack 路由策略」**：`pstack-setup-pstack` 现在提供明确且需用户批准的流程：核对已安装提供器的真实目录与推理强度、写受管用户级 `AGENTS.md` 策略块及结构化 `pstack-routes.json`，再验证幂等、漂移、修复和移除。这是原生 always-applied 的指令级路由，不是调度器拦截，也不承诺每个模型都会遵守；隔离测试未改真实桌面 profile。技能清单仍是 **83 个**；当前账本 **73 = 58 verified + 5 partial + 5 仅参考 + 5 上游显式排除**。详见[验收记录](docs/verification.zh-CN.md)、[v1.3.0 原生召回证据](experiments/native-recall-v1.3/REPORT.md)与[当前对账](docs/reconciliation-v1.4.zh-CN.md)。可选 bundle 仍为 0.5.0。
 
-[English](README.md) · [v1.3 当前对账](docs/reconciliation-v1.3.zh-CN.md) · [v1.0 历史对账](docs/reconciliation-v1.0.zh-CN.md) · [逐项覆盖账本](docs/coverage.zh-CN.md) · [v1.3.0 验收](docs/verification.zh-CN.md) · [v1.2.0 验收存档](docs/verification-v1.2.0.zh-CN.md) · [v1.1.0 验收存档](docs/verification-v1.1.0.zh-CN.md) · [v1.0.0 验收存档](docs/verification-v1.0.0.zh-CN.md) · [原生角色预设](docs/presets.zh-CN.md) · [v0.3.0 验收存档](docs/verification-v0.3.0.zh-CN.md) · [v0.2.0 验收存档](docs/verification-v0.2.0.zh-CN.md) · [v0.1.0 验收存档](docs/verification-v0.1.0.zh-CN.md)
+[English](README.md) · [v1.4 当前对账](docs/reconciliation-v1.4.zh-CN.md) · [v1.3 历史对账](docs/reconciliation-v1.3.zh-CN.md) · [v1.0 历史对账](docs/reconciliation-v1.0.zh-CN.md) · [逐项覆盖账本](docs/coverage.zh-CN.md) · [v1.3.0 验收存档](docs/verification-v1.3.0.zh-CN.md) · [v1.2.0 验收存档](docs/verification-v1.2.0.zh-CN.md) · [v1.1.0 验收存档](docs/verification-v1.1.0.zh-CN.md) · [v1.0.0 验收存档](docs/verification-v1.0.0.zh-CN.md) · [原生角色预设](docs/presets.zh-CN.md) · [v0.3.0 验收存档](docs/verification-v0.3.0.zh-CN.md) · [v0.2.0 验收存档](docs/verification-v0.2.0.zh-CN.md) · [v0.1.0 验收存档](docs/verification-v0.1.0.zh-CN.md)
 
 ## 新设备：先在隔离 home 试用
 
-需要 Node.js 20 或更新版本。当前只在 Windows 与 DSH `0.4.0-alpha.1` 实测，无需 npm install。
+需要 Node.js 20 或更新版本。v1.4 路由契约与真实运行时自检已在 Windows + DSH `0.4.0-rc.1` 实测；更早的证据层保留各自记录的 `0.4.0-alpha.1` 运行，无需 npm install。
 
 ```powershell
-git clone --branch v1.3.0 --depth 1 https://github.com/KingDariaDu/dbstack.git
+git clone --branch v1.4.0 --depth 1 https://github.com/KingDariaDu/dbstack.git
 cd dbstack
 node scripts/verify.mjs
 node scripts/install.mjs --home D:\temp\dsh-dbstack --dry-run
@@ -25,23 +25,24 @@ node scripts/doctor.mjs --home D:\temp\dsh-dbstack --json
 
 同名同内容且未受管的技能原样保留；未受管冲突默认拒绝，`--force` 先备份再替换，`--uninstall` 可恢复备份；受管技能的本地修改默认保留。详见 `node scripts/install.mjs --help`。
 
-## 交付内容与验证层级（v1.3 当前账本；v1.1 行为修复；v1.2 运行时工具）
+## 交付内容与验证层级（v1.4 当前账本；保留此前证据层级）
 
 | 组件 | 实际交付与边界 |
 |---|---|
 | 本地精选 | 21 个，沿用 v0.1 审计结果。原 `architect`、`sharpen`、`tdd` 与同名 `pstack-*` 仍相互独立。 |
-| pstack 全部 60 个上游技能 | 24 条原则、v0.2 的 18 个核心、v0.3 新增 18 个，统一用 `pstack-<上游名>`。**55 个技能 verified，5 个技能 partial；60 个入口都已适配并可被发现、载入。** 逐项以 `coverage.json` 为准。 |
+| pstack 全部 60 个上游技能 | 24 条原则、v0.2 的 18 个核心、v0.3 新增 18 个，统一用 `pstack-<上游名>`。**56 个技能 verified，4 个技能 partial；60 个入口都已适配并可被发现、载入。** 逐项以 `coverage.json` 为准。 |
 | v0.3 新增 18 个技能 | `arena`、`automate-me`、`bro`、`create-formal-verification-skill`、`create-verification-skill`、`in-your-own-words`、`interrogate`、`ketchup`、`ketchup-video`、`maintain-formal-verification-skill`、`maintain-verification-skill`、`make-bot-ui`、`recall`、`reframe`、`setup-pstack`、`statechart`、`swarm`、`teach`。其中 7 个由上游文本派生、11 个手工改成 DSH 版。 |
-| 明确的技能部分适配（5） | `pstack-poteto-mode`：精简工作方式，原版完整包未移植；`pstack-ketchup`：只读文本追进度，未验证图形路线；`pstack-ketchup-video`：没有随包且验证过的视频渲染器；`pstack-make-bot-ui`：没有 Cursor webhook、secret-request、Grok wake 等价物；`pstack-setup-pstack`：只做每次调用的建议路由，不自动配置模型。每项 `residual` 明说缺口。`pstack-recall` 已在 v1.3 升级，见下一行。 |
+| 剩余四个技能部分适配 | `pstack-poteto-mode`：精简工作方式，原版完整包未移植；`pstack-ketchup`：只读文本追进度，未验证图形路线；`pstack-ketchup-video`：没有随包且验证过的视频渲染器；`pstack-make-bot-ui`：没有 Cursor webhook、secret-request、Grok wake 等价物。每项 `residual` 明说缺口。`pstack-recall` 在 v1.3、`pstack-setup-pstack` 在 v1.4 分别追加证据后升级。 |
 | benny 两个按需工作流 | `pstack-benny-triage`、`pstack-benny-reproduce` 由 pstack 自动化 MIT 材料手工改写；只在用户选定报告或授权复现时调用，没有后台监听，没有 Slack 状态回写、tracker 适配或自动发布。自动化包整体仍是 `partial-adaptation`。 |
 | 可选原生 bundle `dsh-dbstack` v0.5.0 | 配置型独立 bundle，在 `plugins/dsh-dbstack/`；贡献 **DBStack Engineering**、**Poteto Agent (dbstack)**、**Comment Sicko (dbstack)** 三个预设，并组合官方的原生会话检索工具组。技能安装器不会自动安装，也不改已有 standard 会话预设。保留 Comment Sicko 的完整适配契约和去掉阻塞性宿主 Cordis introspection 的 Poteto 委派；Engineering 标准工具保持。 |
 | 运行时载入与激活证据（v1.0 基础） | 安装的 DSH `0.4.0-alpha.1` 文件系统提供器发现 83、载入正文 83；60 个 `pstack-*` 全部 `modelInvocable:true`、`userInvocable:true`。隔离 web profile 启动可选 bundle 后，三个预设全部列出且模块组合正确，无 broken、无 leakedServices。该层证据本身没有调用模型或子 Agent。 |
 | 小样本真实模型行为证据（v1.1 新增） | 独立临时 profile、仅授权 flash-lite low。TDD 每臂 3 次：全部正确、treatment 加载技能 3/3、先测红绿 1/3 对 3/3、严格完整 TDD 1/3 对 2/3；无正确率优势结论。[报告](experiments/flashlite-v1/REPORT.md)逐项列出偏差。原生 Poteto 首次实际委派因 `tool-cordis` 等待而失败，已丢弃为行为证据；修复后的新会话成功。Comment Sicko 的编辑结果 3/3，但首次签名与报告边界各有偏离，完整契约 1/3。 |
 | 原生跨会话召回（v1.3 新增） | `pstack-recall` 使用五个 DSH 原生只读工具：`session_search`、`session_event_search`、`session_trace`、`session_event_trace`、`session_event_read`；它们按精确工作区授权并始终排除发起查询的当前会话。一个全新临时 `DSH_HOME` 里仅预先写入合成事实，第二个真实 flash-lite low 会话加载技能后检索，取回了 square widgets、保留 audit log、原型已检查但未交付；因为空工作区没有实际产物，模型正确把该状态标为 reported/unverified。隔离激活检查还确认可选 bundle 已注册全部五个工具。这只是小历史验证，不证明超大真实历史总能及时索引。 |
+| 受管的 pstack 路由（v1.4 新增） | `skills/pstack-setup-pstack/scripts/pstack-routes.mjs` 用捕获的真实可选目录结构校验 `provider` / `model` / `reasoning_effort`，拒绝不可用或有歧义的值，为九个 pstack 角色输出有序策略。apply 必须显式批准并指定 home；写入该 home 的 always-applied `AGENTS.md` 中受限的 `dbstack:pstack-routes` 块及 `pstack-routes.json`。隔离测试覆盖保留无关指令和 CRLF、未知提供器/模型/effort、未授权不写、幂等、漂移、修复与移除。没有改真实桌面 home，没有调用模型。 |
 | 可执行的无模型运行时自检（v1.2） | `node scripts/check-runtime.mjs` 做三项只读检查：仓库校验；安装的 DSH 文件系统提供器报告 **83/83** 正文载入、**81** 个允许模型调用、**83** 个允许用户调用、**62/62** 个 pstack 条目允许模型调用，只有两个本地精选用户专用技能对模型隐藏；隔离原生预设回归 **1 个测试，1 通过，0 失败，0 跳过**。JSON 记录 `modelCalls: 0` 与 `writesToInstalledProfileOrSkills: false`。 |
 | 安装、诊断、测试 | 自动测试在隔离 home 安装全部 83 个，doctor 全通过，第二次安装 `changed:0` 且状态文件逐字节相同；还覆盖冲突备份恢复、受管升级、本地修改保护。普通 Node 默认套件仍把两个 asar 提供器用例和一个 CLI 激活用例显式 opt-in；新增自检通过安装自身的 asar 运行时跑真实提供器与隔离预设回归，不改变这些默认跳过项。 |
-| v1.3 当前对账 | 73 项都有终态、证据或明确的排除理由。5 组参考材料只作参考，5 个上游明确引用的外部项目不收录；6 个部分适配继续明说缺口，recall 的升级有追加证据。详见 [当前对账](docs/reconciliation-v1.3.zh-CN.md)与 [v1.0 历史对账](docs/reconciliation-v1.0.zh-CN.md)。 |
-| 维护入口 | `node scripts/check-upstream.mjs` 只读比较锁定 commit 与上游 `main`；发现漂移退出 3，不修改任何文件。`node scripts/check-runtime.mjs` 是已安装运行时的回归入口；校验器和测试强制最终账本闭合并保留缺口，隐私扫描覆盖 `experiments/`。可选 bundle 独立版本 `0.5.0`，随栈版本 `1.3.0` 发布。 |
+| v1.4 当前对账 | 73 项都有终态、证据或明确的排除理由。5 组参考材料只作参考，5 个上游明确引用的外部项目不收录；5 个部分适配继续明说缺口，recall 与 setup-pstack 的升级各有追加证据。详见 [当前对账](docs/reconciliation-v1.4.zh-CN.md)与 [v1.0 历史对账](docs/reconciliation-v1.0.zh-CN.md)。 |
+| 维护入口 | `node scripts/check-upstream.mjs` 只读比较锁定 commit 与上游 `main`；发现漂移退出 3，不修改任何文件。`node scripts/check-runtime.mjs` 是已安装运行时的回归入口；校验器和测试强制最终账本闭合并保留缺口，隐私扫描覆盖 `experiments/`。可选 bundle 独立版本 `0.5.0`，随栈版本 `1.4.0` 发布。 |
 | 伴侣插件 | [dsh-persistent-mode v0.7.0](https://github.com/KingDariaDu/dsh-persistent-mode) 在独立仓库和 Release；dbstack 只引用，不自动安装。 |
 
 ### 可选原生角色预设：需要你明确安装
@@ -56,10 +57,10 @@ node scripts/doctor.mjs --home D:\temp\dsh-dbstack --json
 ## 来源、含义和边界
 
 - **不可变上游：** cursor/plugins commit `3f7f415a493a0d5d42c8a178469f0146e8e7f6a1` 的 pstack v0.15.51 原样保留，643 文件、MIT。`upstream/pstack/` 仅供溯源，安装器不会把它当技能装进去。
-- **命名空间：** 所有上游技能适配为 `pstack-<上游名>`，不覆盖本地精选。适配移除了上游的 `disable-model-invocation: true`；名字、描述、方法、许可和证据在 [stack.json](stack.json) 与 [coverage.json](coverage.json)。
-- **状态阈值：** 普通技能 `verified` 的起点是 DSH 接受、发现、载入且开放模型调用；角色 `verified` 指隔离 profile 中预设激活、模块组合符合预期、没有报告 broken 或泄漏服务。v1.3 对 recall 还要求实际原生工具调用成功并记录限制；v1.1 的行为观察没有升级任何状态。`partial-adaptation` 必须保留 `residual`。任何状态或小样本都不等于模型总会遵守方法、索引总能成功或行为与上游完全等价。当前合计 57 verified、6 partial、5 仅参考、5 上游显式排除。
+- **命名空间：** 所有上游技能适配为 `pstack-<上游名>`，不覆盖本地精选。适配移除了上游的 `disable-model-invocation: true`；名字、描述、方法、许可和证据在 [stack.json](stack.json) 与 [coverage.json](coverage.json)。v1.4 的 setup-pstack 升级要求用户显式批准并改写 always-applied 指令块，不构成硬性调度拦截。
+- **状态阈值：** 普通技能 `verified` 的起点是 DSH 接受、发现、载入且开放模型调用；角色 `verified` 指隔离 profile 中预设激活、模块组合符合预期、没有报告 broken 或泄漏服务。v1.3 对 recall 还要求实际原生工具调用成功并记录限制；v1.4 对 setup-pstack 要求路由参数经真实目录校验且有隔离受管文件测试，不声称已验证行为合规；v1.1 的行为观察没有升级任何状态。`partial-adaptation` 必须保留 `residual`。任何状态或小样本都不等于模型总会遵守方法、索引总能成功或行为与上游完全等价。当前合计 58 verified、5 partial、5 仅参考、5 上游显式排除。
 - **不复制私人环境：** 凭据、cookie、会话、私人 AGENTS 规则、账号、缓存、机器例外都不入库。第三方许可原样保留。`statechart` 随包带 MIT 许可的上游脚本和参考（不带其测试）；Node 24 下仅验证启动脚本能打印 usage／报未知 `--help`，没有执行 TLC/Lean 证明，也没验证外部 Java、mise、TLC、Lean 工具链。
-- **其余账本项：** 73 项全部定性：57 verified、6 partial、5 仅参考、5 上游显式外部排除，无待审项。五个外部引用是上游说明属于 Cursor 内置或 cursor-team-kit、并不在 pstack 源码的能力；本地精选 `de-slop`、`skill-creator` 有独立来源，不冒充其等价移植。
+- **其余账本项：** 73 项全部定性：58 verified、5 partial、5 仅参考、5 上游显式外部排除，无待审项。五个外部引用是上游说明属于 Cursor 内置或 cursor-team-kit、并不在 pstack 源码的能力；本地精选 `de-slop`、`skill-creator` 有独立来源，不冒充其等价移植。
 
 ## 路线与发布
 
@@ -70,7 +71,8 @@ node scripts/doctor.mjs --home D:\temp\dsh-dbstack --json
 - **v1.1.0 真实模型观察与角色修复（已发布）**：用授权的日日新 flash-lite low 做预注册小样本 TDD 对照、Comment Sicko 未调参确认和 Poteto Agent 真实委派。修复 Comment Sicko 过简 persona 与 Poteto 委派中的宿主工具阻塞，bundle 升为 0.4.0，并公开脱敏证据与失败记录。没有升级账本状态、没有宣称质量提升或全角色稳定合规。
 - **v1.2.0 可迁移的无模型运行时自检（已发布）**：新增 `scripts/check-runtime.mjs`、asar 感知探测和可执行回归。命令依次运行仓库校验、真实已安装提供器检查、在临时 `DSH_HOME` 激活可选预设，并给出机器可读证据；全程零模型调用。技能、上游源码、bundle 配置和账本终态均未改，也不取代 v1.1 的有限行为证据。
 
-- **v1.3.0 通过可选 bundle 原生跨会话召回（本次发布）**：加入官方工作区授权会话检索组，围绕五个原生工具重写 `pstack-recall`；只把 recall 升为 verified，附小样本 flash-lite 真实证据、脱敏轨迹和明确的超大历史／运行时限制。栈 1.3.0，bundle 0.5.0。其他 partial 仍明确保留。
+- **v1.3.0 通过可选 bundle 原生跨会话召回（已发布）**：加入官方工作区授权会话检索组，围绕五个原生工具重写 `pstack-recall`；只把 recall 升为 verified，附小样本 flash-lite 真实证据、脱敏轨迹和明确的超大历史／运行时限制。栈 1.3.0，bundle 0.5.0。
+- **v1.4.0 受管 pstack 路由策略（本次发布）**：新增 `pstack-routes.mjs` 与重写的 `pstack-setup-pstack` 流程：从真实目录发现路由、提出显式角色和候选池、要求批准，只写用户级 `AGENTS.md` 的 `dbstack:pstack-routes` 受管块与 `pstack-routes.json`；检测漂移、可修复或移除且不碰无关文本。仅把 `skill:setup-pstack` 升为 verified，使账本为 **58 verified、5 partial**。未新增模型调用、调度器拦截、bundle 变更或 Cursor 档位到 effort 的自动换算。
 
 ## 许可
 

@@ -3,6 +3,25 @@
 All milestones are separate releases. `captured` or `planned` does not mean implemented or verified.
 
 
+
+## [v1.4.0] — 2026-12-27 — Managed pstack route policy
+
+### Added
+
+- `skills/pstack-setup-pstack/scripts/pstack-routes.mjs`: a zero-dependency Node CLI and library for nine upstream role names. It normalizes explicit inherit-parent seats, validates provider/model/reasoning_effort against an advertised catalog, renders ordered single-route/pool policies, and manages a bounded `dbstack:pstack-routes` block in the selected home's user-level `AGENTS.md` plus `pstack-routes.json`. `validate` is read-only; `apply` requires explicit approval and a home. `status`, repair, `remove`, true idempotence, drift, malformed markers, CRLF preservation and unrelated-instruction preservation are covered.
+- `tests/pstack-routes.test.mjs`: seven contract/recovery tests using isolated DSH_HOMEs plus one ledger/document-link regression. The real desktop home is not modified.
+- English/Chinese documentation and a v1.4 verification/reconciliation record now disclose both the benefit and the enforcement boundary. Previous v1.3 verification is archived.
+
+### Changed
+
+- Rewrote `skills/pstack-setup-pstack/SKILL.md` around real catalog discovery, proposed explicit role/pool choices, deliberate approval, managed apply/status/remove, and truthful fallback when the interface is unavailable. Removed its partial residual only after appending a `dsh-native-managed-routing` verification. Stack/package version **1.4.0**; the optional bundle remains **0.5.0**, the 83-skill manifest and immutable upstream lock are unchanged.
+- Ledger is now **73 = 58 verified + 5 partial + 5 reference-only + 5 excluded-upstream-external**: 56 verified skills and four partial skills, two verified native roles, and the partial benny automation. The remaining partials are poteto-mode, ketchup, ketchup-video and make-bot-ui, plus benny automation. v1.3 recall evidence and all earlier observations remain intact.
+
+### Verified / limits
+
+- Focused route tests: **8/8 pass** (seven behavioral/recovery cases and one ledger/document-link regression). Full default suite on Windows with Node v24.15.0: **30 tests, 27 pass, 0 fail, 3 explicit opt-in skips**. `node scripts/check-runtime.mjs` on installed **DSH 0.4.0-rc.1**, bundled Node v24.22.3: **PASS**; repository verification, skills provider 83/83 loaded with model/user visibility 81/83 and pstack model 62/62, and isolated preset activation 1/1 with zero skipped. No model calls.
+- The always-applied policy is native instruction-level routing, not dispatcher interception, forced isolation or measured universal model compliance. No automatic mapping from Cursor budget labels to concrete effort was invented. The installed rc1 provider probe and composition regression do not replace the historical v1.3 real-model recall evidence.
+
 ## [v1.3.0] — 2026-12-27 — Native prior-session recall (optional experimental bundle)
 
 ### Added

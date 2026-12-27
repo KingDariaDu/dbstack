@@ -9,8 +9,8 @@ const read = (rel) => fs.readFile(path.join(ROOT, rel), 'utf8');
 const json = async (rel) => JSON.parse(await read(rel));
 
 test('v1.3 optional bundle mounts the official native prior-session search group', async () => {
-  assert.equal((await json('package.json')).version, '1.3.0');
-  assert.equal((await json('stack.json')).version, '1.3.0');
+  assert.equal((await json('package.json')).version, '1.4.0');
+  assert.equal((await json('stack.json')).version, '1.4.0');
   assert.equal((await json('plugins/dsh-dbstack/package.json')).version, '0.5.0');
   const patch = await read('plugins/dsh-dbstack/cordis.patch.yml');
   assert.match(patch, /    - id: optional-session-search\n      name: cordis:group\n      group: true\n      isolate:\n        sessionQuery: true/);
@@ -39,12 +39,12 @@ test('native-recall evidence is consistent with the measured tool counts and pro
   assert.equal(last.test, 'experiments/native-recall-v1.3/REPORT.md');
   assert.match(last.result, /session_search returned the prior seeded session/);
   assert.match(last.result, /not universal recall quality/);
-  assert.equal(coverage.summary.verifiedSkills, 55);
-  assert.equal(coverage.summary.partiallyAdaptedSkills, 5);
-  assert.equal(coverage.summary.verifiedAdaptations, 57);
-  assert.equal(coverage.summary.partiallyAdapted, 6);
-  assert.equal(coverage.reconciliation.release, 'v1.3.0');
-  assert.deepEqual(coverage.reconciliation.counts, { verified: 57, partiallyAdapted: 6, referenceOnly: 5, explicitlyExcluded: 5, unreconciled: 0 });
+  assert.equal(coverage.summary.verifiedSkills, 56);
+  assert.equal(coverage.summary.partiallyAdaptedSkills, 4);
+  assert.equal(coverage.summary.verifiedAdaptations, 58);
+  assert.equal(coverage.summary.partiallyAdapted, 5);
+  assert.equal(coverage.reconciliation.release, 'v1.4.0');
+  assert.deepEqual(coverage.reconciliation.counts, { verified: 58, partiallyAdapted: 5, referenceOnly: 5, explicitlyExcluded: 5, unreconciled: 0 });
   const summary = await json('experiments/native-recall-v1.3/summary.json');
   const transcript = await json('experiments/native-recall-v1.3/query-transcript.json');
   assert.deepEqual(transcript.events.map((x) => x.type).filter((x, i, a) => x === 'tool_result'), Array(8).fill('tool_result'));

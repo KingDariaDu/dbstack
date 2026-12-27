@@ -30,8 +30,8 @@
 
 ## 覆盖账本与部分适配
 
-- `coverage.json` 是机器可读真源。v1.0 最终对账的 73 项为：56 `verified`、7 `partial-adaptation`、5 `reference-only`、5 `excluded-upstream-external`，未对账 0。全部 60 个上游技能有 `adaptedPath`；另有 2 个原生角色、1 个 benny 自动化适配项，共 63 项有指针。54 个技能 verified、6 个技能 partial；加 2 个角色 verified 和 1 个自动化 partial，共 56 verified／7 partial。安装目录有 83 个。v1.1 只向 `skill:tdd`、`skill:poteto-mode`、`agent:poteto-agent`、`agent:comment-sicko` 的 `verification` 追加独立标注的有限真实模型观察，`release:'v1.1.0'`，不改变计数、旧状态、旧证据或 `finalDecision`。更新 `verificationMeaning` 解释两层证据，行为偏差和无效尝试在 `experiments/flashlite-v1/REPORT.md` 保留。不要把追加证据解读为整类角色在所有任务已达到完全合规；若未来要以此升级 partial/verified，必须另定可复查标准与发布。v1.2.0 的无模型自检不新增或改写覆盖观察、状态与计数，只把 runtime 证据做成可重跑工具。**v1.3.0 当前为 57 verified、6 partial、5 reference-only、5 excluded-upstream-external；技能为 55 verified／5 partial。** 唯一升级是 `skill:recall`：追加 `dsh-model-native-recall` 实测、释放旧的残余说明并保留新限制；v1.1 的旧观察和 v1.0 的 `finalDecision` 没有删除。
-- 当前五个部分技能：`pstack-poteto-mode`（瘦身工作方式，完整 bundle 未移植）、`pstack-ketchup`（文字追进度已改写，原视觉路线未补齐）、`pstack-ketchup-video`（没有随包验证的渲染器则诚实退文字）、`pstack-make-bot-ui`（无 DSH 的 Cursor 式 routine／secret-request／wake 等价管线）、`pstack-setup-pstack`（按次建议，不自动写路由配置）。`automation:benny` 为部分：只改了两个显式、有权限边界的工作流，没有无人值守 Slack／tracker。`pstack-recall` 在 v1.3.0 已由原生会话工具补到 verified，不能再抄旧表把它算 partial。
+- `coverage.json` 是机器可读真源。v1.0 最终对账的 73 项为：56 `verified`、7 `partial-adaptation`、5 `reference-only`、5 `excluded-upstream-external`，未对账 0。全部 60 个上游技能有 `adaptedPath`；另有 2 个原生角色、1 个 benny 自动化适配项，共 63 项有指针。54 个技能 verified、6 个技能 partial；加 2 个角色 verified 和 1 个自动化 partial，共 56 verified／7 partial。安装目录有 83 个。v1.1 只向 `skill:tdd`、`skill:poteto-mode`、`agent:poteto-agent`、`agent:comment-sicko` 的 `verification` 追加独立标注的有限真实模型观察，`release:'v1.1.0'`，不改变计数、旧状态、旧证据或 `finalDecision`。更新 `verificationMeaning` 解释两层证据，行为偏差和无效尝试在 `experiments/flashlite-v1/REPORT.md` 保留。不要把追加证据解读为整类角色在所有任务已达到完全合规；若未来要以此升级 partial/verified，必须另定可复查标准与发布。v1.2.0 的无模型自检不新增或改写覆盖观察、状态与计数，只把 runtime 证据做成可重跑工具。**v1.4.0 当前为 58 verified、5 partial、5 reference-only、5 excluded-upstream-external；技能为 56 verified／4 partial。** v1.4 的唯一升级是 `skill:setup-pstack`：追加 `dsh-native-managed-routing` 隔离契约测试、释放旧的残余说明并保留边界；v1.1 的旧观察、v1.3 的 recall 证据和 v1.0 的 `finalDecision` 没有删除。
+- 当前四个部分技能：`pstack-poteto-mode`（瘦身工作方式，完整 bundle 未移植）、`pstack-ketchup`（文字追进度已改写，原视觉路线未补齐）、`pstack-ketchup-video`（没有随包验证的渲染器则诚实退文字）、`pstack-make-bot-ui`（无 DSH 的 Cursor 式 routine／secret-request／wake 等价管线）。`automation:benny` 为部分：只改了两个显式、有权限边界的工作流，没有无人值守 Slack／tracker。`pstack-recall` 在 v1.3.0 已由原生会话工具补到 verified；`pstack-setup-pstack` 在 v1.4.0 因受管路由契约和隔离测试升级，不能再抄旧表把它算 partial。
 - 不要为保证“全 verified”而改状态。未来补上真正缺口时另写证据、更新 residual；仍缺就保留 partial 或明确不可用。上游 5 个显式外部引用已是 `excluded-upstream-external`，5 组参考资料为 `reference-only`；每项有 `v1.0.0` 的 `finalDecision` 理由，都不算随包功能。`summary.statusVocabulary` 不再保留待审项，`verify.mjs` 与维护回归禁止新增未分类或没有依据的最终排除。
 - `tests/pstack-v02.test.mjs`、`tests/pstack-v03.test.mjs` 的提供器用例由 `DBSTACK_DSH_PROVIDER` 启用；普通系统 Node 若不具 asar 能力会显式跳过，跳过不是通过。要用能载入安装模块的 DSH 运行时做实际探测，记录时间与结果；修改断言或正文导致证据不再支持时必须降级。
 
@@ -50,7 +50,14 @@
 - 三层证据分别检查：`scripts/verify.mjs` 的仓库与账本校验；`scripts/probe-skills.mjs` 在安装的 DSH 自带 Electron-as-Node 运行时中导入打包的 `dsh-skill-filesystem` 提供器，先 `list` 再对每项 `get`，校验候选数、正文载入数、名字、用户/模型可见性和对模型隐藏名单；`tests/dsh-presets.test.mjs` 通过真实隔离 CLI 核对三个预设的配置激活，子进程需清除继承的 `NODE_TEST_CONTEXT` 以免内层测试被递归跳过，并要求解析到恰好 1 测试通过、0 跳过。
 - 普通系统 Node 不能直接载入安装目录的 asar 模块；因此 `tests/pstack-v02.test.mjs`、`tests/pstack-v03.test.mjs` 的提供器用例仍保留显式 opt-in，`tests/dsh-presets.test.mjs` 仍由 `DBSTACK_DSH_CLI` 启用，不能把普通套件的 3 个 skip 写成通过。`tests/runtime-check.test.mjs` 则可在找到 DSH 时实际跑自检，并在 PATH 无 DSH 的环境显式 skip 实机用例、仍跑纯逻辑和坏参数测试。
 - 失败必须保持失败：损坏或错配的 asar、缺失启动器/运行时、计数或可见性不一致、非 1/1 的 TAP 结果都不能报 PASS。故意错 asar 的回归还应检查提供器检查报失败与错误，而独立预设检查仍然通过。不得用占位数据或硬编码版本冒充实装运行时。
-- 自检的边界：它不调用模型，也不是 LLM 行为评测或完整 pstack 行为等价证明；它不执行 statechart 的 TLC/Lean，不验证 Slack/tracker，也不自动安装可选 bundle。只在列出的 Windows + DSH `0.4.0-alpha.1` 实测，其他平台或 DSH 版本需另跑并按实际结果更新说明。升级 DSH 后先重跑它；若服务 API/打包路径变化，按真实错误调整探测与测试，不要放松可见性断言。
+- 自检的边界：它不调用模型，也不是 LLM 行为评测或完整 pstack 行为等价证明；它不执行 statechart 的 TLC/Lean，不验证 Slack/tracker，也不自动安装可选 bundle。历史自检基于 Windows + DSH `0.4.0-alpha.1`；v1.4.0 在 Windows + DSH `0.4.0-rc.1` 实际重跑三项全部通过（83/83 载入、模型 81、用户 83、pstack 模型 62/62；隔离预设 1/1 通过，0 跳过），未据此声称其他平台或版本。升级 DSH 后先重跑它；若服务 API/打包路径变化，按真实错误调整探测与测试，不要放松可见性断言。
+
+## 受管 pstack 路由维护（v1.4）
+
+- `skills/pstack-setup-pstack/scripts/pstack-routes.mjs` 是纯 Node、无模型、无第三方依赖的受管配置工具，由 `skills/pstack-setup-pstack/SKILL.md` 指导调用。沿用 v0.3 适配目录并随技能安装器整体安装。角色只有九种既定名字；配置键只写 `provider`、`model`、`reasoning_effort`；目录合法性以 `list_subagent_models` 的真实回包为准，不从 Cursor 模型标签猜 slug 或 effort 数值。
+- `validate` 只读且不需批准；`apply` 必须显式 `--confirm-user-approved --home <path>`，任何无效或不在目录、未经授权的写入都会失败而不落盘。策略写指定 home 的 `AGENTS.md` 受管块与 `pstack-routes.json`，不直接编辑 `MEMORY.md`／`USER.md`，不读取或打印凭据，也不自动写运行中的真实 profile。测试只用临时 home。
+- 该策略依赖 DSH 原生 always-applied 用户级 `AGENTS.md` 加载以及模型按提示向子 Agent 传参。**不是**调度器 hook、内核强制、模型合规实证或 Cursor `budget` 标签到实际 effort 的自动换算。能力表升级只代表准备、校验、授权与文件生命周期契约已被测试，不能把将来模型行为写成已验证。
+- 改动目录格式或 DSH 发现接口时先重新取得真实 `list_subagent_models` 回包，更新技能和测试，再跑 `node --test tests/pstack-routes.test.mjs`、全量默认回归与 `node scripts/check-runtime.mjs`。若运行格式变化而工具尚未兼容，应报告不支持而不是伪造成功；注意 `status` 的漂移检查与 `apply` 修复都只改本工具的受管块。
 
 ## 发布与隐私
 

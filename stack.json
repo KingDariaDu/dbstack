@@ -1,14 +1,15 @@
 {
   "schemaVersion": 1,
   "name": "dbstack",
-  "version": "1.3.0",
-  "description": "dbstack v1.3: portable DSH-native engineering stack. v1.3 promotes recall to a verified DSH-native workflow through optional workspace-scoped prior-session search; other partial capabilities remain explicit.",
+  "version": "1.4.0",
+  "description": "dbstack v1.4: portable DSH-native engineering stack. v1.4 adds an explicit, managed route policy for pstack roles; other partial capabilities remain explicit.",
   "license": "MIT",
   "repository": "https://github.com/KingDariaDu/dbstack",
-  "releaseChannel": "v1.3 native prior-session recall through the optional bundle",
+  "releaseChannel": "v1.4 native always-applied pstack routing",
   "requires": {
     "dshTested": [
-      "0.4.0-alpha.1"
+      "0.4.0-alpha.1",
+      "0.4.0-rc.1"
     ],
     "node": ">=20"
   },
@@ -777,9 +778,9 @@
   "coverage": "coverage.json",
   "maturity": {
     "localSkills": "21 curated source skills; adapted as needed for portability, not a verbatim copy of the local profile",
-    "pstackAdaptation": "v1.0 reconciliation at pstack 0.15.51: 60/60 upstream skills have DSH-native entrypoints (54 verified, 6 partial); both native roles verified; benny remains a partial two-workflow adaptation; 5 reference groups are reference-only and 5 upstream-explicit external items are excluded, not vendored. v1.0 completes accounting and claim verification, not behavioral parity. See coverage.json.",
+    "pstackAdaptation": "v1.4 ledger at pstack 0.15.51: 60/60 upstream skills have DSH-native entrypoints (56 verified, 4 partial); both native roles verified; benny remains a partial two-workflow adaptation; 5 reference groups are reference-only and 5 upstream-explicit external items are excluded, not vendored. See coverage.json.",
     "pluginInstallation": "manual; skill pack via scripts/install.mjs or plugin_manager/CLI; optional preset bundle installations are explicit and not automatic",
-    "platform": "Windows verified only for DSH 0.4.0-alpha.1",
+    "platform": "Windows verified only; historical probes on DSH 0.4.0-alpha.1, current routing contract checked against 0.4.0-rc.1",
     "maintenance": "node scripts/check-upstream.mjs compares the immutable pin with upstream main read-only; drift requires a new audited release."
   },
   "optionalBundles": [

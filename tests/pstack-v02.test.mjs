@@ -14,7 +14,7 @@ const pstack = manifest.skills.filter((s) => coverage.items.some((i) => i.kind =
 const planned = coverage.items.filter((i) => i.kind === 'skill' && i.plannedRelease === 'v0.2');
 
 test('v0.2 registers 42 pstack adaptations with provenance, licenses, and honest coverage', async () => {
-  assert.equal(manifest.version, '1.3.0');
+  assert.equal(manifest.version, '1.4.0');
   assert.equal(manifest.skills.length, 83);
   assert.equal(pstack.length, 42);
   assert.equal(planned.length, 42);
@@ -76,9 +76,9 @@ test('v0.2 registers 42 pstack adaptations with provenance, licenses, and honest
     }
   }
   assert.ok(resolved.has('skills/pstack-benchmark-checklist/SKILL.md'), 'principle cross-link was not rewritten');
-  assert.equal(coverage.summary.adaptedAndVerified, 57);
-  assert.equal(coverage.summary.partiallyAdapted, 6);
-  assert.equal(coverage.summary.verifiedSkills, 55);
+  assert.equal(coverage.summary.adaptedAndVerified, 58);
+  assert.equal(coverage.summary.partiallyAdapted, 5);
+  assert.equal(coverage.summary.verifiedSkills, 56);
   assert.equal(pstack.filter((s) => byId.get(s.coverageId).status === 'verified').length, 41);
   for (const item of coverage.items) {
     if (item.plannedRelease === 'v0.2' || item.adaptedPath) continue;
