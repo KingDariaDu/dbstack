@@ -2,6 +2,39 @@
 
 All milestones are separate releases. `captured` or `planned` does not mean implemented or verified.
 
+
+## [v1.2.0] — 2026-12-27 — Portable, no-model runtime self-check
+
+### Added
+
+- `scripts/check-runtime.mjs`: a read-only user entry point (`npm run check-runtime`) with human and `--json` reports, bounded subprocess timeouts, explicit target overrides, and exit codes `0` pass, `2` failed or unavailable runtime, `1` usage. It discovers the launcher from `--dsh-cli`, `DBSTACK_DSH_CLI`, or `PATH` and derives the sibling runtime executable and packaged `resources/app.asar` unless overridden.
+- `scripts/probe-skills.mjs`: an asar-aware probe executed by the installation's own Electron-as-Node runtime. It imports the packaged filesystem provider, lists custom skill roots, loads each body, and reports invocation visibility without a model call.
+- `tests/runtime-check.test.mjs`: argument and missing-runtime failures, provider-count/name/visibility tampering, TAP parsing, a real installed-runtime pass, and fail-closed behavior with a deliberately wrong asar path.
+
+### Changed
+
+- Stack/package version **1.2.0**. The optional `dsh-dbstack` bundle remains **0.4.0**, the install manifest remains **83 skills**, and the immutable upstream snapshot and v1.0 ledger remain unchanged at **56 verified, 7 partial, 5 reference-only, 5 excluded-upstream-external**. No new behavior claim is added.
+- README files, maintenance/preset/coverage documentation and the verification record now expose the self-check. Previous current verification is archived as `docs/verification-v1.1.0.zh-CN.md`.
+- The self-check uses an isolated temporary `DSH_HOME` for preset activation. It does not install into the running profile, write skills or settings, read credentials, or call a model.
+
+### Fixed
+
+- The preset regression child launched inside `node:test` no longer inherits `NODE_TEST_CONTEXT`, which had caused the nested test to be skipped rather than run. The parsed TAP result must now show exactly one test passed with none skipped.
+- Provider self-check failures are explicit: missing launchers, runtime executables or asar archives fail with actionable messages; malformed or mismatched provider output cannot pass by count coincidence.
+
+### Verified at this milestone
+
+- Repository verifier passes for 1.2.0: 83 skills, immutable upstream lock (643 files), 73 coverage items with 56 verified adaptations and 7 partial, and the original 24-asset inventory with 3 exclusions.
+- Default regression after clearing optional provider/CLI environment variables: **20 tests, 17 passed, 0 failed, 3 skipped**. The skips are the existing two asar-provider opt-ins and one CLI-activation opt-in in ordinary Node.
+- Actual `node scripts/check-runtime.mjs` on the tested Windows host exited 0 with no stderr: runner Node v24.15.0; installed DSH 0.4.0-alpha.1; bundled Node v24.22.3; Electron 44.11.5. JSON reported repository pass (787 ms), skills-provider pass (515 ms), preset-activation pass (4713 ms), total 6424 ms, `modelCalls: 0`, `writesToInstalledProfileOrSkills: false`.
+- Installed provider evidence: candidates 83, loaded 83, modelInvocable 81, userInvocable 83, pstackTotal 62, pstackModelInvocable 62; hiddenFromModel exactly `grill-with-docs` and `setup-matt-pocock-skills`. Native preset regression: tests 1, passed 1, failed 0, skipped 0.
+- The negative runtime test deliberately supplied a wrong asar path and observed a failed report, exit 2, non-empty provider error and no false evidence; the preset check still ran independently.
+
+### Explicit limits carried forward
+
+- This release verifies integrity, real installed skill loading and native preset composition. It is not an LLM behavior evaluation, a full pstack behavior-equivalence test, or proof of a new skill role or capability. The bounded v1.1 flash-lite observations and all seven partial residuals remain as recorded.
+- Runtime acceptance is on Windows with DSH 0.4.0-alpha.1. The command requires a DSH installation with its packaged asar-aware runtime; a bare system Node cannot import this asar provider by itself. No macOS/Linux or other DSH version is claimed.
+
 ## [v1.1.0] — 2026-12-26 — Bounded real-model evidence, Comment Sicko contract repair, and portable Poteto delegation
 
 ### Added

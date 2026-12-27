@@ -16,7 +16,7 @@
 1. 确认新上游 commit 与 pstack 版本，保留旧锁、旧账本和旧验证记录用于比较。
 2. 审阅新增、删除、改名、许可证变化，重生成快照锁；新增与消失项都要有来源和去向，不能悄悄丢失。
 3. 把“上游已有”“dbstack 已适配”“在哪个 DSH 版本实测到哪一步”分开记录。`verified` 只能由能复查的证据支撑；行为没测就不写行为已验证。
-4. 运行 `node scripts/verify.mjs` 和 `node --test tests/*.test.mjs`；在隔离 `--home` 做全新安装、doctor、幂等、升级、本地修改保护、冲突和回滚；用真正 DSH 运行时重跑 opt-in 探测。
+4. 运行 `node scripts/verify.mjs` 和 `node --test tests/*.test.mjs`；在隔离 `--home` 做全新安装、doctor、幂等、升级、本地修改保护、冲突和回滚；用真正 DSH 运行时重跑 opt-in 探测；从 v1.2 起可先运行 `node scripts/check-runtime.mjs`（或 `npm run check-runtime`），它不需模型即可串行跑仓库校验、安装提供器和隔离预设激活。发布证据仍须记录实际版本、结果与时间。
 5. 单独提交、annotated tag、推送、创建非草稿 GitHub Release，再从公开标签全新克隆复验；没有实际交付就不为凑版本号发空壳。
 
 ## 技能适配维护（v0.2 与 v0.3）
@@ -30,7 +30,7 @@
 
 ## 覆盖账本与部分适配
 
-- `coverage.json` 是机器可读真源。v1.0 最终对账的 73 项为：56 `verified`、7 `partial-adaptation`、5 `reference-only`、5 `excluded-upstream-external`，未对账 0。全部 60 个上游技能有 `adaptedPath`；另有 2 个原生角色、1 个 benny 自动化适配项，共 63 项有指针。54 个技能 verified、6 个技能 partial；加 2 个角色 verified 和 1 个自动化 partial，共 56 verified／7 partial。安装目录有 83 个。v1.1 只向 `skill:tdd`、`skill:poteto-mode`、`agent:poteto-agent`、`agent:comment-sicko` 的 `verification` 追加独立标注的有限真实模型观察，`release:'v1.1.0'`，不改变计数、旧状态、旧证据或 `finalDecision`。更新 `verificationMeaning` 解释两层证据，行为偏差和无效尝试在 `experiments/flashlite-v1/REPORT.md` 保留。不要把追加证据解读为整类角色在所有任务已达到完全合规；若未来要以此升级 partial/verified，必须另定可复查标准与发布。
+- `coverage.json` 是机器可读真源。v1.0 最终对账的 73 项为：56 `verified`、7 `partial-adaptation`、5 `reference-only`、5 `excluded-upstream-external`，未对账 0。全部 60 个上游技能有 `adaptedPath`；另有 2 个原生角色、1 个 benny 自动化适配项，共 63 项有指针。54 个技能 verified、6 个技能 partial；加 2 个角色 verified 和 1 个自动化 partial，共 56 verified／7 partial。安装目录有 83 个。v1.1 只向 `skill:tdd`、`skill:poteto-mode`、`agent:poteto-agent`、`agent:comment-sicko` 的 `verification` 追加独立标注的有限真实模型观察，`release:'v1.1.0'`，不改变计数、旧状态、旧证据或 `finalDecision`。更新 `verificationMeaning` 解释两层证据，行为偏差和无效尝试在 `experiments/flashlite-v1/REPORT.md` 保留。不要把追加证据解读为整类角色在所有任务已达到完全合规；若未来要以此升级 partial/verified，必须另定可复查标准与发布。v1.2.0 的无模型自检不新增或改写覆盖观察、状态与计数，只把 runtime 证据做成可重跑工具。
 - 六个部分技能：`pstack-poteto-mode`（瘦身工作方式，完整 bundle 未移植）、`pstack-ketchup`（文字追进度已改写，图形路线未验证）、`pstack-ketchup-video`（无可信渲染器则诚实退文字）、`pstack-make-bot-ui`（无 Cursor 式 webhook／secret／wake）、`pstack-recall`（有限证据，不挖聊天历史）、`pstack-setup-pstack`（只建议路由，不自动写配置）。`automation:benny` 为部分：只改了两个显式、按权限工作流，没有无人值守 Slack／tracker。
 - 不要为保证“全 verified”而改状态。未来补上真正缺口时另写证据、更新 residual；仍缺就保留 partial 或明确不可用。上游 5 个显式外部引用已是 `excluded-upstream-external`，5 组参考资料为 `reference-only`；每项有 `v1.0.0` 的 `finalDecision` 理由，都不算随包功能。`summary.statusVocabulary` 不再保留待审项，`verify.mjs` 与维护回归禁止新增未分类或没有依据的最终排除。
 - `tests/pstack-v02.test.mjs`、`tests/pstack-v03.test.mjs` 的提供器用例由 `DBSTACK_DSH_PROVIDER` 启用；普通系统 Node 若不具 asar 能力会显式跳过，跳过不是通过。要用能载入安装模块的 DSH 运行时做实际探测，记录时间与结果；修改断言或正文导致证据不再支持时必须降级。
@@ -40,8 +40,17 @@
 - `plugins/dsh-dbstack` 是可选、配置型 bundle，包名 `dsh-dbstack`，有独立组件版本。v0.3.0 的旧预设随栈 v1.0.0 发布；v1.1.0 的 bundle 是 `0.4.0`，校验器要求包版本与清单 `optionalBundles[0].version` 一致，不要求等于栈版本。`scripts/templates/dsh-standard-plugins.v0.4.0-alpha.1.yml` 是从安装的 `@deepseek-ai/dsh-web-app` `presets/standard.patch.yml` 提取的 MIT 模板；`node scripts/build-dsh-bundle.mjs` 生成配置。DSH 升版必须先重审新模板、模块名、persona、工具配置与 preset API，不能盲换模板。
 - 生成后检查三个预设：DBStack Engineering 保留 standard 工具（包括标准 `tool-cordis`）并仅在那里添加 `poteto_agent`、`comment_sicko` 两个固定角色的 subagent 委派工具；Poteto 角色去掉宿主专用 `tool-cordis`、保留普通 coding 工具并加载精简 `pstack-poteto-mode`；Comment Sicko 工具表面限定 persona、tool-fs、tool-fs-search、skill-filesystem、tool-skill，write/applyPatch/readImage 关闭但 edit 开启。移除 Poteto 的 introspection 是针对真实 `waiting for cordisInspect` 失败的修正，不要把它加回或声称模块激活测试已经覆盖子会话启动。
 - **不是安全沙箱：** 文件编辑工具仍能改代码；指令约束不能替代宿主权限、测试、diff 审查。不要把角色描述改成已实现内核级 comments-only 强制。
-- 技能安装器不安装 bundle、不改用户 profile。组合激活仍用临时 `DSH_HOME` 和显式 `--patch`，`tests/dsh-presets.test.mjs` 由 `DBSTACK_DSH_CLI` 启用；它只证明预设激活与模块组合，不调用模型或子 Agent。真实角色行为评测另记于 `experiments/flashlite-v1/`，带有自己的模型/overlay 边界，不替代激活回归；修改生成后的 persona 或插件块必须重建并重跑两层相关检查。
+- 技能安装器不安装 bundle、不改用户 profile。组合激活仍用临时 `DSH_HOME` 和显式 `--patch`，`tests/dsh-presets.test.mjs` 由 `DBSTACK_DSH_CLI` 启用；它只证明预设激活与模块组合，不调用模型或子 Agent。真实角色行为评测另记于 `experiments/flashlite-v1/`，带有自己的模型/overlay 边界，不替代激活回归；修改生成后的 persona 或插件块必须重建并重跑两层相关检查。v1.2.0 沿用 0.4.0，不改角色配置；新自检也不宣称完成了桌面插件管理器安装验收。
 - 安装 bundle 后必须重启 Host；只刷新客户端不可靠。实际插件管理器安装流程没有在本 bundle 上验收前，不要写成已验证。
+
+## 无模型运行时自检维护（v1.2）
+
+- 日常回归：`node scripts/check-runtime.mjs` 或 `node scripts/check-runtime.mjs --json`。零依赖、无模型、无凭据读取，也不应写 DSH home；预设子进程显式在临时 `DSH_HOME` 中运行并在结束后清理。它报告 `modelCalls: 0` 和 `writesToInstalledProfileOrSkills: false`，含义是这条自检路径的设计与验收范围，不是对任意宿主进程的文件系统审计。
+- 发现顺序：launcher 可由 `--dsh-cli`、`DBSTACK_DSH_CLI` 或 `PATH` 的 `dsh.cmd` 指定；默认从其目录形态推导同安装的 `DeepSeek Harness.exe` 与 `resources/app.asar`。非标准布局用 `--dsh-node`、`--app-asar` 覆盖。不要把它改成猜硬编码安装目录或自动查找账号。用法错误退出 1；运行时缺失或任一检查失败退出 2；三项全部通过退出 0。
+- 三层证据分别检查：`scripts/verify.mjs` 的仓库与账本校验；`scripts/probe-skills.mjs` 在安装的 DSH 自带 Electron-as-Node 运行时中导入打包的 `dsh-skill-filesystem` 提供器，先 `list` 再对每项 `get`，校验候选数、正文载入数、名字、用户/模型可见性和对模型隐藏名单；`tests/dsh-presets.test.mjs` 通过真实隔离 CLI 核对三个预设的配置激活，子进程需清除继承的 `NODE_TEST_CONTEXT` 以免内层测试被递归跳过，并要求解析到恰好 1 测试通过、0 跳过。
+- 普通系统 Node 不能直接载入安装目录的 asar 模块；因此 `tests/pstack-v02.test.mjs`、`tests/pstack-v03.test.mjs` 的提供器用例仍保留显式 opt-in，`tests/dsh-presets.test.mjs` 仍由 `DBSTACK_DSH_CLI` 启用，不能把普通套件的 3 个 skip 写成通过。`tests/runtime-check.test.mjs` 则可在找到 DSH 时实际跑自检，并在 PATH 无 DSH 的环境显式 skip 实机用例、仍跑纯逻辑和坏参数测试。
+- 失败必须保持失败：损坏或错配的 asar、缺失启动器/运行时、计数或可见性不一致、非 1/1 的 TAP 结果都不能报 PASS。故意错 asar 的回归还应检查提供器检查报失败与错误，而独立预设检查仍然通过。不得用占位数据或硬编码版本冒充实装运行时。
+- 自检的边界：它不调用模型，也不是 LLM 行为评测或完整 pstack 行为等价证明；它不执行 statechart 的 TLC/Lean，不验证 Slack/tracker，也不自动安装可选 bundle。只在列出的 Windows + DSH `0.4.0-alpha.1` 实测，其他平台或 DSH 版本需另跑并按实际结果更新说明。升级 DSH 后先重跑它；若服务 API/打包路径变化，按真实错误调整探测与测试，不要放松可见性断言。
 
 ## 发布与隐私
 

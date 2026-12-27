@@ -1,6 +1,6 @@
-# 可选原生角色预设（bundle v0.4.0，栈 v1.1.0）
+# 可选原生角色预设（bundle v0.4.0，栈 v1.2.0）
 
-`plugins/dsh-dbstack/` 是 dbstack 的可选 DSH 配置型 bundle，包名 `dsh-dbstack`，独立版本 `0.4.0`，随栈 v1.1.0 发布。它不包含新的模型、外部服务、凭据或后台任务；只是给一个 profile 注册三个 `agent-preset`，并把已经随 dbstack 安装的技能交给角色使用。技能安装器不安装它，安装 dbstack 也不会自动改用户 profile。
+`plugins/dsh-dbstack/` 是 dbstack 的可选 DSH 配置型 bundle，包名 `dsh-dbstack`，独立版本 `0.4.0`，随栈 v1.1.0 发布并沿用于 v1.2.0。它不包含新的模型、外部服务、凭据或后台任务；只是给一个 profile 注册三个 `agent-preset`，并把已经随 dbstack 安装的技能交给角色使用。技能安装器不安装它，安装 dbstack 也不会自动改用户 profile。
 
 ## 如何显式启用
 
@@ -9,7 +9,7 @@
 3. 安装后 **重启 DSH Host**。客户端 Ctrl+R 只重新加载 Web 客户端，不足以可靠重载新 Host 插件；以运行实例实际导入的版本为准。
 4. 新开一个会话，在预设选择里使用 dbstack 的预设。不要期待已有 standard 会话自动获得角色工具；为确保使用这个可选组合，要选择或新建相应会话。
 
-v1.0/v0.3.0 的组合激活证据保存在 [v1.0.0 验收存档](verification-v1.0.0.zh-CN.md)；当前 v1.1.0 的 bundle 0.4.0 重新做了临时 `DSH_HOME` 激活、模型冒烟和脱敏轨迹检查，见 [v1.1.0 验收](verification.zh-CN.md)。这些都没有改用户真实 profile，也没有验证实际插件管理器对这个 bundle 的桌面安装 UI 流程。安装路径验证和实际隔离激活是两件事。
+v1.0/v0.3.0 的组合激活证据保存在 [v1.0.0 验收存档](verification-v1.0.0.zh-CN.md)；v1.1.0 的 bundle 0.4.0 角色行为、脱敏轨迹和限制见 [v1.1.0 验收存档](verification-v1.1.0.zh-CN.md)。当前 v1.2.0 用无模型自检重跑已安装提供器和隔离预设激活，见 [v1.2.0 验收](verification.zh-CN.md)；它没有重新调用模型，也没有改用户真实 profile 或验证实际插件管理器的桌面安装 UI 流程。旧的运行时与行为证据仍按下文日期解释。
 
 ## 三个预设
 

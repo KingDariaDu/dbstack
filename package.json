@@ -1,9 +1,9 @@
 {
   "name": "dbstack",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "private": true,
   "type": "module",
-  "description": "dbstack: a portable, provenance-aware DSH-native engineering stack with reconciled pstack coverage, adapted skills, optional native role presets, and maintenance checks.",
+  "description": "dbstack: a portable, provenance-aware DSH-native engineering stack with reconciled pstack coverage, adapted skills, optional native role presets, maintenance checks, and a no-model runtime self-check.",
   "license": "MIT",
   "engines": {
     "node": ">=20"
@@ -13,6 +13,7 @@
     "verify": "node scripts/verify.mjs",
     "doctor": "node scripts/doctor.mjs",
     "install": "node scripts/install.mjs",
-    "check-upstream": "node scripts/check-upstream.mjs"
+    "check-upstream": "node scripts/check-upstream.mjs",
+    "check-runtime": "node scripts/check-runtime.mjs"
   }
 }

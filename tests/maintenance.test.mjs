@@ -54,7 +54,7 @@ test('upstream maintenance check rejects malformed input and reports query error
 test('v1.0 reconciliation gives every pinned-upstream item a final evidence-backed disposition', async () => {
   const manifest = await readJson('stack.json');
   const coverage = await readJson('coverage.json');
-  assert.equal(manifest.version, '1.1.0');
+  assert.equal(manifest.version, '1.2.0');
   assert.equal(manifest.skills.length, 83);
   assert.equal(coverage.items.length, 73);
   const byStatus = {}; for (const item of coverage.items) (byStatus[item.status] ||= []).push(item);

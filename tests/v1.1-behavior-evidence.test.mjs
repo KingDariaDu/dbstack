@@ -9,7 +9,7 @@ const read = (rel) => fs.readFile(path.join(ROOT, rel), 'utf8');
 const json = async (rel) => JSON.parse(await read(rel));
 
 test('optional bundle v0.4.0 carries the repaired role contracts and a portable Poteto delegate', async () => {
-  assert.equal((await json('package.json')).version, '1.1.0');
+  assert.equal((await json('package.json')).version, '1.2.0');
   const manifest = await json('stack.json');
   const bundle = await json('plugins/dsh-dbstack/package.json');
   assert.equal(bundle.version, '0.4.0');
