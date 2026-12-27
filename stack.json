@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "name": "dbstack",
-  "version": "1.6.0",
-  "description": "dbstack v1.5: portable DSH-native engineering stack. v1.5 verifies deterministic ketchup diagrams and captioned silent video production; remaining partial capabilities stay explicit.",
+  "version": "1.7.0",
+  "description": "dbstack v1.7: portable DSH-native engineering stack. v1.7 adds a tested zero-dependency loopback relay for make-bot-ui; native routine creation, secret-request UI, unattended benny wake and real provider acknowledgment remain explicit limits.",
   "license": "MIT",
   "repository": "https://github.com/KingDariaDu/dbstack",
-  "releaseChannel": "v1.5 verified ketchup diagrams and captioned video",
+  "releaseChannel": "v1.7 verified standalone bot UI relay; native wake boundaries explicit",
   "requires": {
     "dshTested": [
       "0.4.0-alpha.1",
@@ -778,9 +778,9 @@
   "coverage": "coverage.json",
   "maturity": {
     "localSkills": "21 curated source skills; adapted as needed for portability, not a verbatim copy of the local profile",
-    "pstackAdaptation": "v1.6 ledger at pstack 0.15.51: 60/60 upstream skills have DSH-native entrypoints (59 verified, 1 partial); both native roles verified; benny remains a partial two-workflow adaptation; 5 reference groups are reference-only and 5 upstream-explicit external items are excluded, not vendored. See coverage.json.",
+    "pstackAdaptation": "v1.7 ledger at pstack 0.15.51: 60/60 upstream skills have DSH-native entrypoints (59 verified, 1 partial); both native roles verified; make-bot-ui adds a bounded local relay but remains partial; benny remains a partial two-workflow adaptation; 5 reference groups are reference-only and 5 upstream-explicit external items are excluded, not vendored. See coverage.json.",
     "pluginInstallation": "manual; skill pack via scripts/install.mjs or plugin_manager/CLI; optional preset bundle installations are explicit and not automatic",
-    "platform": "Windows verified only; historical probes on DSH 0.4.0-alpha.1, current routing contract checked against 0.4.0-rc.1",
+    "platform": "Windows verified only; historical probes on DSH 0.4.0-alpha.1, current routing contract checked against 0.4.0-rc.1, and v1.7 relay on Node 24.15.0 with loopback fixtures",
     "maintenance": "node scripts/check-upstream.mjs compares the immutable pin with upstream main read-only; drift requires a new audited release."
   },
   "optionalBundles": [

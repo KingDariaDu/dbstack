@@ -1,6 +1,24 @@
 # Changelog
 
 All milestones are separate releases. `captured` or `planned` does not mean implemented or verified.
+
+## [v1.7.0] — 2026-12-28 — Standalone loopback bot-UI relay (still partial)
+
+### Added
+
+- `skills/pstack-make-bot-ui/scripts/bot-ui-relay.mjs`: a zero-dependency Node 20+ loopback HTTP relay for 1–12 fixed actions. Strict configuration, environment-only credential names, a script-free form page with random per-instance CSRF tokens, exact Host/Origin checks, bounded form/JSON inputs, one outbound POST with no redirect following, and only HTTP 200 treated as accepted. Unconfirmed attempts append the exact credential-free JSON line and fsync to a local queue before HTTP 502; a queue failure returns 500. There is no automatic retry or drain.
+- `skills/pstack-make-bot-ui/examples/relay-config.example.json` and expanded skill guidance for explicit startup, fixed action configuration, secure defaults, delivery outcomes and provider responsibilities.
+- `tests/bot-ui-relay.test.mjs`: six default tests using actual loopback HTTP fixtures, temporary queues, and a spawned CLI. Cover strict data validation, header secrecy, only-200 acceptance, redirect/non-200/timeout/closed-receiver behavior, unwritable queues, stale tokens, browser gates and limits, CLI failure handling, an actual click, and the retained partial ledger boundary.
+
+### Changed
+
+- Stack/npm package version **1.7.0**; the optional `dsh-dbstack` bundle stays **0.5.0**, the manifest remains 83 skills, and the immutable upstream snapshot/license is unchanged. Counts stay **73 = 61 verified + 2 partial + 5 reference-only + 5 excluded-upstream-external**. Only `skill:make-bot-ui` gets an appended v1.7 evidence record, and stays partial: no native DSH routine creation, secret-request UI, general inbound webhook, or wake is supplied. `automation:benny` is unchanged.
+- READMEs, live coverage/maintenance/preset docs, verification and reconciliation describe v1.7; v1.6 verification and reconciliation are archived and historical navigation links updated.
+
+### Verified / limits
+
+- Focused relay tests **6/6 pass**. Final default suite **52 tests, 47 pass, 0 fail, 5 explicit opt-in skipped** on Windows Node v24.15.0. Verifier and installed-runtime no-model self-check PASS (DSH 0.4.0-rc.1, bundled Node v24.22.3, provider 83/83, isolated preset 1/1). Exact outputs are in [v1.7 verification](docs/verification.zh-CN.md).
+- No model or real Slack/provider credential calls. Loopback fixtures prove the bounded local relay behavior, not a downstream action, provider contract, wake, unattended execution, or production queue recovery. Existing v1.5 real-tool and v1.6 GitHub/Git Bash observations remain prior-release evidence and were not rerun by this change.
 ## [v1.6.0] — 2026-12-28 — Poteto working materials and Node-native PR watcher
 
 ### Added

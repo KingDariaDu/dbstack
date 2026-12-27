@@ -2,16 +2,16 @@
 
 **一套可迁移、对 DSH 原生友好的工程栈。** 方法论来自 [cursor/plugins 中的 pstack](https://github.com/cursor/plugins/tree/main/pstack)。dbstack 保留不可变上游快照和逐项来源，把经过整理的本地技能与 DSH 适配合分层、分版本发布。
 
-> **当前 v1.6.0「完整的 Poteto 工作材料与 Node 原生 watcher」**：`pstack-poteto-mode` 现在随包提供全部 22 份 DSH 改编 playbook、worker 规则、分诊参考和 GitHub PR watcher，不再依赖 Bun 或 Commander。证据有明确边界：54/54 条 watcher 行为断言、CLI 用法检查、真实、只读的 Git Bash worktree 审计夹具，以及一次认证后的只读 `gh` 状态查询通过。它不证明模型稳定服从、云端持久性、读取私人聊天或拥有 GitHub 写权限。技能清单仍为 **83 个**、可选 bundle 仍为 **0.5.0**；当前账本 **73 = 61 verified + 2 partial + 5 仅参考 + 5 上游显式排除**。详见[v1.6.0 验收记录](docs/verification.zh-CN.md)与[当前对账](docs/reconciliation-v1.6.zh-CN.md)；v1.5 ketchup 工具证据和更早记录保留。
+> **当前 v1.7.0 — 已实测的独立 bot UI 本地中继，但仍是有限适配。** `pstack-make-bot-ui` 为已存在的接收端新增零依赖 Node 回环中继：固定动作、只从环境变量取凭据、Host/Origin/CSRF 检查、单次出站 POST 与 fsync 失败队列。6 项聚焦测试在真实本地回环 HTTP 与子进程 CLI 上通过。它**不**创建 DSH routine、不提供 secret-request 界面、不证明真实服务端已接受，也未新增无人值守 Slack/tracker wake。账本仍为 **73 = 61 verified + 2 partial + 5 仅参考 + 5 上游显式排除**，83 个技能与可选 bundle 0.5.0 未变。详见 [v1.7.0 验收记录](docs/verification.zh-CN.md) 与[当前对账](docs/reconciliation-v1.7.zh-CN.md)；旧证据保留归档。
 
-[English](README.md) · [v1.6 当前对账](docs/reconciliation-v1.6.zh-CN.md) · [v1.5 历史对账](docs/reconciliation-v1.5.zh-CN.md) · [v1.4 路由历史对账](docs/reconciliation-v1.4.zh-CN.md) · [v1.3 历史对账](docs/reconciliation-v1.3.zh-CN.md) · [v1.0 历史对账](docs/reconciliation-v1.0.zh-CN.md) · [逐项覆盖账本](docs/coverage.zh-CN.md) · [v1.5.0 验收存档](docs/verification-v1.5.0.zh-CN.md) · [v1.4.0 验收存档](docs/verification-v1.4.0.zh-CN.md) · [v1.3.0 验收存档](docs/verification-v1.3.0.zh-CN.md) · [v1.2.0 验收存档](docs/verification-v1.2.0.zh-CN.md) · [v1.1.0 验收存档](docs/verification-v1.1.0.zh-CN.md) · [v1.0.0 验收存档](docs/verification-v1.0.0.zh-CN.md) · [原生角色预设](docs/presets.zh-CN.md) · [v0.3.0 验收存档](docs/verification-v0.3.0.zh-CN.md) · [v0.2.0 验收存档](docs/verification-v0.2.0.zh-CN.md) · [v0.1.0 验收存档](docs/verification-v0.1.0.zh-CN.md)
+[English](README.md) · [v1.7 当前对账](docs/reconciliation-v1.7.zh-CN.md) · [v1.6 历史对账](docs/reconciliation-v1.6.zh-CN.md) · [v1.5 历史对账](docs/reconciliation-v1.5.zh-CN.md) · [v1.4 路由历史对账](docs/reconciliation-v1.4.zh-CN.md) · [v1.3 历史对账](docs/reconciliation-v1.3.zh-CN.md) · [v1.0 历史对账](docs/reconciliation-v1.0.zh-CN.md) · [逐项覆盖账本](docs/coverage.zh-CN.md) · [v1.6.0 验收存档](docs/verification-v1.6.0.zh-CN.md) · [v1.5.0 验收存档](docs/verification-v1.5.0.zh-CN.md) · [v1.4.0 验收存档](docs/verification-v1.4.0.zh-CN.md) · [v1.3.0 验收存档](docs/verification-v1.3.0.zh-CN.md) · [v1.2.0 验收存档](docs/verification-v1.2.0.zh-CN.md) · [v1.1.0 验收存档](docs/verification-v1.1.0.zh-CN.md) · [v1.0.0 验收存档](docs/verification-v1.0.0.zh-CN.md) · [原生角色预设](docs/presets.zh-CN.md) · [v0.3.0 验收存档](docs/verification-v0.3.0.zh-CN.md) · [v0.2.0 验收存档](docs/verification-v0.2.0.zh-CN.md) · [v0.1.0 验收存档](docs/verification-v0.1.0.zh-CN.md)
 
 ## 新设备：先在隔离 home 试用
 
-需要 Node.js 20 或更新版本，无 npm 依赖；核心安装与校验只需要 Node。可选 ketchup 小图另需本机 Edge/Chrome 可执行文件，视频还需 FFmpeg 与 FFprobe；生成前先确认工具可用，缺失时按各技能说明回退，不伪造产物。v1.5 在 Windows、Node 24.15.0、Edge 159、FFmpeg/FFprobe 9.0.2 实测，零模型调用。v1.4 路由契约与运行时自检另在 Windows + DSH `0.4.0-rc.1` 实测；更早证据保留各自记录的 `0.4.0-alpha.1` 运行。 v1.6 在 Windows、Node 24.15.0、Git Bash 与已认证 GitHub CLI 的只读查询上实测；watcher 的 Node 原生 TypeScript 执行需要 Node 22.18+，核心安装与校验仍要求 Node 20+。本轮 Poteto 移植零模型调用。
+需要 Node.js 20 或更新版本，无 npm 依赖；核心安装与校验只需要 Node。可选 ketchup 小图另需本机 Edge/Chrome 可执行文件，视频还需 FFmpeg 与 FFprobe；生成前先确认工具可用，缺失时按各技能说明回退，不伪造产物。v1.5 在 Windows、Node 24.15.0、Edge 159、FFmpeg/FFprobe 9.0.2 实测，零模型调用。v1.4 路由契约与运行时自检另在 Windows + DSH `0.4.0-rc.1` 实测；更早证据保留各自记录的 `0.4.0-alpha.1` 运行。 v1.6 在 Windows、Node 24.15.0、Git Bash 与已认证 GitHub CLI 的只读查询上实测；watcher 的 Node 原生 TypeScript 执行需要 Node 22.18+，核心安装与校验仍要求 Node 20+。本轮 Poteto 移植零模型调用。v1.7 追加 Node 24.15.0 / Windows 回环中继测试，只使用合成本地接收端；未调用真实外部服务或模型。
 
 ```powershell
-git clone --branch v1.6.0 --depth 1 https://github.com/KingDariaDu/dbstack.git
+git clone --branch v1.7.0 --depth 1 https://github.com/KingDariaDu/dbstack.git
 cd dbstack
 node scripts/verify.mjs
 node scripts/install.mjs --home D:\temp\dsh-dbstack --dry-run
@@ -25,14 +25,14 @@ node scripts/doctor.mjs --home D:\temp\dsh-dbstack --json
 
 同名同内容且未受管的技能原样保留；未受管冲突默认拒绝，`--force` 先备份再替换，`--uninstall` 可恢复备份；受管技能的本地修改默认保留。详见 `node scripts/install.mjs --help`。
 
-## 交付内容与验证层级（v1.6 当前账本；保留此前证据层级）
+## 交付内容与验证层级（v1.7 当前账本；保留此前证据层级）
 
 | 组件 | 实际交付与边界 |
 |---|---|
 | 本地精选 | 21 个，沿用 v0.1 审计结果。原 `architect`、`sharpen`、`tdd` 与同名 `pstack-*` 仍相互独立。 |
 | pstack 全部 60 个上游技能 | 24 条原则、v0.2 的 18 个核心、v0.3 的 18 个，统一用 `pstack-<上游名>`。**59 个技能 verified，1 个技能 partial；60 个入口都已适配并可被发现、载入。** 逐项以 `coverage.json` 为准。 |
 | v0.3 新增 18 个技能 | `arena`、`automate-me`、`bro`、`create-formal-verification-skill`、`create-verification-skill`、`in-your-own-words`、`interrogate`、`ketchup`、`ketchup-video`、`maintain-formal-verification-skill`、`maintain-verification-skill`、`make-bot-ui`、`recall`、`reframe`、`setup-pstack`、`statechart`、`swarm`、`teach`。其中 7 个由上游文本派生，其余为手工 DSH 版（含 v1.3–v1.5 升级）。 |
-| 剩余一个技能部分适配 | `pstack-make-bot-ui`：没有 DSH 原生的 Cursor webhook、secret-request、Grok wake 等价管线。`pstack-poteto-mode` 在 v1.6 追加证据后升为 verified；recall、setup-pstack 与两个 ketchup 技能分别在 v1.3–v1.5 升级。有限验证不等同于所有情况下行为等价。 |
+| 剩余一个技能部分适配 | `pstack-make-bot-ui` 在 v1.7 新增面向已有接收端、由用户手动启动且经过测试的本地中继；DSH 仍无原生 Cursor webhook/routine 创建器、secret-request 界面或 Grok wake 管线，中继没有补齐这些缺口。`pstack-poteto-mode` 在 v1.6 追加证据后升为 verified；recall、setup-pstack 与两个 ketchup 技能分别在 v1.3–v1.5 升级。有限验证不等同于所有情况下行为等价。 |
 | benny 两个按需工作流 | `pstack-benny-triage`、`pstack-benny-reproduce` 由 pstack 自动化 MIT 材料手工改写；只在用户选定报告或授权复现时调用，没有后台监听，没有 Slack 状态回写、tracker 适配或自动发布。自动化包整体仍是 `partial-adaptation`。 |
 | 可选原生 bundle `dsh-dbstack` v0.5.0 | 配置型独立 bundle，在 `plugins/dsh-dbstack/`；贡献 **DBStack Engineering**、**Poteto Agent (dbstack)**、**Comment Sicko (dbstack)** 三个预设，并组合官方的原生会话检索工具组。技能安装器不会自动安装，也不改已有 standard 会话预设。保留 Comment Sicko 的完整适配契约和去掉阻塞性宿主 Cordis introspection 的 Poteto 委派；Engineering 标准工具保持。 |
 | 运行时载入与激活证据（v1.0 基础） | 安装的 DSH `0.4.0-alpha.1` 文件系统提供器发现 83、载入正文 83；60 个 `pstack-*` 全部 `modelInvocable:true`、`userInvocable:true`。隔离 web profile 启动可选 bundle 后，三个预设全部列出且模块组合正确，无 broken、无 leakedServices。该层证据本身没有调用模型或子 Agent。 |
@@ -41,10 +41,11 @@ node scripts/doctor.mjs --home D:\temp\dsh-dbstack --json
 | 受管的 pstack 路由（v1.4 新增） | `skills/pstack-setup-pstack/scripts/pstack-routes.mjs` 用捕获的真实可选目录结构校验 `provider` / `model` / `reasoning_effort`，拒绝不可用或有歧义的值，为九个 pstack 角色输出有序策略。apply 必须显式批准并指定 home；写入该 home 的 always-applied `AGENTS.md` 中受限的 `dbstack:pstack-routes` 块及 `pstack-routes.json`。隔离测试覆盖保留无关指令和 CRLF、未知提供器/模型/effort、未授权不写、幂等、漂移、修复与移除。没有改真实桌面 home，没有调用模型。 |
 | 确定性小图与字幕视频（v1.5 新增） | `skills/pstack-ketchup/scripts/ketchup-visual.mjs` 校验作者声明的有向无环事实（2–6 框，每标签至多八词），经本地 Edge/Chrome 确定性输出 1280×720 SVG/PNG；随包样例是作者声明的流程示意图，不是截图。`skills/pstack-ketchup-video/scripts/ketchup-video.mjs` 接受 1–10 张 PNG/JPEG、显式字幕与标签清单，在图片下方独立条烧录字幕并合成 H.264/yuv420p、30 fps、fade/cut、静音 MP4。时长把字幕词加上相对紧邻前页新增的显式标签词，以 `ceil(newWords/3)` 秒要求纯停留，fade 不计；检验实际解码帧顺序、停留与字幕像素。随包样例 15.600 秒、468 帧，实测纯停留 8.100/3.166667/4.066667 秒，对应要求 8/3/4 秒；所有实际帧已人工检查。边界：需本机工具，不含 OCR、音频、任意动画或普适语义证明。 |
 | Poteto 工作材料与 watcher（v1.6 新增） | `skills/pstack-poteto-mode/` 包含适配 DSH 的全部 22 份上游 playbook、worker 规则、委派与注释审计说明、原上游分诊参考和 DSH 改编对照表。`scripts/watch-pr/` 用无依赖的 Node 22.18+ CLI 与 54 条行为断言替代 Commander 和 Bun 测试/依赖引导；`watch-pr` 仍通过认证的 `gh` 读取，自身代码只读。`worktree-audit.sh` 仅看 git、只读且保守：夹具中干净已合并→safe、干净未合并→review、有跟踪修改→hold-wip；不猜聊天活跃状态。本轮真实 Git Bash 审计没有 jq，因此该次 PR 附加信息不可用；另一次实时只读 `gh` 查询正确返回 `cli/cli#1` 已合并。 |
+| 独立回环 bot UI 中继（v1.7 新增） | [`pstack-make-bot-ui`](skills/pstack-make-bot-ui/SKILL.md) 随包提供零依赖 Node 20+ [`scripts/bot-ui-relay.mjs`](skills/pstack-make-bot-ui/scripts/bot-ui-relay.mjs)，只面向已存在的接收端。严格配置 1–12 个固定动作及环境变量引用（不接受明文字段），仅绑定 `127.0.0.1`，提供禁外部资源/禁脚本 CSP 的页面，检查精确 Host、可选 Origin、每进程随机 CSRF 与有限表单正文。点击后仅一次出站 POST，不跟随重定向，只把 HTTP 200 当确认；其它结果在返回 502 前将同一序列化 payload 追加并 fsync 到队列，不重试，也没有自动 drain worker。6 项测试用真实本地回环 HTTP 与启动的 CLI 验证；这是有限本地夹具，不是真实提供器已确认。[示例配置](skills/pstack-make-bot-ui/examples/relay-config.example.json)、[测试](tests/bot-ui-relay.test.mjs)。 |
 | 可执行的无模型运行时自检（v1.2） | `node scripts/check-runtime.mjs` 做三项只读检查：仓库校验；安装的 DSH 文件系统提供器报告 **83/83** 正文载入、**81** 个允许模型调用、**83** 个允许用户调用、**62/62** 个 pstack 条目允许模型调用，只有两个本地精选用户专用技能对模型隐藏；隔离原生预设回归 **1 个测试，1 通过，0 失败，0 跳过**。JSON 记录 `modelCalls: 0` 与 `writesToInstalledProfileOrSkills: false`。 |
 | 安装、诊断、测试 | 自动测试在隔离 home 安装全部 83 个，doctor 全通过，第二次安装 `changed:0` 且状态文件逐字节相同；还覆盖冲突备份恢复、受管升级、本地修改保护。普通 Node 默认套件仍把两个 asar 提供器用例和一个 CLI 激活用例显式 opt-in；新增自检通过安装自身的 asar 运行时跑真实提供器与隔离预设回归，不改变这些默认跳过项。 |
-| v1.6 当前对账 | 73 项都有终态、证据或明确的排除理由。5 组参考只作参考，5 个上游明确引用的外部项目不收录；仍保留 2 个部分适配项（`pstack-make-bot-ui` 与 `automation:benny`）。Poteto 是 v1.6 追加证据后升级，先前 recall、setup-pstack、两个 ketchup 技能也各自升级。详见[当前对账](docs/reconciliation-v1.6.zh-CN.md)与 [v1.5 ketchup 历史对账](docs/reconciliation-v1.5.zh-CN.md)。 |
-| 维护入口 | `node scripts/check-upstream.mjs` 只读比较锁定 commit 与上游 `main`；发现漂移退出 3，不改任何文件。`node scripts/check-runtime.mjs` 是安装运行时回归入口；校验器与测试强制当前账本闭合，隐私扫描覆盖 `experiments/`。可选 bundle 独立版本 `0.5.0`，随栈 `1.6.0` 发布。 |
+| v1.7 当前对账 | 73 项都有终态、证据或明确的排除理由。5 组参考只作参考，5 个上游明确引用的外部项目不收录；仍保留 2 个部分适配件（`pstack-make-bot-ui` 与 `automation:benny`）。v1.7 仅向 make-bot-ui 追加有限的本地中继证据，不升级任何状态；Poteto 是 v1.6 追加证据后升级，先前 recall、setup-pstack、两个 ketchup 技能也各自升级。详见[当前对账](docs/reconciliation-v1.7.zh-CN.md)、[v1.6 历史对账](docs/reconciliation-v1.6.zh-CN.md)与 [v1.5 ketchup 历史对账](docs/reconciliation-v1.5.zh-CN.md)。 |
+| 维护入口 | `node scripts/check-upstream.mjs` 只读比较锁定 commit 与上游 `main`；发现漂移退出 3，不改任何文件。`node scripts/check-runtime.mjs` 是安装运行时回归入口；校验器与测试强制当前账本闭合，隐私扫描覆盖 `experiments/`。可选 bundle 独立版本 `0.5.0`，随栈 `1.7.0` 发布。 |
 | 伴侣插件 | [dsh-persistent-mode v0.7.0](https://github.com/KingDariaDu/dsh-persistent-mode) 在独立仓库和 Release；dbstack 只引用，不自动安装。 |
 
 ### 可选原生角色预设：需要你明确安装
@@ -60,7 +61,7 @@ node scripts/doctor.mjs --home D:\temp\dsh-dbstack --json
 
 - **不可变上游：** cursor/plugins commit `3f7f415a493a0d5d42c8a178469f0146e8e7f6a1` 的 pstack v0.15.51 原样保留，643 文件、MIT。`upstream/pstack/` 仅供溯源，安装器不会把它当技能装进去。
 - **命名空间：** 所有上游技能适配为 `pstack-<上游名>`，不覆盖本地精选。适配移除了上游的 `disable-model-invocation: true`；名字、描述、方法、许可和证据在 [stack.json](stack.json) 与 [coverage.json](coverage.json)。v1.4 的 setup-pstack 升级要求用户显式批准并改写 always-applied 指令块，不构成硬性调度拦截。
-- **状态阈值：** 普通技能 `verified` 的起点是 DSH 接受、发现、载入且开放模型调用；角色 `verified` 指隔离 profile 中预设激活、模块组合符合预期、没有报告 broken 或泄漏服务。v1.3 对 recall 追加真实原生工具运行；v1.4 对 setup-pstack 要求路由参数经真实目录校验及隔离受管文件测试；v1.5 对两个 ketchup 技能要求真实排版出图 / 产出并检验视频；v1.6 对 Poteto 要求适配文档与工具清单齐全，并通过有限 watcher、CLI 和 worktree 审计检查。v1.1 的行为观察没有升级任何状态。`partial-adaptation` 必须保留 `residual`。任何状态或小样本都不等于模型总会遵守、索引总能成功或与上游完全等价。当前合计 61 verified、2 partial、5 仅参考、5 上游显式排除。
+- **状态阈值：** 普通技能 `verified` 的起点是 DSH 接受、发现、载入且开放模型调用；角色 `verified` 指隔离 profile 中预设激活、模块组合符合预期、没有报告 broken 或泄漏服务。v1.3 对 recall 追加真实原生工具运行；v1.4 对 setup-pstack 要求路由参数经真实目录校验及隔离受管文件测试；v1.5 对两个 ketchup 技能要求真实排版出图 / 产出并检验视频；v1.6 对 Poteto 要求适配文档与工具清单齐全，并通过有限 watcher、CLI 和 worktree 审计检查。v1.7 为 make-bot-ui 追加有限的真实回环中继测试，但不升级该项：原生 routine、凭据界面与 wake 边界仍在。v1.1 的行为观察没有升级任何状态。`partial-adaptation` 必须保留 `residual`。任何状态或小样本都不等于模型总会遵守、索引总能成功或与上游完全等价。当前合计 61 verified、2 partial、5 仅参考、5 上游显式排除。
 - **不复制私人环境：** 凭据、cookie、会话、私人 AGENTS 规则、账号、缓存、机器例外都不入库。第三方许可原样保留。`statechart` 随包带 MIT 许可的上游脚本和参考（不带其测试）；Node 24 下仅验证启动脚本能打印 usage／报未知 `--help`，没有执行 TLC/Lean 证明，也没验证外部 Java、mise、TLC、Lean 工具链。
 - **其余账本项：** 73 项全部定性：61 verified、2 partial、5 仅参考、5 上游显式外部排除，无待审项。五个外部引用是上游说明属于 Cursor 内置或 cursor-team-kit、并不在 pstack 源码的能力；本地精选 `de-slop`、`skill-creator` 有独立来源，不冒充其等价移植。
 
@@ -82,4 +83,5 @@ node scripts/doctor.mjs --home D:\temp\dsh-dbstack --json
 dbstack 自写部分 MIT；第三方精选技能保留各自 MIT 或 Apache-2.0 声明；改编的 pstack 材料为 MIT，Copyright (c) 2026 Lauren Tan，每个适配目录附许可。默认参考 DSH standard 预设的模板只用于组合可选 bundle，归属与范围见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
 
 [问题与反馈](https://github.com/KingDariaDu/dbstack/issues)
-- **v1.6.0 Poteto 全套材料与 Node 原生 watcher（本次发布）**：把全部 22 份上游 playbook、worker 及角色/说明材料改写适配为 DSH；随包无依赖 watcher CLI、Node 测试适配器测试与仅 git 的只读 worktree 审计。仅 `skill:poteto-mode` 追加证据后升为 verified，账本为 **61 verified、2 partial**；没有模型调用或 GitHub 写入。Cursor 云端持久性、team-kit 命令与隐藏原则叶子技能继续明确标为边界，不冒充等价能力。
+- **v1.7.0 独立回环 bot UI 中继，原生 wake 边界保留（本次发布）**：为已存在接收端新增严格配置、环境变量凭据、Host/Origin/CSRF 边界与 fsync 失败队列的本地中继。6 项真实回环 HTTP / CLI 测试通过；仅给 `skill:make-bot-ui` 追加有限证据，仍为 partial，账本保持 **61 verified、2 partial**。未新增模型调用、外部服务确认、routine 创建、凭据界面或 wake。
+- **v1.6.0 Poteto 全套材料与 Node 原生 watcher（上次发布）**：把全部 22 份上游 playbook、worker 及角色/说明材料改写适配为 DSH；随包无依赖 watcher CLI、Node 测试适配器测试与仅 git 的只读 worktree 审计。仅 `skill:poteto-mode` 追加证据后升为 verified，账本为 **61 verified、2 partial**；没有模型调用或 GitHub 写入。Cursor 云端持久性、team-kit 命令与隐藏原则叶子技能继续明确标为边界，不冒充等价能力。

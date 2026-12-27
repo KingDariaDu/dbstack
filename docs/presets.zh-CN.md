@@ -1,6 +1,6 @@
-# 可选原生角色预设（bundle v0.5.0，栈 v1.6.0）
+# 可选原生角色预设（bundle v0.5.0，栈 v1.7.0）
 
-`plugins/dsh-dbstack/` 是 dbstack 的可选 DSH 配置型 bundle，包名 `dsh-dbstack`，独立版本 `0.5.0`，随当前栈 v1.6.0 发布（bundle 自 v1.3.0 起未变）；此前依次是 v0.4.0（v1.1.0 起）和 v0.3.0。它不包含新的模型或凭据，也没有默认启动后台任务；给一个 profile 注册三个 `agent-preset`、把已随 dbstack 安装的技能交给角色使用，并显式组合 DSH 自带的实验性会话检索组。技能安装器不安装它，安装 dbstack 也不会自动改用户 profile。
+`plugins/dsh-dbstack/` 是 dbstack 的可选 DSH 配置型 bundle，包名 `dsh-dbstack`，独立版本 `0.5.0`，随当前栈 v1.7.0 发布（bundle 自 v1.3.0 起未变）；此前依次是 v0.4.0（v1.1.0 起）和 v0.3.0。它不包含新的模型或凭据，也没有默认启动后台任务；给一个 profile 注册三个 `agent-preset`、把已随 dbstack 安装的技能交给角色使用，并显式组合 DSH 自带的实验性会话检索组。技能安装器不安装它，安装 dbstack 也不会自动改用户 profile。
 
 ## 如何显式启用
 
@@ -9,7 +9,7 @@
 3. 安装后 **重启 DSH Host**。客户端 Ctrl+R 只重新加载 Web 客户端，不足以可靠重载新 Host 插件；以运行实例实际导入的版本为准。
 4. 新开一个会话，在预设选择里使用 dbstack 的预设。不要期待已有 standard 会话自动获得角色工具；为确保使用这个可选组合，要选择或新建相应会话。
 
-v1.0/v0.3.0 的组合激活证据保存在 [v1.0.0 验收存档](verification-v1.0.0.zh-CN.md)；v1.1.0 的 bundle 0.4.0 角色行为、脱敏轨迹和限制见 [v1.1.0 验收存档](verification-v1.1.0.zh-CN.md)。v1.2.0 曾以无模型自检重跑已安装提供器和隔离预设激活，保存在 [v1.2.0 验收存档](verification-v1.2.0.zh-CN.md)。v1.3.0 的 `optional-session-search` 组合、工具注册和隔离模型证据见 [v1.3.0 验收存档](verification-v1.3.0.zh-CN.md)。v1.4.0 只改进 `pstack-setup-pstack` 的受管路由契约，不改任何角色、预设模块或 bundle 版本；此前 Windows + DSH 0.4.0-rc.1 的无模型预设激活回归通过，证明见 [v1.4.0 验收存档](verification-v1.4.0.zh-CN.md)；v1.5 的无模型回归见其验收存档。v1.6 只补齐 Poteto 的工作材料和 watcher，不改角色、预设或 bundle 版本；见 [v1.6.0 当前验收](verification.zh-CN.md)。这些检查没有改用户真实 desktop profile，也没有验证实际插件管理器的桌面安装 UI 流程。旧的运行时与行为证据仍按下文日期解释。
+v1.0/v0.3.0 的组合激活证据保存在 [v1.0.0 验收存档](verification-v1.0.0.zh-CN.md)；v1.1.0 的 bundle 0.4.0 角色行为、脱敏轨迹和限制见 [v1.1.0 验收存档](verification-v1.1.0.zh-CN.md)。v1.2.0 曾以无模型自检重跑已安装提供器和隔离预设激活，保存在 [v1.2.0 验收存档](verification-v1.2.0.zh-CN.md)。v1.3.0 的 `optional-session-search` 组合、工具注册和隔离模型证据见 [v1.3.0 验收存档](verification-v1.3.0.zh-CN.md)。v1.4.0 只改进 `pstack-setup-pstack` 的受管路由契约，不改任何角色、预设模块或 bundle 版本；此前 Windows + DSH 0.4.0-rc.1 的无模型预设激活回归通过，证明见 [v1.4.0 验收存档](verification-v1.4.0.zh-CN.md)；v1.5 的无模型回归见其验收存档。v1.6 只补齐 Poteto 的工作材料和 watcher；见 [v1.6.0 验收存档](verification-v1.6.0.zh-CN.md)。v1.7 只新增独立的回环 bot UI 中继并保持 make-bot-ui 为 partial，不改角色、预设或 bundle 版本；见 [v1.7.0 当前验收](verification.zh-CN.md)。这些检查没有改用户真实 desktop profile，也没有验证实际插件管理器的桌面安装 UI 流程。旧的运行时与行为证据仍按下文日期解释。
 
 ## 三个预设
 

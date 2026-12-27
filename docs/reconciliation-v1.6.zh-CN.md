@@ -1,6 +1,8 @@
-# dbstack v1.6.0：当前对账
+> 归档：以下为 v1.6.0 发布时的对账。现行见 [v1.7.0 对账](reconciliation-v1.7.zh-CN.md)与 [v1.7.0 验收](verification-v1.6.0.zh-CN.md)。
 
-这是 v1.6.0 的现行说明；[v1.5.0](reconciliation-v1.5.zh-CN.md)、[v1.4.0](reconciliation-v1.4.zh-CN.md)、[v1.3.0](reconciliation-v1.3.zh-CN.md)与 [v1.0.0](reconciliation-v1.0.zh-CN.md)保留当时计数，不随本次升级重写。锁定上游仍是 cursor/plugins pstack v0.15.51，commit `3f7f415a493a0d5d42c8a178469f0146e8e7f6a1`，MIT；原始快照与许可证未改。安装清单仍为 **83 项技能**，可选 bundle 仍为 **0.5.0**。v1.6 没有模型行为评测调用，也没有新增付费模型或云服务凭据。
+# dbstack v1.6.0：历史对账
+
+这是 v1.6.0 发布时的说明；[v1.5.0](reconciliation-v1.5.zh-CN.md)、[v1.4.0](reconciliation-v1.4.zh-CN.md)、[v1.3.0](reconciliation-v1.3.zh-CN.md)与 [v1.0.0](reconciliation-v1.0.zh-CN.md)保留当时计数，不随本次升级重写。锁定上游仍是 cursor/plugins pstack v0.15.51，commit `3f7f415a493a0d5d42c8a178469f0146e8e7f6a1`，MIT；原始快照与许可证未改。安装清单仍为 **83 项技能**，可选 bundle 仍为 **0.5.0**。v1.6 没有模型行为评测调用，也没有新增付费模型或云服务凭据。
 
 ## 现行数量
 
@@ -18,7 +20,7 @@
 
 `pstack-poteto-mode` 以前只交瘦身模式，缺完整 playbooks、worker 和可执行 watcher。现在随包的是与上游同名清单一致的 **22 份 DSH 改编 playbook**，以及 worker/委派/审计参考和 [DSH 适配映射](../skills/pstack-poteto-mode/references/dsh-adaptation.md)。脚本改成 Node 原生 TypeScript，保留 GitHub PR watcher 与只用 git/worktree 的只读审计；不附带执行 Bun 安装的 bootstrap。
 
-[tests/poteto.test.mjs](../tests/poteto.test.mjs) 核验文档/来源/依赖并实际跑 **54/54 watcher 行为断言**，检查真实 CLI 输出，在临时真实 Git Bash worker 上验证 safe/review/hold-wip 分类且不改文件；另用已认证 gh 做公开 cli/cli#1 的只读查询。两项 ketchup 与路由/recall 的旧证据保持，Poteto 条目只追加 `release: v1.6.0` 的材料/工具测试证据及边界，然后从 partial 升为 verified。详见 [v1.6 验收](verification.zh-CN.md)。
+[tests/poteto.test.mjs](../tests/poteto.test.mjs) 核验文档/来源/依赖并实际跑 **54/54 watcher 行为断言**，检查真实 CLI 输出，在临时真实 Git Bash worker 上验证 safe/review/hold-wip 分类且不改文件；另用已认证 gh 做公开 cli/cli#1 的只读查询。两项 ketchup 与路由/recall 的旧证据保持，Poteto 条目只追加 `release: v1.6.0` 的材料/工具测试证据及边界，然后从 partial 升为 verified。详见 [v1.6 验收](verification-v1.6.0.zh-CN.md)。
 
 ## 不因升级而被抹掉的限制
 
@@ -30,5 +32,5 @@
 
 ## 复核
 
-- `node scripts/verify.mjs` 核对锁定上游、73 项分组与汇总、证据指针、历史存档和隐私；`node --test tests/*.test.mjs` 防止候选状态被误写成已验证，显式工具 opt-in 不计作普通套件通过。当前实际测试与运行时记录见 [v1.6.0 验收](verification.zh-CN.md)。
+- `node scripts/verify.mjs` 核对锁定上游、73 项分组与汇总、证据指针、历史存档和隐私；`node --test tests/*.test.mjs` 防止候选状态被误写成已验证，显式工具 opt-in 不计作普通套件通过。当前实际测试与运行时记录见 [v1.6.0 验收](verification-v1.6.0.zh-CN.md)。
 - 相关文件：[Poteto 技能与边界](../skills/pstack-poteto-mode/SKILL.md)、[DSH 适配映射](../skills/pstack-poteto-mode/references/dsh-adaptation.md)、[逐项覆盖说明](coverage.zh-CN.md)、[焦点测试](../tests/poteto.test.mjs)、[v1.5 验收存档](verification-v1.5.0.zh-CN.md)。

@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "title": "Repository bot actions",
+  "receiver": {
+    "url": "https://bot.example.invalid/wake",
+    "headers": [
+      {
+        "name": "Authorization",
+        "env": "BOT_UI_WAKE_TOKEN",
+        "prefix": "Bearer "
+      },
+      {
+        "name": "X-Automation-Key",
+        "env": "BOT_UI_AUTOMATION_KEY"
+      }
+    ],
+    "timeoutMs": 8000
+  },
+  "actions": [
+    {
+      "id": "triage",
+      "label": "Request triage",
+      "payload": {
+        "event": "triage-request",
+        "repository": "example/repository",
+        "issue": 123
+      }
+    },
+    {
+      "id": "reproduce",
+      "label": "Request reproduction",
+      "payload": {
+        "event": "reproduce-request",
+        "repository": "example/repository",
+        "issue": 123
+      }
+    }
+  ]
+}

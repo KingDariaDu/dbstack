@@ -1,4 +1,4 @@
-> 归档：以下为 v1.5.0 发布时的验收报告。现行结果见 [v1.6.0 验收](verification.zh-CN.md)与 [v1.6.0 对账](reconciliation-v1.6.zh-CN.md)。
+> 归档：以下为 v1.5.0 发布时的验收报告。现行结果见 [v1.7.0 验收](verification.zh-CN.md)与 [v1.7.0 对账](reconciliation-v1.7.zh-CN.md)；[v1.6.0 验收存档](verification-v1.6.0.zh-CN.md)保留上一版。
 
 # v1.5.0 验收：从已知事实生成图，以及可测量的底部字幕视频
 

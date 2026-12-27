@@ -1,4 +1,4 @@
-> 归档：以下为 v1.5.0 发布时的账本。现行说明见 [v1.6.0 对账](reconciliation-v1.6.zh-CN.md)。
+> 归档：以下为 v1.5.0 发布时的账本。现行说明见 [v1.7.0 对账](reconciliation-v1.7.zh-CN.md)，[v1.6.0 对账存档](reconciliation-v1.6.zh-CN.md)保留上一版。
 
 # dbstack v1.5.0：当前对账
 
@@ -20,7 +20,7 @@
 
 `pstack-ketchup` 以前只交文字追进度，明确说图形路线未补齐。现在随包 [确定性小图渲染器](../skills/pstack-ketchup/scripts/ketchup-visual.mjs) 从声明的事实图渲染至多六框、每标签八词以内的有向无环关系图，产出 SVG/PNG；不需要模型或凭据，真实 Edge 生成的三框发现→批准→写入路线已嵌入 [SKILL](../skills/pstack-ketchup/SKILL.md) 并人工查看。它不是屏幕截图生成器，也不支持任意图形或虚构数据。
 
-`pstack-ketchup-video` 以前没有随包验证的渲染器。现在随包 [视频工作流](../skills/pstack-ketchup-video/scripts/ketchup-video.mjs) 从作者提供的位图与一页一个变化的图生成 1–10 页、30 fps、H.264/yuv420p 静音 MP4，底部独立条烧录单行字幕；用显式 `labels` 计新增字幕与标签词，按 `ceil(newWords / 3)` 秒要求纯停留，fade 不计停留，FFprobe 与逐帧缩略模板匹配验证时长、顺序与字幕区域。真实样例 15.600 s、468 帧，三页要求 8/3/4 s，实测纯停留 8.100/3.166667/4.066667 s，三张实际帧已看。详见 [v1.5 验收](verification.zh-CN.md)。
+`pstack-ketchup-video` 以前没有随包验证的渲染器。现在随包 [视频工作流](../skills/pstack-ketchup-video/scripts/ketchup-video.mjs) 从作者提供的位图与一页一个变化的图生成 1–10 页、30 fps、H.264/yuv420p 静音 MP4，底部独立条烧录单行字幕；用显式 `labels` 计新增字幕与标签词，按 `ceil(newWords / 3)` 秒要求纯停留，fade 不计停留，FFprobe 与逐帧缩略模板匹配验证时长、顺序与字幕区域。真实样例 15.600 s、468 帧，三页要求 8/3/4 s，实测纯停留 8.100/3.166667/4.066667 s，三张实际帧已看。详见 [v1.5 验收](verification-v1.5.0.zh-CN.md)。
 
 两项只追加 `release: v1.5.0` 的焦点测试、实际工具结果、证据指针和限制，保留此前发现/载入观察，删除过时 `residual`。其它任何适配项都不升级。
 
@@ -36,4 +36,4 @@
 ## 复核
 
 - `node scripts/verify.mjs` 核对锁定上游、73 项分组和汇总、证据/指针、旧历史完整及隐私。`node --test tests/*.test.mjs` 的版本和账本断言防止候选状态被误写成已验证；显式工具 opt-in 不计作普通套件通过。
-- 相关文件：[v1.5.0 验收](verification.zh-CN.md)、[v1.4.0 验收存档](verification-v1.4.0.zh-CN.md)、[逐项覆盖说明](coverage.zh-CN.md)、[两个 ketchup SKILL](../skills/pstack-ketchup-video/SKILL.md)、[焦点测试](../tests/ketchup.test.mjs)。
+- 相关文件：[v1.5.0 验收](verification-v1.5.0.zh-CN.md)、[v1.4.0 验收存档](verification-v1.4.0.zh-CN.md)、[逐项覆盖说明](coverage.zh-CN.md)、[两个 ketchup SKILL](../skills/pstack-ketchup-video/SKILL.md)、[焦点测试](../tests/ketchup.test.mjs)。
