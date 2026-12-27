@@ -1,0 +1,12 @@
+### Autonomous run
+
+**You own the exit condition. Define done, then drive to it without busy-waiting.**
+
+1. State the exit condition as a checkable predicate before the first iteration: tests green, repro fixed, all N PRs merged, an artifact measured within tolerance. Separate what is authorized from what merely helps.
+2. Choose the continuation mechanism the DSH host actually provides. A goal can drive same-session continuation; a scheduled task exists only when the user explicitly requested scheduling or already authorized this run to schedule it. While active, subagent completion or background job notifications can bring the work back. If no wake mechanism exists, do not claim one: continue only through real turns and leave a durable resume note when the session must stop. Size a polling interval to when the result can change, respect rate limits, and never spin on immediate status checks.
+3. Each iteration makes the smallest change the evidence justifies, verifies it against the predicate, commits if it advanced, and discards changes that did not help. Sequence units so each is checked before the next. A speculative change that might help is reverted, not left riding.
+4. Mid-run discoveries that support the goal are yours only inside the authorized scope. Address broken tooling, flaky verifiers, and fixable drift; put independent fixes in their own branch or follow-up. Do not park reversible work to ask the user and do not call a question tool for choices you can safely probe. Surface only irreversible actions without authority, genuine user preference calls no experiment can settle, and real dead ends. Return to the main predicate after each side fix.
+5. Checkpoint each iteration in a durable working record: what changed, the check and its result, whether the predicate moved, and what remains. The record is evidence, not a transcript dump.
+6. Stop when the predicate is met. A plateau is a reason to change approach, not to lower the bar. Surface a concrete dead end with what was tried instead of spinning or declaring victory.
+
+**Reply:** the exit condition, iterations and real actions taken, what landed or was discarded, measured final predicate state, and what remains.

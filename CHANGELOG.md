@@ -1,6 +1,24 @@
 # Changelog
 
 All milestones are separate releases. `captured` or `planned` does not mean implemented or verified.
+## [v1.6.0] — 2026-12-28 — Poteto working materials and Node-native PR watcher
+
+### Added
+
+- `skills/pstack-poteto-mode/references/dsh-adaptation.md`: explicit upstream-to-DSH mapping and limits for all playbooks, worker roles, Cursor-only assumptions, model routing, and cloud durability. The skill now ships all **22 adapted playbooks**, worker/role material, delegation and comment-audit references, the retained MIT triage guide, and a runnable GitHub PR watcher with read-only worktree audit. Fixed relative cross-references and misleading status wording in adapted playbooks.
+- `skills/pstack-poteto-mode/scripts/watch-pr/`: hand-written CLI parsing replaces Commander; strict Node test adapter uses `node:test` in place of `bun:test`, and the GitHub reader gains a narrow injectable process launch seam. Production still uses authenticated `gh`. Bun bootstrap, lockfile and TypeScript runtime dependency are not shipped. `scripts/worktree-audit.sh` remains a read-only git/worktree audit.
+- `tests/poteto.test.mjs`: five default tests cover provenance/license, the exact 22-playbook name inventory and rewritten documentation, expected materials/dependencies, forbidden vendor model slugs and broken local references, nested watcher behavior tests, real CLI help/error output, and actual temporary Git Bash worktree classification.
+
+### Changed
+
+- Stack and npm package version **1.6.0**; optional `dsh-dbstack` bundle remains **0.5.0**, the manifest stays at 83 skills, and the immutable upstream snapshot/license is unchanged. Only `skill:poteto-mode` is promoted to verified after adding `release: v1.6.0` evidence; earlier discovery, loading and limited behavior records remain. Coverage is now **73 = 61 verified + 2 partial + 5 reference-only + 5 excluded-upstream-external**: 59 verified skills plus one partial skill, two verified native roles and one partial benny automation. Active README, coverage, preset, maintenance, verification and reconciliation records now disclose v1.6; v1.5 verification/reconciliation are archived.
+
+### Verified / limits
+
+- Focused Poteto tests: **5/5 pass, 0 failed, 0 skipped** on Windows Node 24.15.0. Nested watcher suite: **54 tests, 54 pass, 0 fail**. Real CLI help exits 0; invalid interval/options exits 64 with usage. Authenticated read-only `gh` query for public cli/cli#1 exits 0 and reports merged.
+- Real Git Bash fixture: fast-forward merged clean worktree classified `safe`, unmerged clean worktree `review`, tracked dirty worktree `wip:1` / `hold-wip`; all four worktrees remain listed and files untouched. `bash -n` passes. The available Git Bash lacked `jq`, so enriched PR columns fell back to empty and were not validated; no `tsc` typecheck was run (zero shipped TypeScript dependencies).
+- Default suite, repository verifier and installed-runtime self-check were rerun; exact final counts and command outputs are recorded in [v1.6 verification](docs/verification.zh-CN.md). No model calls or GitHub writes were performed. These are bounded documentation/tool/watch-fixture checks, not proof of universal playbook compliance, cloud durability, Cursor team-kit parity, Slack wake, or a native remote worker.
+
 
 
 

@@ -1,0 +1,7 @@
+# Review comment audit fallback
+
+Upstream pstack includes a separate comment-sicko agent role and a no-comments review principle. Neither is a native DSH role. This file preserves the useful audit as an optional review brief for an ordinary read-only subagent. It never edits application code and never blocks on wording alone.
+
+Give the reviewer the parent-scoped diff or files. Ask it to report deletions or simplifications that improve code honesty, grouped by file. A comment can remain when it is a legal or license header, a public API contract, a lint or formatter directive that is genuinely necessary, an issue or RFC link explaining a constraint code cannot express, or a concise reason for a non-obvious external-platform or protocol requirement. Narrating code, commented-out code, borrowed workaround sermons, and stale notes should be removed or turned into a rename, extract, or test.
+
+Check every claimed exception against nearby code and executable evidence. Use the repository's actual standards. Do not blindly call suppression directives bad when the suppression protects a proved compiler or platform limitation. Do not fabricate flags or touch code. Report what can be deleted, what is kept and why, and at most one concrete refactor suggestion per remaining comment. Nothing changes until the lead reviews it against the task scope. If a comment is useful to the user but outside the current diff, treat it as an observation, not a mandatory gate.

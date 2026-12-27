@@ -1,0 +1,12 @@
+{
+  "name": "dsh-poteto-mode-tools",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test watch-pr/*.test.ts",
+    "typecheck": "tsc --project watch-pr/tsconfig.json --noEmit --strict"
+  },
+  "engines": {
+    "node": ">=22.18.0"
+  }
+}

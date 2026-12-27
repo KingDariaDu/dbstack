@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "name": "dbstack",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "description": "dbstack v1.5: portable DSH-native engineering stack. v1.5 verifies deterministic ketchup diagrams and captioned silent video production; remaining partial capabilities stay explicit.",
   "license": "MIT",
   "repository": "https://github.com/KingDariaDu/dbstack",
@@ -778,7 +778,7 @@
   "coverage": "coverage.json",
   "maturity": {
     "localSkills": "21 curated source skills; adapted as needed for portability, not a verbatim copy of the local profile",
-    "pstackAdaptation": "v1.5 ledger at pstack 0.15.51: 60/60 upstream skills have DSH-native entrypoints (58 verified, 2 partial); both native roles verified; benny remains a partial two-workflow adaptation; 5 reference groups are reference-only and 5 upstream-explicit external items are excluded, not vendored. See coverage.json.",
+    "pstackAdaptation": "v1.6 ledger at pstack 0.15.51: 60/60 upstream skills have DSH-native entrypoints (59 verified, 1 partial); both native roles verified; benny remains a partial two-workflow adaptation; 5 reference groups are reference-only and 5 upstream-explicit external items are excluded, not vendored. See coverage.json.",
     "pluginInstallation": "manual; skill pack via scripts/install.mjs or plugin_manager/CLI; optional preset bundle installations are explicit and not automatic",
     "platform": "Windows verified only; historical probes on DSH 0.4.0-alpha.1, current routing contract checked against 0.4.0-rc.1",
     "maintenance": "node scripts/check-upstream.mjs compares the immutable pin with upstream main read-only; drift requires a new audited release."

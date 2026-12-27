@@ -14,7 +14,7 @@ const pstack = manifest.skills.filter((s) => coverage.items.some((i) => i.kind =
 const planned = coverage.items.filter((i) => i.kind === 'skill' && i.plannedRelease === 'v0.2');
 
 test('v0.2 registers 42 pstack adaptations with provenance, licenses, and honest coverage', async () => {
-  assert.equal(manifest.version, '1.5.0');
+  assert.equal(manifest.version, '1.6.0');
   assert.equal(manifest.skills.length, 83);
   assert.equal(pstack.length, 42);
   assert.equal(planned.length, 42);
@@ -55,8 +55,9 @@ test('v0.2 registers 42 pstack adaptations with provenance, licenses, and honest
     assert.equal(item.plannedRelease, 'v0.2');
     assert.ok(Array.isArray(item.verification) && item.verification.length > 0, skill.name + ': verified without evidence');
     assert.ok(item.verification.some((evidence) => evidence.release === 'v0.2.0'), skill.name + ': original discovery evidence missing');
+    const runtimeByRelease = { 'v1.6.0': 'Node 24.15.0 / Git Bash / GitHub CLI / Windows' };
     for (const evidence of item.verification) {
-      assert.equal(evidence.runtime, 'DSH 0.4.0-alpha.1 / Windows');
+      assert.equal(evidence.runtime, runtimeByRelease[evidence.release] ?? 'DSH 0.4.0-alpha.1 / Windows');
       assert.ok(evidence.observedAt && evidence.result, skill.name + ': incomplete evidence');
     }
     for (const evidence of item.verification.filter((entry) => entry.release === 'v0.2.0')) {
@@ -67,19 +68,14 @@ test('v0.2 registers 42 pstack adaptations with provenance, licenses, and honest
       assert.match(evidence.kind, /^dsh-model-behavior-/);
       assert.equal(evidence.test, 'experiments/flashlite-v1/REPORT.md');
     }
-    if (original === 'poteto-mode') {
-      assert.equal(item.status, 'partial-adaptation');
-      assert.ok(item.residual && item.residual.length > 80);
-    } else {
-      assert.equal(item.status, 'verified');
-      assert.equal(item.residual, undefined);
-    }
+    assert.equal(item.status, 'verified');
+    assert.equal(item.residual, undefined);
   }
   assert.ok(resolved.has('skills/pstack-benchmark-checklist/SKILL.md'), 'principle cross-link was not rewritten');
-  assert.equal(coverage.summary.adaptedAndVerified, 60);
-  assert.equal(coverage.summary.partiallyAdapted, 3);
-  assert.equal(coverage.summary.verifiedSkills, 58);
-  assert.equal(pstack.filter((s) => byId.get(s.coverageId).status === 'verified').length, 41);
+  assert.equal(coverage.summary.adaptedAndVerified, 61);
+  assert.equal(coverage.summary.partiallyAdapted, 2);
+  assert.equal(coverage.summary.verifiedSkills, 59);
+  assert.equal(pstack.filter((s) => byId.get(s.coverageId).status === 'verified').length, 42);
   for (const item of coverage.items) {
     if (item.plannedRelease === 'v0.2' || item.adaptedPath) continue;
     assert.notEqual(item.status, 'verified', item.id + ': unadapted item claims verified');

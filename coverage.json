@@ -10,19 +10,19 @@
     "automationPacks": 1,
     "explicitExternalReferences": 5,
     "referenceGroups": 5,
-    "adaptedAndVerified": 60,
+    "adaptedAndVerified": 61,
     "statusVocabulary": [
       "verified",
       "partial-adaptation",
       "reference-only",
       "excluded-upstream-external"
     ],
-    "verifiedAdaptations": 60,
-    "partiallyAdapted": 3,
+    "verifiedAdaptations": 61,
+    "partiallyAdapted": 2,
     "adaptedEntryPoints": 63,
-    "verificationMeaning": "Skill verification means the adapted entrypoint was discovered and loaded by the installed DSH filesystem provider with model invocation enabled. Native role verification means the optional bundle activated in an isolated DSH profile with the intended module composition and no reported broken property or leaked services; no child model was invoked. Neither is a model-compliance or full behavioral-parity evaluation. v1.1.0 appends narrowly scoped real-model behavioral observations under experiments/flashlite-v1; they do not upgrade any legacy verification status or coverage count, and full declared role compliance is reported separately from successful comment edits. v1.3.0 promotes skill:recall from partial to verified after a real DSH-native cross-session tool run; this is a capability-level upgrade with the report limitations, not a claim of universal model compliance. Other legacy statuses remain. v1.4.0 promotes skill:setup-pstack after contract-level tests of a DSH-native always-applied AGENTS routing block plus validated structured config; it does not claim runtime model compliance or automatic interception of subagent arguments. v1.5.0 promotes skill:ketchup and skill:ketchup-video after focused no-model tests plus real Edge and FFmpeg production of actual rasterized examples. This is bounded tool capability evidence, not universal model compliance, screenshot authenticity by itself, or independent semantic truth verification.",
-    "verifiedSkills": 58,
-    "partiallyAdaptedSkills": 2,
+    "verificationMeaning": "Skill verification means the adapted entrypoint was discovered and loaded by the installed DSH filesystem provider with model invocation enabled. Native role verification means the optional bundle activated in an isolated DSH profile with the intended module composition and no reported broken property or leaked services; no child model was invoked. Neither is a model-compliance or full behavioral-parity evaluation. v1.1.0 appends narrowly scoped real-model behavioral observations under experiments/flashlite-v1; they do not upgrade any legacy verification status or coverage count, and full declared role compliance is reported separately from successful comment edits. v1.3.0 promotes skill:recall from partial to verified after a real DSH-native cross-session tool run; this is a capability-level upgrade with the report limitations, not a claim of universal model compliance. Other legacy statuses remain. v1.4.0 promotes skill:setup-pstack after contract-level tests of a DSH-native always-applied AGENTS routing block plus validated structured config; it does not claim runtime model compliance or automatic interception of subagent arguments. v1.5.0 promotes skill:ketchup and skill:ketchup-video after focused no-model tests plus real Edge and FFmpeg production of actual rasterized examples. This is bounded tool capability evidence, not universal model compliance, screenshot authenticity by itself, or independent semantic truth verification. v1.6.0 promotes skill:poteto-mode after the port now ships all 22 adapted playbooks, worker and triage references plus a dependency-free Node watcher with 54 focused behavioral assertions, Windows real git Bash read-only audit fixture, CLI usage checks and a read-only authenticated gh query. This proves bounded port behavior and tools, not model compliance, universal behavioral equivalence, or authorization for GitHub writes.",
+    "verifiedSkills": 59,
+    "partiallyAdaptedSkills": 1,
     "skillsWithAdaptedEntrypoint": 60,
     "referenceOnly": 5,
     "explicitlyExcluded": 5,
@@ -493,8 +493,8 @@
       "id": "skill:poteto-mode",
       "kind": "skill",
       "upstreamPath": "upstream/pstack/skills/poteto-mode/SKILL.md",
-      "disposition": "partially-adapted-dsh-native-entrypoint",
-      "status": "partial-adaptation",
+      "disposition": "adapted-dsh-native-entrypoint-with-bundled-tools",
+      "status": "verified",
       "plannedRelease": "v0.2",
       "verification": [
         {
@@ -512,12 +512,19 @@
           "runtime": "DSH 0.4.0-alpha.1 / Windows",
           "observedAt": "2026-12-26T06:45:07.207Z",
           "result": "Native delegated session selected dbstack-poteto-agent and successfully loaded this slim entry as its first tool; one exploratory coding task passed independent checks. Not full behavioral parity."
+        },
+        {
+          "kind": "dsh-native-poteto-port-and-watcher-tests",
+          "release": "v1.6.0",
+          "test": "tests/poteto.test.mjs",
+          "runtime": "Node 24.15.0 / Git Bash / GitHub CLI / Windows",
+          "observedAt": "2026-12-27T17:11:53.344Z",
+          "result": "All 22 upstream playbooks, worker rules, references and Node watcher shipped in adapted DSH form; root focused suite 5/5 pass: 54/54 watcher behavior assertions under Node, CLI help and exit-64 usage negative, real git Bash read-only worktree fixture classifying safe/review/hold-wip without modifying or deleting, provenance/inventory/link checks. A real read-only authenticated gh status read of cli/cli#1 exited 0. No model call, GitHub write, merge or comment; bounded port evidence, not model-compliance proof."
         }
       ],
       "adaptedPath": "skills/pstack-poteto-mode",
       "adaptedName": "pstack-poteto-mode",
-      "adaptation": "manual-dsh-rewrite",
-      "residual": "Slim DSH-native entrypoint only. The original 19 playbooks, worker and complaint helper, Bun watch-pr, and GitHub automation were not ported. Discoverability proves the adapted entrypoint loads, not full behavioral parity or LLM compliance."
+      "adaptation": "manual-dsh-rewrite"
     },
     {
       "id": "skill:principle-attack-the-premise",
@@ -1571,18 +1578,18 @@
     }
   ],
   "reconciliation": {
-    "release": "v1.5.0",
-    "meaning": "Live ledger as of v1.5.0. Historical reconciliations remain archived; a later release may promote an adapted entry only with appended real evidence and updated counts.",
+    "release": "v1.6.0",
+    "meaning": "Live ledger as of v1.6.0. Historical reconciliations remain archived; a later release may promote an adapted entry only with appended real evidence and updated counts.",
     "itemStatusPolicy": "Every adapted item needs load/activation evidence; every partial item needs a residual longer than 80 characters; every reference-only or excluded item needs an explicit finalDecision.",
     "lockedCommit": "3f7f415a493a0d5d42c8a178469f0146e8e7f6a1",
     "lockedVersion": "0.15.51",
     "counts": {
-      "verified": 60,
-      "partiallyAdapted": 3,
+      "verified": 61,
+      "partiallyAdapted": 2,
       "referenceOnly": 5,
       "explicitlyExcluded": 5,
       "unreconciled": 0
     },
-    "remainingLimits": "Three adapted entries remain partial: pstack-poteto-mode (full playbooks/worker not ported), pstack-make-bot-ui (no native equivalent for Cursor webhooks, secret-request, or Grok wake), and automation:benny (no unattended Slack watcher, tracker adapter, or wake routing). Reference-only and upstream-excluded groups stay outside adapted coverage. v1.4 routing remains instruction-level advice, not dispatcher enforcement. v1.3 recall remains bounded to tested small fresh histories. v1.5 ketchup capabilities require installed local tools, supplied bitmaps, and explicitly declared authored labels; no OCR, audio, arbitrary drawing, universal semantic verification, screenshot fabrication, or patch upload is part of that evidence."
+    "remainingLimits": "Two adapted entries remain partial: pstack-make-bot-ui (no native DSH equivalent for Cursor webhooks, secret-request or Grok wake automation) and automation:benny (no unattended Slack watcher, tracker adapter, or wake routing). Reference-only and upstream-excluded groups stay outside adapted coverage. v1.6 Poteto evidence covers shipped docs/tools and offline watcher behavior; it does not claim model compliance, cloud durability, private chat visibility, or authorization for GitHub writes. v1.4 routing remains instruction-level advice, not dispatcher enforcement. v1.3 recall remains bounded to tested small fresh histories. v1.5 ketchup capabilities require installed local tools, supplied bitmaps, and explicitly declared authored labels; no OCR, audio, arbitrary drawing, universal semantic verification, screenshot fabrication, or patch upload is part of that evidence."
   }
 }

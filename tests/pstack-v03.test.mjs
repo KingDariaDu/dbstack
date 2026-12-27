@@ -15,7 +15,7 @@ const modeled = new Set(['bro', 'in-your-own-words', 'reframe', 'create-verifica
 const partial = new Set(['make-bot-ui']);
 
 test('v0.3 ships the remaining 18 pstack skills and two explicitly partial benny workflows', async () => {
-  assert.equal(manifest.version, '1.5.0');
+  assert.equal(manifest.version, '1.6.0');
   assert.equal(manifest.skills.length, 83);
   assert.equal(v03.length, 18);
   assert.equal(benny.length, 2);
@@ -55,10 +55,10 @@ test('v0.3 ships the remaining 18 pstack skills and two explicitly partial benny
     else assert.ok(item.residual.length > 80, skill.name + ': partial adaptation needs its limitation stated');
   }
   assert.equal(coverage.items.filter((i) => i.kind === 'skill' && i.adaptedPath).length, 60);
-  assert.equal(coverage.summary.verifiedSkills, 58);
-  assert.equal(coverage.summary.partiallyAdaptedSkills, 2);
-  assert.equal(coverage.summary.adaptedAndVerified, 60);
-  assert.equal(coverage.summary.partiallyAdapted, 3);
+  assert.equal(coverage.summary.verifiedSkills, 59);
+  assert.equal(coverage.summary.partiallyAdaptedSkills, 1);
+  assert.equal(coverage.summary.adaptedAndVerified, 61);
+  assert.equal(coverage.summary.partiallyAdapted, 2);
   assert.equal(coverage.summary.adaptedEntryPoints, 63);
 
   const statechart = await fs.readFile(path.join(ROOT, 'skills/pstack-statechart/SKILL.md'), 'utf8');

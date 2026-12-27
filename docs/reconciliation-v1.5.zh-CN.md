@@ -1,3 +1,5 @@
+> 归档：以下为 v1.5.0 发布时的账本。现行说明见 [v1.6.0 对账](reconciliation-v1.6.zh-CN.md)。
+
 # dbstack v1.5.0：当前对账
 
 这是 v1.5.0 的现行说明；[v1.4.0 历史对账](reconciliation-v1.4.zh-CN.md)、[v1.3.0](reconciliation-v1.3.zh-CN.md)与 [v1.0.0](reconciliation-v1.0.zh-CN.md)保留当时计数，不随本次升级重写。锁定上游仍是 cursor/plugins pstack v0.15.51，commit `3f7f415a493a0d5d42c8a178469f0146e8e7f6a1`，MIT；原始快照与许可证未改。安装清单仍为 **83 项技能**，可选 bundle 仍为 **0.5.0**。v1.5 是无模型版本，不新增任何行为评测结论。

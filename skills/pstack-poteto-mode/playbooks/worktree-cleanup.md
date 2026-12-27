@@ -1,0 +1,17 @@
+### Worktree cleanup
+
+**You own an evidence-based audit and a safely gated cleanup. Audit is read-only. Deletion is the only dangerous act here, and there may be no code review to catch a mistake.**
+
+1. Snapshot before any change. Record available disk usage, for example df -h on POSIX or the host's actual free-space query on Windows. Run the bundled read-only audit from this directory with a base ref matching where PRs merge:
+
+        bash scripts/worktree-audit.sh -b origin/<base> [repo-path]
+
+   On Windows use an available Bash interpreter; if unavailable or jq is missing, report the prerequisite and inspect with git worktree list --porcelain, git status --porcelain, git diff, and git merge-base instead. The script uses git worktree list rather than guessed folder names. It reports size, age, merged ancestry, tracked/untracked dirt, remote state, optional PR state, and a conservative bucket. It cannot see private DSH chats or reliably prove which checkout a process is using, so there is no automatic recent-chat safe label.
+2. Treat the bucket as advice, not permission. A clean merged branch may still be checked out by an active subagent, background job the user started, or the user's open editor. Ask the user or inspect current host state for the active set. An active worktree stays even if the script says safe.
+3. Verify usage before removal. Check recorded subagent names, worktree paths, tracked jobs, and any user-supplied active sessions. Do not scan unrelated private conversations or ~/.cursor or other vendor directories. If attribution is unclear, hold that worktree and report exactly what evidence is missing. A branch merged into one base can contain unmerged commits relative to another; confirm the actual target base.
+4. Pause for irreversible loss. wip:N means N tracked uncommitted entries. Show the actual diff summary and get an explicit decision before removing; those edits are not recoverable from the branch. Untracked scratch may include secrets or needed untracked artifacts even when generated-looking, so name the files and confirm. Clean merged and demonstrably unused may proceed only when cleanup was explicitly requested; wip or in-use always pauses. Never delete a dirty worktree to force a prune.
+5. Prune only the confirmed set, one path at a time, after checking the resolved path and that it is listed by git worktree list. Prefer git worktree remove without --force; if the host or ignored artifacts block normal removal, report before escalating. Do not run a computed path you have not independently verified. If a dirty worktree still exists after git cleanup, stop rather than recursively deleting. git worktree prune only removes records of already-missing directories, not live checkouts. Branch refs survive removing a checkout, so commits remain reachable; still preserve named stashes or untracked files the user needs.
+6. Re-list worktrees and report free space after. Do not clean system simulators, package caches, vendor application data, or user files under a worktree-cleanup request unless the user explicitly asked for that separate cleanup. Give generic disk cleanup its own approval and scope; never delete caches the user said to keep.
+7. If cleanup discovers a missing merge or unpushed branch, report it as review work, not a reason to force delete.
+
+**Reply:** disk before/after where available, confirmed removed paths and why, each held path with one-line reason (in use, dirty, uncertain merge, missing prerequisite), and any branch refs preserved.
