@@ -1,4 +1,4 @@
-> 归档：以下为 v1.6.0 发布时的验收报告。现行见 [v1.7.0 验收](verification.zh-CN.md)与 [v1.7.0 对账](reconciliation-v1.7.zh-CN.md)。
+> 归档：以下为 v1.6.0 发布时的验收报告。[v1.6.0 验收](verification-v1.6.0.zh-CN.md)保留当时结果；后续见 [v1.7.0 验收存档](verification-v1.7.0.zh-CN.md)与 [v1.8.0 验收](verification.zh-CN.md)。
 
 # v1.6.0 验收：Poteto 完整工作材料与可执行 watcher
 

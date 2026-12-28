@@ -20,7 +20,7 @@
     "verifiedAdaptations": 61,
     "partiallyAdapted": 2,
     "adaptedEntryPoints": 63,
-    "verificationMeaning": "Skill verification means the adapted entrypoint was discovered and loaded by the installed DSH filesystem provider with model invocation enabled. Native role verification means the optional bundle activated in an isolated DSH profile with the intended module composition and no reported broken property or leaked services; no child model was invoked. Neither is a model-compliance or full behavioral-parity evaluation. v1.1.0 appends narrowly scoped real-model behavioral observations under experiments/flashlite-v1; they do not upgrade any legacy verification status or coverage count, and full declared role compliance is reported separately from successful comment edits. v1.3.0 promotes skill:recall from partial to verified after a real DSH-native cross-session tool run; this is a capability-level upgrade with the report limitations, not a claim of universal model compliance. Other legacy statuses remain. v1.4.0 promotes skill:setup-pstack after contract-level tests of a DSH-native always-applied AGENTS routing block plus validated structured config; it does not claim runtime model compliance or automatic interception of subagent arguments. v1.5.0 promotes skill:ketchup and skill:ketchup-video after focused no-model tests plus real Edge and FFmpeg production of actual rasterized examples. This is bounded tool capability evidence, not universal model compliance, screenshot authenticity by itself, or independent semantic truth verification. v1.6.0 promotes skill:poteto-mode after the port now ships all 22 adapted playbooks, worker and triage references plus a dependency-free Node watcher with 54 focused behavioral assertions, Windows real git Bash read-only audit fixture, CLI usage checks and a read-only authenticated gh query. This proves bounded port behavior and tools, not model compliance, universal behavioral equivalence, or authorization for GitHub writes. v1.7.0 appends bounded loopback relay behavior evidence to the already partial skill:make-bot-ui (6 focused tests, including a real spawned CLI click). It verifies the standalone helper only, not a DSH-native wake route, external provider acknowledgment, or any status promotion; the ledger remains 61 verified and 2 partial.",
+    "verificationMeaning": "Skill verification means the adapted entrypoint was discovered and loaded by the installed DSH filesystem provider with model invocation enabled. Native role verification means the optional bundle activated in an isolated DSH profile with the intended module composition and no reported broken property or leaked services; no child model was invoked. Neither is a model-compliance or full behavioral-parity evaluation. v1.1.0 appends narrowly scoped real-model behavioral observations under experiments/flashlite-v1; they do not upgrade any legacy verification status or coverage count, and full declared role compliance is reported separately from successful comment edits. v1.3.0 promotes skill:recall from partial to verified after a real DSH-native cross-session tool run; this is a capability-level upgrade with the report limitations, not a claim of universal model compliance. Other legacy statuses remain. v1.4.0 promotes skill:setup-pstack after contract-level tests of a DSH-native always-applied AGENTS routing block plus validated structured config; it does not claim runtime model compliance or automatic interception of subagent arguments. v1.5.0 promotes skill:ketchup and skill:ketchup-video after focused no-model tests plus real Edge and FFmpeg production of actual rasterized examples. This is bounded tool capability evidence, not universal model compliance, screenshot authenticity by itself, or independent semantic truth verification. v1.6.0 promotes skill:poteto-mode after the port now ships all 22 adapted playbooks, worker and triage references plus a dependency-free Node watcher with 54 focused behavioral assertions, Windows real git Bash read-only audit fixture, CLI usage checks and a read-only authenticated gh query. This proves bounded port behavior and tools, not model compliance, universal behavioral equivalence, or authorization for GitHub writes. v1.7.0 appends bounded loopback relay behavior evidence to the already partial skill:make-bot-ui (6 focused tests, including a real spawned CLI click). It verifies the standalone helper only, not a DSH-native wake route, external provider acknowledgment, or any status promotion; the ledger remains 61 verified and 2 partial. v1.8.0 appends two bounded records to partial automation:benny (fake-delivery rule contracts plus an isolated real rc1 native webhook Session admission test with no live model or GitHub edge) and one connector-availability probe to partial skill:make-bot-ui (official im bundle lists qq/lark and tools, no bot provisioned or live provider tested). No status is promoted: both remain partial and counts stay 61 verified and 2 partial.",
     "verifiedSkills": 59,
     "partiallyAdaptedSkills": 1,
     "skillsWithAdaptedEntrypoint": 60,
@@ -427,12 +427,20 @@
           "runtime": "Node 24.15.0 / Windows loopback fixtures",
           "observedAt": "2026-12-27T17:41:24.343Z",
           "result": "6/6 focused tests pass: strict config and env-only credential headers, actual loopback page and fixed-action POST, one outbound attempt with only HTTP 200 accepted (rejection, redirect, other 2xx, timeout, unreachable), fsynced same-payload failure spool without retries, Host/Origin/CSRF and bounded form checks, spawned CLI click, and inert valid example. No external provider call, DSH routine creation, credential UI or native wake was tested; coverage remains partial."
+        },
+        {
+          "kind": "dsh-native-im-connector-availability",
+          "release": "v1.8.0",
+          "test": "tests/bot-ui-native-im.test.mjs",
+          "runtime": "Node 24.15.0 / DSH 0.4.0-rc.1 / Windows",
+          "observedAt": "2026-12-28T00:54:06.219Z",
+          "result": "1/1 opt-in isolated DSH 0.4.0-rc.1 probe passes: installing official @deepseek-ai/dsh-im-bundle@0.4.0-rc.1 exposes platforms qq and lark, zero configured bots, the IM service and all eight checked im_* tools. This is service discovery only: no bot provisioning, QR/auth flow, inbound/outbound provider message, local relay click, or live Slack/Grok contract was tested; skill remains partial."
         }
       ],
       "adaptedPath": "skills/pstack-make-bot-ui",
       "adaptedName": "pstack-make-bot-ui",
       "adaptation": "manual-dsh-rewrite",
-      "residual": "Cursor update_state routine creation/webhooks, secret-request connector UI, Grok Bot wake and Tailscale provisioning are not available as DSH-native automation. v1.7 ships a user-started local relay for an existing receiver: fixed actions, env-only credentials, browser boundary checks, one attempt and an fsynced failure spool. It cannot create or wake a routine, retry or drain the queue, or validate a real provider; the external acknowledgment leg remains unverified."
+      "residual": "v1.8 records official experimental DSH 0.4.0-rc.1 IM connector availability (qq and lark platforms, im_* tools, no bots provisioned); it is a separate native IM route, not live provisioning or Cursor routine/secret-request/Grok wake parity. Cursor update_state routine creation/webhooks, secret-request connector UI, Grok Bot wake and Tailscale provisioning remain unavailable. v1.7 ships a user-started local relay for an existing receiver: fixed actions, env-only credentials, browser boundary checks, one attempt and an fsynced failure spool. It cannot create or wake a routine, retry or drain the queue, or validate a real provider; the external acknowledgment leg remains unverified."
     },
     {
       "id": "skill:no-comments",
@@ -1431,6 +1439,22 @@
           "runtime": "DSH 0.4.0-alpha.1 / Windows",
           "observedAt": "2026-12-26T04:48:43.696Z",
           "result": "both benny workflow skills discovered and loaded by DSH; invocation.modelInvocable=true and invocation.userInvocable=true"
+        },
+        {
+          "kind": "dsh-github-webhook-rule-contract",
+          "release": "v1.8.0",
+          "test": "tests/benny-github-webhook.test.mjs",
+          "runtime": "Node 24.15.0 / DSH 0.4.0-rc.1 / Windows",
+          "observedAt": "2026-12-28T00:54:06.219Z",
+          "result": "6/6 focused contract tests pass with synthetic deliveries: strict operator config and read-only enforcement, opened/reopened same-repo non-PR filter, bounded allowlisted report, untrusted JSON envelope escaping, explicit model pin and trusted callback registration/disposal, opt-in bundle without bundled secrets. No model call; automation remains partial."
+        },
+        {
+          "kind": "dsh-native-github-webhook-session",
+          "release": "v1.8.0",
+          "test": "tests/benny-github-native-runtime.test.mjs",
+          "runtime": "Node 24.15.0 / DSH 0.4.0-rc.1 / Windows",
+          "observedAt": "2026-12-28T00:54:06.219Z",
+          "result": "2/2 tests pass in an isolated DSH 0.4.0-rc.1 temp home: concatenated zstd session frames decode across incomplete tails; actual official webhook and GitHub adapter with local bundle reject bad HMAC 401, ignore closed/wrong-repo without a Session, admit a signed opened issue to a persisted read-only Session with native webhook provenance and pstack-benny-triage prompt, record NO_ADAPTER for an intentional nonexistent model route, and create a second Session on identical redelivery. No real model, external GitHub delivery, network edge or write was tested; automation remains partial."
         }
       ],
       "adaptedPath": "skills/pstack-benny-triage",
@@ -1442,7 +1466,7 @@
         "pstack-benny-triage",
         "pstack-benny-reproduce"
       ],
-      "residual": "Unattended Slack triggering, reactions/status posting, tracker adapters, wake routing and the upstream setup workflow are not wired to DSH. Only two explicitly invoked, permission-gated workflows are adapted: triage a user-selected report and reproduce an authorized bug before a bounded fix. No background automation or external write is enabled."
+      "residual": "v1.8 adds an opt-in experimental native DSH rc1 GitHub issues ingress rule: verified opened/reopened deliveries for one repo can create a read-only Session with the triage skill and a bounded untrusted report. It has no Slack intake or reactions, live GitHub endpoint/tunnel setup, delivery dedupe/rate limit, tracker adapter or posting, setup automation, repro continuation, or proven unattended model completion; only two explicitly invoked permission-gated workflows plus this draft-only hook are adapted."
     },
     {
       "id": "reference:plugin-manifest",
@@ -1586,8 +1610,8 @@
     }
   ],
   "reconciliation": {
-    "release": "v1.7.0",
-    "meaning": "Live ledger as of v1.7.0. Historical reconciliations remain archived; a later release may promote an adapted entry only with appended real evidence and updated counts.",
+    "release": "v1.8.0",
+    "meaning": "Live ledger as of v1.8.0. Historical reconciliations remain archived; a later release may promote an adapted entry only with appended real evidence and updated counts.",
     "itemStatusPolicy": "Every adapted item needs load/activation evidence; every partial item needs a residual longer than 80 characters; every reference-only or excluded item needs an explicit finalDecision.",
     "lockedCommit": "3f7f415a493a0d5d42c8a178469f0146e8e7f6a1",
     "lockedVersion": "0.15.51",
@@ -1598,6 +1622,6 @@
       "explicitlyExcluded": 5,
       "unreconciled": 0
     },
-    "remainingLimits": "Two adapted entries remain partial: pstack-make-bot-ui (no native DSH equivalent for Cursor webhooks, secret-request or Grok wake automation) and automation:benny (no unattended Slack watcher, tracker adapter, or wake routing). Reference-only and upstream-excluded groups stay outside adapted coverage. v1.6 Poteto evidence covers shipped docs/tools and offline watcher behavior; it does not claim model compliance, cloud durability, private chat visibility, or authorization for GitHub writes. v1.4 routing remains instruction-level advice, not dispatcher enforcement. v1.3 recall remains bounded to tested small fresh histories. v1.5 ketchup capabilities require installed local tools, supplied bitmaps, and explicitly declared authored labels; no OCR, audio, arbitrary drawing, universal semantic verification, screenshot fabrication, or patch upload is part of that evidence. v1.7 adds a zero-dependency Node loopback relay with fixed actions, env-only credential headers, Host/Origin/CSRF checks, one delivery attempt and an fsynced failure spool for an existing receiver. It is user-started and does not create a routine, supply a native secret-request UI, retry, wake a chat, or validate any external provider contract; both adapted entries remain partial."
+    "remainingLimits": "Two adapted entries remain partial: pstack-make-bot-ui (no native DSH equivalent for Cursor webhooks, secret-request or Grok wake automation) and automation:benny (no unattended Slack watcher, tracker adapter, or wake routing). Reference-only and upstream-excluded groups stay outside adapted coverage. v1.6 Poteto evidence covers shipped docs/tools and offline watcher behavior; it does not claim model compliance, cloud durability, private chat visibility, or authorization for GitHub writes. v1.4 routing remains instruction-level advice, not dispatcher enforcement. v1.3 recall remains bounded to tested small fresh histories. v1.5 ketchup capabilities require installed local tools, supplied bitmaps, and explicitly declared authored labels; no OCR, audio, arbitrary drawing, universal semantic verification, screenshot fabrication, or patch upload is part of that evidence. v1.7 adds a zero-dependency Node loopback relay with fixed actions, env-only credential headers, Host/Origin/CSRF checks, one delivery attempt and an fsynced failure spool for an existing receiver. It is user-started and does not create a routine, supply a native secret-request UI, retry, wake a chat, or validate any external provider contract; both adapted entries remain partial. v1.8 narrows neither partial to verified: the experimental GitHub issues ingress can create an actual native read-only Session for draft triage, but requires separately installed rc1 packages and an operator-supplied HTTPS edge, has no delivery dedupe/Slack/tracker posting/repro wake, and was tested only with an intentionally unreachable model route. Official IM bundle availability (qq/lark tools, zero bots) is not provisioning or a two-way provider test. Both counts remain 61 verified and 2 partial."
   }
 }

@@ -2,6 +2,27 @@
 
 All milestones are separate releases. `captured` or `planned` does not mean implemented or verified.
 
+## [v1.8.0] — 2026-12-28 — Experimental native GitHub triage ingress; IM availability evidence (partials retained)
+
+### Added
+
+- `plugins/dsh-dbstack-github/`: an **opt-in, experimental** local DSH bundle/rule for 0.4.0-rc.1. It wraps native `ctx.webhookRuntime.register` after the operator separately installs the official rc1 webhook and GitHub adapter packages. Only signed `issues` `opened`/`reopened` deliveries for one configured repository create a read-only Session named for Benny triage. The allowlisted bounded report is escaped inside an untrusted-data prompt envelope and asks to load `pstack-benny-triage`. Model pinning is optional; enabling can incur model cost.
+- `plugins/dsh-dbstack-github/README.md`: operator installation, environment opt-in/secret references, fixed loopback listener, GitHub/HMAC and HTTPS-edge responsibility, Session semantics, cost/dedupe/rate-limit limits, rollback, and isolated test instructions.
+- `tests/benny-github-webhook.test.mjs` (7 tests): strict rule config/read-only enforcement, filters, allowlist/truncation, escaped prompt envelope, callback/disposal, bundle opt-in/no bundled secrets, and documentation/skill boundaries.
+- `tests/benny-github-native-runtime.test.mjs` (2 opt-in cases when `DBSTACK_DSH_CLI` is set): concatenated zstd session frame decoder with incomplete-tail fixture, and a real isolated DSH rc1 profile using official packages plus this zero-dependency local bundle. The native test covers bad-signature 401, ignored closed/wrong-repo deliveries with no Session, a persisted read-only Session with webhook provenance/prompt/skill tool after a matching event, an intentional nonexistent model route failing `NO_ADAPTER`, and identical redelivery creating a second Session. No live model or real GitHub edge is called.
+- `tests/bot-ui-native-im.test.mjs` (1 opt-in DSH probe): installs official `@deepseek-ai/dsh-im-bundle@0.4.0-rc.1` in a temporary home and observes qq/lark platforms, no configured bots, IM service and eight registered tools. It does not provision or authorize a bot or send messages.
+
+### Changed
+
+- `pstack-benny-triage/SKILL.md` documents the opt-in native GitHub draft entry and untrusted report boundaries; `pstack-make-bot-ui/SKILL.md` records the separate official experimental IM possibility and its unverified live-provisioning boundary while retaining v1.7 local relay instructions.
+- Stack/npm version **1.8.0**; optional preset bundle stays **0.5.0**, the 83-skill manifest and immutable upstream snapshot/license are unchanged. Ledger counts stay **73 = 61 verified + 2 partial + 5 reference-only + 5 excluded-upstream-external**. Both `automation:benny` and `skill:make-bot-ui` receive appended v1.8 evidence and remain partial; no status promotion or removed residual.
+- READMEs, coverage, presets, maintenance, current verification/reconciliation describe v1.8; v1.7 verification and reconciliation are archived.
+
+### Verified / limits
+
+- Focused evidence: rule contracts **7/7 pass**; isolated native GitHub tests **2/2 pass**; isolated IM probe **1/1 pass**. Final default suite without opt-in environment: **62 tests, 55 pass, 0 fail, 7 explicit opt-in skipped**. Verifier passes at 1.8.0 and installed-DSH no-model runtime check PASS (83/83 loaded, isolated preset 1/1). Exact results are in [v1.8 verification](docs/verification.zh-CN.md).
+- No live model, external GitHub delivery, tunnel/HTTPS edge, Slack/IM bot authorization or external write. The GitHub bridge has no dedupe/rate limiting and creates a Session per matching delivery; HTTP 202 is not completion; private issue text remains untrusted prompt input. The official IM probe is availability only, not live provisioning or Cursor routine/secret-request/Grok wake parity.
+
 ## [v1.7.0] — 2026-12-28 — Standalone loopback bot-UI relay (still partial)
 
 ### Added

@@ -1,4 +1,4 @@
-> 归档：以下为 v1.5.0 发布时的账本。现行说明见 [v1.7.0 对账](reconciliation-v1.7.zh-CN.md)，[v1.6.0 对账存档](reconciliation-v1.6.zh-CN.md)保留上一版。
+> 归档：以下为 v1.5.0 发布时的账本。后续见 [v1.7.0 对账存档](reconciliation-v1.7.zh-CN.md)与 [v1.6.0 对账存档](reconciliation-v1.6.zh-CN.md)；现行见 [v1.8.0 对账](reconciliation-v1.8.zh-CN.md)。
 
 # dbstack v1.5.0：当前对账
 

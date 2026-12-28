@@ -1,6 +1,6 @@
 # v1.3.0 验收：原生跨会话召回
 
-> 归档：本轮记录保留发布当时的结果。现行记录见 [v1.7.0 验收](verification.zh-CN.md)。
+> 归档：本轮记录保留发布当时的结果。现行记录见 [v1.7.0 验收存档](verification-v1.7.0.zh-CN.md) 与 [v1.6.0 验收存档](verification-v1.6.0.zh-CN.md)；最新版本见 [v1.8.0 验收](verification.zh-CN.md)。
 
 日期：2026-12-27（Asia/Hong_Kong）。栈 **1.3.0**，可选 `dsh-dbstack` bundle **0.5.0**。本版只在 Windows + DSH `0.4.0-alpha.1` 实测。上游快照、许可证和锁定 commit 不变，安装清单仍 83 项。上一版记录保留在 [v1.2.0 验收存档](verification-v1.2.0.zh-CN.md)。
 

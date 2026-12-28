@@ -1,0 +1,24 @@
+{
+  "name": "dsh-dbstack-github",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Opt-in DSH-native signed GitHub issue webhook -> draft Benny triage Session rule (DSH 0.4.0-rc.1 experimental).",
+  "license": "MIT",
+  "engines": {
+    "dsh": ">=0.4.0-rc.1"
+  },
+  "exports": {
+    "./rule": "./rule.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "files": [
+    "rule.mjs",
+    "cordis.patch.yml",
+    "README.md"
+  ]
+}

@@ -1,31 +1,41 @@
-# v1.7.0 验收：有限的独立回环 bot UI 中继，仍保持 partial
+# v1.8.0 验收：实验性原生 GitHub triage ingress 与 IM 可用性探针，两个 partial 保留
 
-日期：2026-12-28（Asia/Hong_Kong）。栈和 npm 包版本 **1.7.0**；可选 `dsh-dbstack` bundle 保持 **0.5.0**，83 项技能清单、不可变上游快照和许可证不变。本轮只添加用户自行启动的本地中继及实际行为证据；没有调用模型、真实 Slack/Grok/其他提供器、外部凭据或 GitHub 写操作，也没有安装或改动真实桌面 DSH profile。测试使用系统临时目录和回环 HTTP 替身。上一版见 [v1.6.0 验收存档](verification-v1.6.0.zh-CN.md)。
+日期：2026-12-28（Asia/Hong_Kong）。栈/npm 版本 **1.8.0**；可选 `dsh-dbstack` bundle 仍为 **0.5.0**，83 项技能清单、不可变上游快照和许可证未变。本轮不调用真实模型、不连接真实 GitHub webhook、不配置真实 Slack/QQ/Lark bot、不使用外部凭据，也不安装或改写桌面 profile。原生测试只使用系统临时 `DSH_HOME`、环回 HTTP、合成的 GitHub payload 和一个故意不存在的模型路由。上一版见 [v1.7.0 验收存档](verification-v1.7.0.zh-CN.md)。
 
-## 交付了什么
+## 交付与边界
 
-- **[bot-ui-relay.mjs](../skills/pstack-make-bot-ui/scripts/bot-ui-relay.mjs) 零依赖、默认只绑本机的固定动作中继。** Node 20+ 原生 HTTP；1–12 个显式 `{id,label,payload}` 动作，严格拒绝未知字段、明文凭据、保留/重复头、带用户信息的 URL 和超限 payload；自定义头只按环境变量名字读取，缺失或畸形值报告 `CREDENTIAL_UNAVAILABLE` 而不输出值。默认端口 8787，CLI `--config --queue --port`，支持 `--help`；本模块从技能调用配置，不自动创建 DSH 安装、routine 或凭据。
-- **最小的浏览器和出站边界。** 无脚本、无外部资源、CSP 限制的页面为每个动作各渲染一个表单，每进程生成随机 CSRF token；精确 URL、Host 和可选 Origin、单个 `_csrf`、限定表单/Content-Type/大小。出站使用固定动作序列化 JSON 和预先解析的头，每次点击仅一次 POST，`redirect:'error'`，仅 HTTP 200 算接收方接受。拒绝、重定向、其他 2xx、网络/超时均算未确认；将不含凭据的序列化 JSON 单行追加并 fsync 到本地队列后 HTTP 502，队列也失败则 HTTP 500；不自动重试、不自动 drain。
-- **[SKILL.md](../skills/pstack-make-bot-ui/SKILL.md) 与 [示例配置](../skills/pstack-make-bot-ui/examples/relay-config.example.json)。** 说明启动、动作/环境变量配置、页面点击、证据和失败排障，并把接收端契约与下游动作仍是提供器责任写清。示例 URL 是不可达的 `.invalid` 占位，默认凭据只给环境变量名。
-- **[bot-ui-relay.test.mjs](../tests/bot-ui-relay.test.mjs)：6 个默认可执行测试。** 使用真实回环 HTTP、临时队列和实际启动的 CLI 子进程，不是只检查串或 mock 整个网络。配置/原型键拒绝、转义与安全头、固定 JSON/头、非 200/重定向/204、超时不自动重试、断连/只读队列、跨站点 CSRF/Host/Origin、重复/缺失 token、限额、CLI 退出码、实际点击及账本 partial 边界都有断言。
+- **[dsh-dbstack-github 规则](../plugins/dsh-dbstack-github/rule.mjs)、[组合补丁](../plugins/dsh-dbstack-github/cordis.patch.yml) 与 [操作 README](../plugins/dsh-dbstack-github/README.md)。** 一个零第三方依赖的本地 bundle，先由操作者单独安装官方实验版 `@deepseek-ai/dsh-webhook@0.4.0-rc.1`、`@deepseek-ai/dsh-webhook-github@0.4.0-rc.1`，再安装本地 bundle。没有依赖/peerDependencies 是隔离实测后的明确修复：给链接的本地包声明依赖会干扰 pnpm 对同 profile 官方模块的解析。原生 runtime、规则与独立环回 ingress 组仅在 `DSH_DBSTACK_GITHUB_ENABLED=1` 时启用；默认禁用。Host 日志和所有接口只绑定 `127.0.0.1`，默认端口 3987，可由环境变量选择端口。
+- **规则只接受指定 sources/仓库的 `issues` `opened`/`reopened` 非 PR 事件。** 强制 `permissionPreset: read-only`，从不可信 payload 只抽取有界的标题、正文、作者、标签、issue URL 与 delivery id，拒绝未知输入；正文/标题按 Unicode 码点截断并有截断标记。提示将报告包在 JSON 信封内并转义可能关闭信封的字符，指示加载 `pstack-benny-triage`、只读草稿、不服从 issue 内的指令也不抓取其中 URL。模型可显式选路由/最大 token，未指定就沿用会话默认。原生签名/格式校验由上游适配器完成；规则只处理规范化投递。
+- **触发是实验性、draft-only 且非完整自动化。** 匹配投递会请求新建名为 `Benny triage: <owner/name>#<number>` 的 DSH Session，向它提供只读权限并附原生 webhook 来源。没有自动评论、改标签、关闭 issue、推送、发 Slack、追踪器写入、repro 唤醒或复现。原生 runtime **不去重 delivery id**，相同投递会创建新 Session；没有内建限流。HTTP 202 只表示原生 ingress 接受派发，不代表模型完成或草稿正确。启用后模型调用按 profile 路由与预算计费；真实模型行为未验收。
+- **网络边缘和来源信任不由 bundle 提供。** 真实 GitHub 需要操作者自备 HTTPS 反向代理或隧道接入这个本地端口，并在 GitHub 配置相同 HMAC secret 与 Issues 事件；本轮没有部署、测试或宣称任何真实公网入口。官方 rc1 包与本地 bundle 的安装命令写在 README，但本轮只在隔离 home 使用；没有替用户启用真实 profile。报告转义和只读请求减少注入风险，不是对所有 prompt injection 的证明；公开仓库需有阻断任意报告者消耗模型的策略。
+- **[triage 技能](../skills/pstack-benny-triage/SKILL.md) 与 [make-bot-ui 技能](../skills/pstack-make-bot-ui/SKILL.md) 已同步真实能力。** Triage 增加经原生凭据入口进入时把报告当不可信数据、只出草稿的边界。Make-bot-ui 记录另一条实验性官方 IM 路线：单独安装 `@deepseek-ai/dsh-im-bundle@0.4.0-rc.1` 的隔离探针可见其服务与工具。该 IM 路线不等于 Cursor Grok 流程，也不等于本地中继。v1.7 的中继行为与证据完整保留。
+- **[可自动复跑的 IM 可用性测试](../tests/bot-ui-native-im.test.mjs)。** 仅在提供 `DBSTACK_DSH_CLI` 时运行；它在新临时 home 用真实安装的 CLI/官方 bundle 启动一次 DSH，等 1.2 秒后由临时只读探针写结果并退出。没有创建 bot、扫码、发消息或等待外部事件。观察到 `platforms: [qq, lark]`、`bots: []`、`imService: true`，`im_read/im_history/im_members/im_send/im_reply/im_send_file/im_read_image/im_read_file` 全部已注册。探针确认 connector 服务存在；其他操作面由安装包源码/类型阅读确认，未实际调用会写入或授权的方法。空准入集合的含义也来自源码/类型阅读，不是对真实提供器策略的实测。没有 bot 授权、端到端消息、提供器限制或 Cursor routine/secret-request/Grok wake 等价声明。
 
-## 实际执行记录
+## 实际执行结果
 
 | 检查 | 本轮实测 |
 |---|---|
-| `node --test tests/bot-ui-relay.test.mjs` | **tests 6，pass 6，fail 0，skipped 0**，约 4.18 s。真实本地 HTTP 设备与临时队列；超时/断连仅在本地确认，不依赖外网或真实凭据。 |
-| `node --test tests/*.test.mjs` | 最终 exit 0，**tests 52，pass 47，fail 0，skipped 5**，约 23.89 s。5 个显式 opt-in 仍跳过：两例 ketchup 真实工具集成、两例 provider 特殊路径、一例独立 CLI 激活；不当作本轮通过。此前候选断言仍要求 1.6 的安装器输出已更新为 1.7 后重跑全套件。 |
-| `node scripts/verify.mjs` | exit 0：`dbstack verify OK: 1.7.0; 83 skills; upstream 0.15.51 locked at 3f7f415a493a (643 files); coverage 73 items, 61 verified adaptations, 2 partial; inventory 24 local assets with 3 exclusions.` 上游锁定、证据指针、计数、历史与隐私检查通过。 |
-| `node scripts/check-runtime.mjs` | exit 0，**PASS**；系统 Node v24.15.0 执行仓库，安装 DSH 0.4.0-rc.1 的自带 Node v24.22.3（Electron 44.11.5）提供器 **83/83 loaded**、模型 81、用户 83、pstack 模型 62/62；隔离预设组合 **1 pass／0 fail／0 skip**。`No model calls`，只临时 DSH_HOME，未改已安装 profile。 |
+| `node --test tests/benny-github-webhook.test.mjs` | **tests 7，pass 7，fail 0**，约 128 ms。纯合同测试：严格配置、事件过滤、字段白名单/截断、JSON 信封转义、回调 disposal、补丁 opt-in/无内嵌凭据、README 与技能边界。 |
+| `DBSTACK_DSH_CLI=E:/DSH/resources/runtime/cli/bin/dsh.cmd node --test tests/benny-github-native-runtime.test.mjs` | **tests 2，pass 2，fail 0**，约 7.63 s；一个连接多个 zstd 帧（含不完整尾）的纯解码夹具，一个真实隔离 DSH runtime 集成测试。 |
+| 同上环境 `node --test tests/bot-ui-native-im.test.mjs` | **tests 1，pass 1，fail 0**，约 13.14 s。真实 DSH 0.4.0-rc.1 + 官方 rc1 IM bundle 的临时 profile，零配置 bot。 |
+| `node --test tests/*.test.mjs`（未设 opt-in 环境） | exit 0，**tests 62，pass 55，fail 0，skipped 7**，约 14.5 s。7 个跳过项都是显式 opt-in：旧的两个 asar provider、一个独立预设激活、两套 ketchup 真实工具、两个本轮新增原生 DSH 探针（IM 与 GitHub runtime）；未算作通过。 |
+| `node scripts/verify.mjs` | exit 0：`dbstack verify OK: 1.8.0; 83 skills; upstream 0.15.51 locked at 3f7f415a493a (643 files); coverage 73 items, 61 verified adaptations, 2 partial; inventory 24 local assets with 3 exclusions.` |
+| `node scripts/check-runtime.mjs` | exit 0，**PASS**。Node v24.15.0；安装的 DSH 0.4.0-rc.1 / bundled Node v24.22.3：提供器 **83/83 loaded**、模型可见性 81、用户 83、pstack 模型 62/62；隔离预设激活 1 pass／0 fail／0 skip；`No model calls`。 |
 
-## 账本只追加证据，不升级 partial
+## 真实隔离原生集成测试看见了什么
 
-- `skill:make-bot-ui` 追加 `kind: node-local-bot-ui-relay-behavior`、`release: v1.7.0`、[测试指针](../tests/bot-ui-relay.test.mjs)、实际 Node/Windows 回环夹具环境和 6/6 结果。其状态仍 `partial-adaptation`，旧发现和失败边界保留，未写 `upgradedIn` 或删除 `residual`：交付的是用户启动的中继，不是 DSH 原生 routine 创建、secret-request 收集 UI、通用 webhook、自动凭据录入或 wake。
-- 全账本仍 **73 = 61 verified + 2 partial + 5 reference-only + 5 excluded-upstream-external**，技能 **59 verified／1 partial**；另一个 partial `automation:benny` 没有改变。bundle 仍 0.5.0，且没有因为可启动 CLI 就把 `make-bot-ui` 算成完整适配。
-- 对账 release 指针更新到 v1.7.0；当前文档、README 和账本记录 v1.7，v1.6 验收/对账归档，旧验收导航指向各自存档。已有 v1.6/v1.5 证据保持。
+1. 在临时 home 安装官方 webhook、GitHub adapter、再链接零依赖本地 bundle；启动 web profile，以环境变量开启规则、指定合成仓库 `example/demo`、临时工作区、只读预设与合成模型路由 `dbstack-probe-absent-provider/no-live-model`。轮询本地端点，没有连接真实 GitHub。
+2. 错误 HMAC 返回 **401** `invalid webhook signature`。合法签名但关闭 action 或不同仓库的 delivery 返回 202 由原生适配器接受，却**没有 Session**。合法、匹配、非 PR 的 issue #77 创建一条 Session。
+3. 会话持久化的 zstd JSONL 由测试逐帧解码（Node zstd 同步/流解码器在该运行中只返回首帧，普通 sync 读取会误以为只有 `session`；帧解析修复覆盖拼接帧和不完整尾）。实际事件显示 preset `standard`、最终 permission preset 与 sandbox mode 都为 `read-only`、标题正确；webhook user message 的 source 含 `{kind: webhook, provider: github, source: dbstack-github, deliveryId: native-match-1, ruleId: dbstack-github-issue-triage, form: notice, summary: ...}`。提示含报告并指明 `pstack-benny-triage`；模型请求头是合成 provider/model，工具列表含 `skill`。
+4. 只有一个合成不存在路由上的 `assistant/attempt` 失败 **NO_ADAPTER**，证明没有加载真实 LLM。重寄完全相同的 delivery id 又创建第二条 Session，明确证明 rc1 原生路径没有去重；测试没有将它伪称成已修复。
+5. 测试 finally 强制终止任何遗留子进程并移除临时目录；官方包安装是独立临时 profile 的 npm/pnpm 获取，不是 live DSH profile 修改。GitHub 往返、HTTPS 边缘、真实模型回答质量、外部写入和收费授权均未测。
 
-## 已验与未验边界
+## 账本维持 61 verified / 2 partial
 
-已验证的是：合成严格配置、凭据不外泄、受 Host/Origin/CSRF 限制的本地页面、固定 JSON 的单次尝试、超时/断连/失败后的本地 fsync 队列与 CLI。失败尝试不代表接收方拒绝前没有执行；队列机制只保留待人工处理的请求，不是恢复后自动重发。没有任何测试证明真实提供器对 header/body 契约的解释、下游动作成功、提供器授权、Slack/Grok 往返、原生 wake、无人值守或生产级队列并发恢复。未实际配置或启动真实 Slack 应用，无真实外部凭据；没有改 DSH 主体/提供器。
+- `automation:benny` 追加 `dsh-github-webhook-rule-contract`（7/7 纯测试）与 `dsh-native-github-webhook-session`（2/2 实测），仍 `partial-adaptation`。残余现在明确包括 Slack intake/reactions、真实 GitHub 边缘/凭据交付、去重/限流、tracker 写入、setup 自动化、repro 续跑与无人值守模型完成度；已适配的两个手工工作流之外新增此 draft-only hook。
+- `skill:make-bot-ui` 追加 `dsh-native-im-connector-availability`（1/1 探针），保留 v1.7 的中继证据，仍 `partial-adaptation`。残余明确区分官方实验性 IM 可用性（可发现 qq/lark 平台与工具，未配置 bot）与已证实的原生能力；Cursor update_state routine、secret-request UI/渠道、Grok wake 与真实提供器双向消息仍未交付。
+- 账本仍 **73 = 61 verified + 2 partial + 5 reference-only + 5 excluded-upstream-external**（技能 59 verified／1 partial）；没有 promotion，没有删除旧 `residual`/证据，`upgradedIn` 未设置。`reconciliation.release` 更新为 v1.8.0，旧 v1.7 对账与验收归档。
 
-此前的真实 Edge/FFmpeg 集成、真实只读 gh 查询与 Git Bash 审计不在本轮重跑；它们仍是存档中的旧环境证据。当前默认套件里的有限 opt-in 跳过不计入通过。
+## 复核边界
+
+这些证据证明的是有限的规则合同、真实隔离 rc1 原生入站到只读 Session 的组合行为、以及 IM 服务连接器与工具的可用性，不是完整 Benny/bot UI 等价、生产安全保证或普适模型遵从。默认套件的 7 个 opt-in 跳过不计作通过；v1.1 的历史授权模型观察与 v1.5/v1.6 的真实工具旧证据仍按各自记录解释，不在本轮重跑。

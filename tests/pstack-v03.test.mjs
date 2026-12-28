@@ -15,7 +15,7 @@ const modeled = new Set(['bro', 'in-your-own-words', 'reframe', 'create-verifica
 const partial = new Set(['make-bot-ui']);
 
 test('v0.3 ships the remaining 18 pstack skills and two explicitly partial benny workflows', async () => {
-  assert.equal(manifest.version, '1.7.0');
+  assert.equal(manifest.version, '1.8.0');
   assert.equal(manifest.skills.length, 83);
   assert.equal(v03.length, 18);
   assert.equal(benny.length, 2);
@@ -81,7 +81,8 @@ test('v0.3 ships the remaining 18 pstack skills and two explicitly partial benny
   const automation = byId.get('automation:benny');
   assert.equal(automation.status, 'partial-adaptation');
   assert.deepEqual(automation.adaptedPaths, ['skills/pstack-benny-triage', 'skills/pstack-benny-reproduce']);
-  assert.match(automation.residual, /Unattended Slack/);
+  assert.match(automation.residual, /no Slack intake/);
+  assert.match(automation.residual, /opened\/reopened/);
   assert.equal(automation.verification[0].test, 'tests/pstack-v03.test.mjs');
 });
 

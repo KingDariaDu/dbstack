@@ -9,8 +9,8 @@ const read = (rel) => fs.readFile(path.join(ROOT, rel), 'utf8');
 const json = async (rel) => JSON.parse(await read(rel));
 
 test('v1.3 optional bundle mounts the official native prior-session search group', async () => {
-  assert.equal((await json('package.json')).version, '1.7.0');
-  assert.equal((await json('stack.json')).version, '1.7.0');
+  assert.equal((await json('package.json')).version, '1.8.0');
+  assert.equal((await json('stack.json')).version, '1.8.0');
   assert.equal((await json('plugins/dsh-dbstack/package.json')).version, '0.5.0');
   const patch = await read('plugins/dsh-dbstack/cordis.patch.yml');
   assert.match(patch, /    - id: optional-session-search\n      name: cordis:group\n      group: true\n      isolate:\n        sessionQuery: true/);
@@ -43,7 +43,7 @@ test('native-recall evidence is consistent with the measured tool counts and pro
   assert.equal(coverage.summary.partiallyAdaptedSkills, 1);
   assert.equal(coverage.summary.verifiedAdaptations, 61);
   assert.equal(coverage.summary.partiallyAdapted, 2);
-  assert.equal(coverage.reconciliation.release, 'v1.7.0');
+  assert.equal(coverage.reconciliation.release, 'v1.8.0');
   assert.deepEqual(coverage.reconciliation.counts, { verified: 61, partiallyAdapted: 2, referenceOnly: 5, explicitlyExcluded: 5, unreconciled: 0 });
   const summary = await json('experiments/native-recall-v1.3/summary.json');
   const transcript = await json('experiments/native-recall-v1.3/query-transcript.json');
