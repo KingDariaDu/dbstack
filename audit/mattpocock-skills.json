@@ -1,0 +1,1815 @@
+{
+  "schemaVersion": 1,
+  "artifact": "mattpocock-skills-audit",
+  "upstreamCommit": "a4351dd7ce7ab86cc94a183efb05abaccbae2470",
+  "sourceLock": "upstream/MATTPOCOCK_UPSTREAM.json",
+  "auditedAt": "2026-12-28T03:22:46.304Z",
+  "scope": "Static inventory, metadata and targeted text review of the pinned snapshot. This is a triage decision, not a claim of DSH behavioral verification, install, or a security guarantee.",
+  "summary": {
+    "total": 39,
+    "promoted": 27,
+    "nonPromoted": 12,
+    "existingBaseline": 8,
+    "acceptedForAdaptation": 16,
+    "referenceOnly": 14,
+    "rejected": 1,
+    "promotedUserOnly": 16,
+    "promotedModelInvocable": 11,
+    "overallUserOnly": 24,
+    "overallModelInvocable": 15
+  },
+  "decisionVocabulary": {
+    "existing-baseline": "Already present in DBStack; pinned-upstream drift requires separate review (M3), not a new verified claim.",
+    "accept-for-adaptation": "Accepted for a separately verified DSH adaptation; implementation and behavior evidence are still required.",
+    "reference-only": "Retain immutable source for reference; do not install or advertise as adapted.",
+    "rejected": "Do not adapt under the audited scope; concrete reason recorded."
+  },
+  "entries": [
+    {
+      "id": "engineering/ask-matt",
+      "name": "ask-matt",
+      "bucket": "engineering",
+      "promoted": true,
+      "invocation": "user-only",
+      "path": "upstream/mattpocock/skills/engineering/ask-matt/SKILL.md",
+      "lines": 98,
+      "bytes": 12623,
+      "sha256": "e2256c5fe1e7a0e674eb7eb3fb5e0c70462d09cfd6ceb3dbe0afcaecc1cdbfbe",
+      "supportFiles": [
+        "PHASE-BOUNDARIES.md",
+        "agents/openai.yaml"
+      ],
+      "decision": "accept-for-adaptation",
+      "risk": "medium",
+      "signals": [
+        "skill-router",
+        "user-only",
+        "references-sibling-skills",
+        "subagent-mention"
+      ],
+      "rationale": "user-only 路由本身不写外部系统，但列出多条 skill 入口且会指向未接纳项；适配时只能保留实际安装与验证过的路线，不能把失效路由装进目录。",
+      "supportInventory": [
+        {
+          "path": "PHASE-BOUNDARIES.md",
+          "bytes": 4249,
+          "lines": 56,
+          "sha256": "a8aa20158609ef39e2b308b6ba0660c91066838d07a867202e63a7744a88a3ed",
+          "kind": "markdown-reference"
+        },
+        {
+          "path": "agents/openai.yaml",
+          "bytes": 137,
+          "lines": 6,
+          "sha256": "bdffbc5a0a99ed1b6ef3253d251d755fd18162b9845972e380007f844b09b05c",
+          "kind": "agent-manifest"
+        }
+      ],
+      "staticScan": {
+        "externalUrls": [
+          "https://www.aihero.dev/ai-coding-dictionary/smart-zone"
+        ],
+        "shellFences": 0,
+        "hasLocalExecutable": false
+      }
+    },
+    {
+      "id": "engineering/code-review",
+      "name": "code-review",
+      "bucket": "engineering",
+      "promoted": true,
+      "invocation": "model-invocable",
+      "path": "upstream/mattpocock/skills/engineering/code-review/SKILL.md",
+      "lines": 90,
+      "bytes": 6672,
+      "sha256": "a3f74e069e9f8fc81fd11471dd16f4002f81bd7abb84c4879a4461b5f17bba81",
+      "supportFiles": [
+        "agents/openai.yaml"
+      ],
+      "decision": "existing-baseline",
+      "risk": "incumbent",
+      "signals": [
+        "already-present-in-dbstack",
+        "m3-diff-pending"
+      ],
+      "rationale": "DBStack 已带同名 Matt Pocock 来源副本；本矩阵只登记现状，漂移/支持文件及更新的处置留给 M3，不能算本轮新增适配或 verified。",
+      "supportInventory": [
+        {
+          "path": "agents/openai.yaml",
+          "bytes": 100,
+          "lines": 4,
+          "sha256": "8229ca854e11dc8e6aef2131ee03f31fb1561cf905fab9ccc325180cf3331352",
+          "kind": "agent-manifest"
+        }
+      ],
+      "staticScan": {
+        "externalUrls": [],
+        "shellFences": 0,
+        "hasLocalExecutable": false
+      }
+    },
+    {
+      "id": "engineering/codebase-design",
+      "name": "codebase-design",
+      "bucket": "engineering",
+      "promoted": true,
+      "invocation": "model-invocable",
+      "path": "upstream/mattpocock/skills/engineering/codebase-design/SKILL.md",
+      "lines": 115,
+      "bytes": 6446,
+      "sha256": "2c20617f87ec8af6a434859f381b2f061a69b530444e74eb39e78bb016a6d1e2",
+      "supportFiles": [
+        "DEEPENING.md",
+        "DESIGN-IT-TWICE.md",
+        "agents/openai.yaml"
+      ],
+      "decision": "existing-baseline",
+      "risk": "incumbent",
+      "signals": [
+        "already-present-in-dbstack",
+        "m3-diff-pending"
+      ],
+      "rationale": "DBStack 已带同名 Matt Pocock 来源副本；本矩阵只登记现状，漂移/支持文件及更新的处置留给 M3，不能算本轮新增适配或 verified。",
+      "supportInventory": [
+        {
+          "path": "DEEPENING.md",
+          "bytes": 2553,
+          "lines": 38,
+          "sha256": "f3dd099ce99289bd213914d8ee3e2429b78309c3957ca4583f7659551b1d53c1",
+          "kind": "markdown-reference"
+        },
+        {
+          "path": "DESIGN-IT-TWICE.md",
+          "bytes": 2699,
+          "lines": 45,
+          "sha256": "c222ab5a82e0405672eb9062d62496139a08828e45d07fc5f18e4952c10fac1a",
+          "kind": "markdown-reference"
+        },
+        {
+          "path": "agents/openai.yaml",
+          "bytes": 102,
+          "lines": 4,
+          "sha256": "edebc9e4fcfe102114012575eaa9600b9b5fd08c311664f389c36e7bc717740f",
+          "kind": "agent-manifest"
+        }
+      ],
+      "staticScan": {
+        "externalUrls": [],
+        "shellFences": 0,
+        "hasLocalExecutable": false
+      }
+    },
+    {
+      "id": "engineering/diagnosing-bugs",
+      "name": "diagnosing-bugs",
+      "bucket": "engineering",
+      "promoted": true,
+      "invocation": "model-invocable",
+      "path": "upstream/mattpocock/skills/engineering/diagnosing-bugs/SKILL.md",
+      "lines": 139,
+      "bytes": 8664,
+      "sha256": "849198df88cdb65fd0d97236604c1fca7ff2f22d2f705f9724a800d0266b118d",
+      "supportFiles": [
+        "agents/openai.yaml",
+        "scripts/hitl-loop.template.sh"
+      ],
+      "decision": "existing-baseline",
+      "risk": "incumbent",
+      "signals": [
+        "already-present-in-dbstack",
+        "m3-diff-pending"
+      ],
+      "rationale": "DBStack 已带同名 Matt Pocock 来源副本；本矩阵只登记现状，漂移/支持文件及更新的处置留给 M3，不能算本轮新增适配或 verified。",
+      "supportInventory": [
+        {
+          "path": "agents/openai.yaml",
+          "bytes": 103,
+          "lines": 4,
+          "sha256": "3e430dbe4334a87597488c060cb3dc3786bb00c9182877d6f5ec41f62490e90b",
+          "kind": "agent-manifest"
+        },
+        {
+          "path": "scripts/hitl-loop.template.sh",
+          "bytes": 1316,
+          "lines": 45,
+          "sha256": "35103539fc36873eea36074769ad454f9379d6fc8b2dc0e26ce987fd3bfe5503",
+          "kind": "shell-template"
+        }
+      ],
+      "staticScan": {
+        "externalUrls": [
+          "http://localhost:3000"
+        ],
+        "shellFences": 0,
+        "hasLocalExecutable": true
+      }
+    },
+    {
+      "id": "engineering/domain-modeling",
+      "name": "domain-modeling",
+      "bucket": "engineering",
+      "promoted": true,
+      "invocation": "model-invocable",
+      "path": "upstream/mattpocock/skills/engineering/domain-modeling/SKILL.md",
+      "lines": 79,
+      "bytes": 3694,
+      "sha256": "52fa37ac49e192742ebb8b58fae5cc32d06f6a634b02ea6ea546afbd704778a3",
+      "supportFiles": [
+        "ADR-FORMAT.md",
+        "GLOSSARY-FORMAT.md",
+        "agents/openai.yaml"
+      ],
+      "decision": "existing-baseline",
+      "risk": "incumbent",
+      "signals": [
+        "already-present-in-dbstack",
+        "m3-diff-pending"
+      ],
+      "rationale": "DBStack 已带同名 Matt Pocock 来源副本；本矩阵只登记现状，漂移/支持文件及更新的处置留给 M3，不能算本轮新增适配或 verified。",
+      "supportInventory": [
+        {
+          "path": "ADR-FORMAT.md",
+          "bytes": 2981,
+          "lines": 51,
+          "sha256": "76f8be226ec34c6dbc298f6cdecade75f012b30001ff13cf0ca3a620761656b4",
+          "kind": "markdown-reference"
+        },
+        {
+          "path": "GLOSSARY-FORMAT.md",
+          "bytes": 2504,
+          "lines": 62,
+          "sha256": "479bb4d9cae0ef5cca8fa23ffb5ed5b1b93b41490878315551ceb0c727146cb6",
+          "kind": "markdown-reference"
+        },
+        {
+          "path": "agents/openai.yaml",
+          "bytes": 101,
+          "lines": 4,
+          "sha256": "f6bf2aa996c6e6f53fdd0708e18a0d16a56aed8322cca59fedbe3c0d2c75f06b",
+          "kind": "agent-manifest"
+        }
+      ],
+      "staticScan": {
+        "externalUrls": [
+          "https://martinfowler.com/bliki/BoundedContext.html"
+        ],
+        "shellFences": 0,
+        "hasLocalExecutable": false
+      }
+    },
+    {
+      "id": "engineering/grill-with-docs",
+      "name": "grill-with-docs",
+      "bucket": "engineering",
+      "promoted": true,
+      "invocation": "user-only",
+      "path": "upstream/mattpocock/skills/engineering/grill-with-docs/SKILL.md",
+      "lines": 8,
+      "bytes": 247,
+      "sha256": "7de372c13488f1ee96cc11cd8907b56b6809cc93eef776eeddd37de6b6cbe3fe",
+      "supportFiles": [
+        "agents/openai.yaml"
+      ],
+      "decision": "existing-baseline",
+      "risk": "incumbent",
+      "signals": [
+        "already-present-in-dbstack",
+        "m3-diff-pending"
+      ],
+      "rationale": "DBStack 已带同名 Matt Pocock 来源副本；本矩阵只登记现状，漂移/支持文件及更新的处置留给 M3，不能算本轮新增适配或 verified。",
+      "supportInventory": [
+        {
+          "path": "agents/openai.yaml",
+          "bytes": 145,
+          "lines": 6,
+          "sha256": "94cd0ab161fb468a836349f5ed482ba58ce8e709a05c57ce533d739dbd35cca9",
+          "kind": "agent-manifest"
+        }
+      ],
+      "staticScan": {
+        "externalUrls": [],
+        "shellFences": 0,
+        "hasLocalExecutable": false
+      }
+    },
+    {
+      "id": "engineering/implement",
+      "name": "implement",
+      "bucket": "engineering",
+      "promoted": true,
+      "invocation": "user-only",
+      "path": "upstream/mattpocock/skills/engineering/implement/SKILL.md",
+      "lines": 18,
+      "bytes": 692,
+      "sha256": "0e058861263cb768724e3bbe1a768e10e414268a3a3c617911cd9a8674f6ab69",
+      "supportFiles": [
+        "agents/openai.yaml"
+      ],
+      "decision": "accept-for-adaptation",
+      "risk": "medium",
+      "signals": [
+        "skill-invocation:tdd",
+        "skill-invocation:code-review",
+        "tracker-reference",
+        "edits-workspace",
+        "git-commit"
+      ],
+      "rationale": "是用户发起的实现流程，调用已有 tdd/code-review，按用户给的 spec/ticket 工作。需显式处理 tracker 引用的读取与在本仓库修改/提交的授权，不自动发布。",
+      "supportInventory": [
+        {
+          "path": "agents/openai.yaml",
+          "bytes": 139,
+          "lines": 6,
+          "sha256": "8970a8596ade0c28ab427f41a4ea242d6bdf6186c59ebf55e1238dbecaab79dc",
+          "kind": "agent-manifest"
+        }
+      ],
+      "staticScan": {
+        "externalUrls": [],
+        "shellFences": 0,
+        "hasLocalExecutable": false
+      }
+    },
+    {
+      "id": "engineering/implement-spec",
+      "name": "implement-spec",
+      "bucket": "engineering",
+      "promoted": true,
+      "invocation": "user-only",
+      "path": "upstream/mattpocock/skills/engineering/implement-spec/SKILL.md",
+      "lines": 43,
+      "bytes": 2985,
+      "sha256": "345e208863ad4a5404e0a323b2db3b1d974993e1e9f1c49b3044e835a75d3db0",
+      "supportFiles": [
+        "agents/openai.yaml"
+      ],
+      "decision": "reference-only",
+      "risk": "high",
+      "signals": [
+        "background-implementers",
+        "fresh-context-subagents",
+        "per-ticket-worktrees",
+        "branches-merges",
+        "tracker-and-ticket-graph"
+      ],
+      "rationale": "要求多实现/合并子代理、每票独立 worktree/分支、并发前沿和自动清理。DSH 确实有子代理，但尚无证据等价于该多代理隔离编排；不降级冒充，只留快照。",
+      "supportInventory": [
+        {
+          "path": "agents/openai.yaml",
+          "bytes": 168,
+          "lines": 6,
+          "sha256": "fd41efb42c60c96320d6531be7e4bf15cbf5518cd652d57dff27ccffa46988e9",
+          "kind": "agent-manifest"
+        }
+      ],
+      "staticScan": {
+        "externalUrls": [],
+        "shellFences": 0,
+        "hasLocalExecutable": false
+      }
+    },
+    {
+      "id": "engineering/improve-codebase-architecture",
+      "name": "improve-codebase-architecture",
+      "bucket": "engineering",
+      "promoted": true,
+      "invocation": "user-only",
+      "path": "upstream/mattpocock/skills/engineering/improve-codebase-architecture/SKILL.md",
+      "lines": 72,
+      "bytes": 5974,
+      "sha256": "8617e4fe3fcbf5d5bcdd21999165cf72573c25b61e545779c84acdd76c8309f2",
+      "supportFiles": [
+        "HTML-REPORT.md",
+        "agents/openai.yaml"
+      ],
+      "decision": "accept-for-adaptation",
+      "risk": "medium",
+      "signals": [
+        "skill-invocation:codebase-design",
+        "skill-invocation:grilling",
+        "skill-invocation:domain-modeling",
+        "subagent",
+        "git-log",
+        "writes-html-report"
+      ],
+      "rationale": "基于现有 codebase-design/grilling/domain-modeling 的候选调查；可选工具耦合。适配需把报告落为显式本地文件、确认才进入后续设计和修改，不自动打开或外发。",
+      "supportInventory": [
+        {
+          "path": "HTML-REPORT.md",
+          "bytes": 6614,
+          "lines": 124,
+          "sha256": "93f587c336652b10b7b9bcfebec5aa7b41f63230ef0f4ef38cc99e119a8e1a9c",
+          "kind": "markdown-reference"
+        },
+        {
+          "path": "agents/openai.yaml",
+          "bytes": 166,
+          "lines": 6,
+          "sha256": "c8cb20f68ebf0edb4e497bc11ae5fcaa196004e661cd189015b04f4109ced7f1",
+          "kind": "agent-manifest"
+        }
+      ],
+      "staticScan": {
+        "externalUrls": [
+          "https://cdn.tailwindcss.com",
+          "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs"
+        ],
+        "shellFences": 0,
+        "hasLocalExecutable": false
+      }
+    },
+    {
+      "id": "engineering/pr",
+      "name": "pr",
+      "bucket": "engineering",
+      "promoted": true,
+      "invocation": "model-invocable",
+      "path": "upstream/mattpocock/skills/engineering/pr/SKILL.md",
+      "lines": 171,
+      "bytes": 4169,
+      "sha256": "ab63f1cf78647389edcd386c9427c5dfca27ed2836930c24773ffee834c19bcd",
+      "supportFiles": [
+        "CREDITS.md",
+        "agents/openai.yaml"
+      ],
+      "decision": "accept-for-adaptation",
+      "risk": "medium",
+      "signals": [
+        "draft-pr-body",
+        "nested-credits",
+        "external-urls"
+      ],
+      "rationale": "主要产出 PR 正文草稿而非自动写入；CREDITS.md 说明部分文案几乎逐字取自 Dex Horthy 的 show-me，必须保留署名并在适配前核对许可。",
+      "supportInventory": [
+        {
+          "path": "CREDITS.md",
+          "bytes": 604,
+          "lines": 4,
+          "sha256": "a7a087127665d7298a72280ef6e19c41ad8404523712a788c8dc3ab414bc2497",
+          "kind": "markdown-reference"
+        },
+        {
+          "path": "agents/openai.yaml",
+          "bytes": 93,
+          "lines": 4,
+          "sha256": "2295b586624db4ef546f3fd4695492f039d941a46d8a1593a702ce3ca511b8ad",
+          "kind": "agent-manifest"
+        }
+      ],
+      "staticScan": {
+        "externalUrls": [
+          "https://github.com/humanlayer/skills/blob/main/plugins/show-me/skills/show-me/SKILL.md",
+          "https://github.com/dexhorthy",
+          "https://github.com/humanlayer/humanlayer"
+        ],
+        "shellFences": 0,
+        "hasLocalExecutable": false
+      }
+    },
+    {
+      "id": "engineering/prototype",
+      "name": "prototype",
+      "bucket": "engineering",
+      "promoted": true,
+      "invocation": "model-invocable",
+      "path": "upstream/mattpocock/skills/engineering/prototype/SKILL.md",
+      "lines": 27,
+      "bytes": 2603,
+      "sha256": "04a5df3294f0af9d45607555c356cb80853ae13c6e93cfa5eb7eb8f8e22aff7a",
+      "supportFiles": [
+        "LOGIC.md",
+        "UI.md",
+        "agents/openai.yaml"
+      ],
+      "decision": "accept-for-adaptation",
+      "risk": "medium",
+      "signals": [
+        "writes-prototype-code",
+        "project-task-runner",
+        "throwaway-branch",
+        "tracker-pointer"
+      ],
+      "rationale": "可以生成可丢弃原型和本地逻辑/界面验证；需限制持久化、生产分支和外发 tracker 指针，默认只做明确授权的临时产物。",
+      "supportInventory": [
+        {
+          "path": "LOGIC.md",
+          "bytes": 6036,
+          "lines": 68,
+          "sha256": "f61c7d249e786a79ef289018901c348271e1798dd0b0bc5607b5c6f4d4a01ab9",
+          "kind": "markdown-reference"
+        },
+        {
+          "path": "UI.md",
+          "bytes": 6913,
+          "lines": 113,
+          "sha256": "723211e878acbc7b6ff09755263f3295cde724ba902ff0064da41eed51d45ad3",
+          "kind": "markdown-reference"
+        },
+        {
+          "path": "agents/openai.yaml",
+          "bytes": 100,
+          "lines": 4,
+          "sha256": "5af65e43ab41a350436697b81e27b7f848d36782043b73c322bb2c9fa9cc55dc",
+          "kind": "agent-manifest"
+        }
+      ],
+      "staticScan": {
+        "externalUrls": [],
+        "shellFences": 0,
+        "hasLocalExecutable": false
+      }
+    },
+    {
+      "id": "engineering/research",
+      "name": "research",
+      "bucket": "engineering",
+      "promoted": true,
+      "invocation": "model-invocable",
+      "path": "upstream/mattpocock/skills/engineering/research/SKILL.md",
+      "lines": 13,
+      "bytes": 832,
+      "sha256": "1f629e18ab899412683bc6a1c4efb4339999e27c2fdac328f26ee10a8c031d33",
+      "supportFiles": [
+        "agents/openai.yaml"
+      ],
+      "decision": "accept-for-adaptation",
+      "risk": "medium",
+      "signals": [
+        "background-agent",
+        "fresh-context",
+        "web-or-source-reading",
+        "writes-markdown"
+      ],
+      "rationale": "要求独立上下文的背景研究并写带来源的 Markdown。DSH 有真实 subagent 工具，可审查映射并实测并发/通知边界；不能把同步等待假装成后台。",
+      "supportInventory": [
+        {
+          "path": "agents/openai.yaml",
+          "bytes": 94,
+          "lines": 4,
+          "sha256": "9b4c470d63221c1f68f22df70b83e2f12401b317babe0d1b7b5f24a974474d0d",
+          "kind": "agent-manifest"
+        }
+      ],
+      "staticScan": {
+        "externalUrls": [],
+        "shellFences": 0,
+        "hasLocalExecutable": false
+      }
+    },
+    {
+      "id": "engineering/retro",
+      "name": "retro",
+      "bucket": "engineering",
+      "promoted": true,
+      "invocation": "user-only",
+      "path": "upstream/mattpocock/skills/engineering/retro/SKILL.md",
+      "lines": 45,
+      "bytes": 4379,
+      "sha256": "627dbb53d8d985bac9c0b13013e0f343ae975edd8ab0a213f6a18c649f2ff0e1",
+      "supportFiles": [
+        "agents/openai.yaml"
+      ],
+      "decision": "accept-for-adaptation",
+      "risk": "medium",
+      "signals": [
+        "reads-session-primary-sources",
+        "skill-invocation:writing-for-agents",
+        "suggests-config-edits"
+      ],
+      "rationale": "只读复盘并提出环境改进候选，不直接实施；DSH 可读取当前会话/可访问日志但用户指定历史日志能力与写配置建议须验证，默认仅输出候选。",
+      "supportInventory": [
+        {
+          "path": "agents/openai.yaml",
+          "bytes": 146,
+          "lines": 6,
+          "sha256": "cb6fb9d7e6b4be5975f41f6def1dd00a1255bad5d9b02696b124c924a8b8745c",
+          "kind": "agent-manifest"
+        }
+      ],
+      "staticScan": {
+        "externalUrls": [],
+        "shellFences": 0,
+        "hasLocalExecutable": false
+      }
+    },
+    {
+      "id": "engineering/setup-matt-pocock-skills",
+      "name": "setup-matt-pocock-skills",
+      "bucket": "engineering",
+      "promoted": true,
+      "invocation": "user-only",
+      "path": "upstream/mattpocock/skills/engineering/setup-matt-pocock-skills/SKILL.md",
+      "lines": 123,
+      "bytes": 7535,
+      "sha256": "f127d9014f637ee69c6544477c81835fa675da82490e06aff6d3e6028092cacd",
+      "supportFiles": [
+        "agents/openai.yaml",
+        "domain.md",
+        "issue-tracker-github.md",
+        "issue-tracker-gitlab.md",
+        "issue-tracker-local.md",
+        "triage-labels.md"
+      ],
+      "decision": "existing-baseline",
+      "risk": "incumbent",
+      "signals": [
+        "already-present-in-dbstack",
+        "m3-diff-pending"
+      ],
+      "rationale": "DBStack 已带同名 Matt Pocock 来源副本；本矩阵只登记现状，漂移/支持文件及更新的处置留给 M3，不能算本轮新增适配或 verified。",
+      "supportInventory": [
+        {
+          "path": "agents/openai.yaml",
+          "bytes": 152,
+          "lines": 6,
+          "sha256": "9527de0110541c45712319025155aeab8dc7d77c6ed6e5e83271bab1851ab939",
+          "kind": "agent-manifest"
+        },
+        {
+          "path": "domain.md",
+          "bytes": 2042,
+          "lines": 52,
+          "sha256": "593a7042218689f1d24df89df14eaf0a20e19e0d0a7d479a01947ac78f0784b9",
+          "kind": "markdown-reference"
+        },
+        {
+          "path": "issue-tracker-github.md",
+          "bytes": 5299,
+          "lines": 51,
+          "sha256": "ba87daa828db9353ba130f75a5d116a4cac77cffd0b349bf9ab10db72a9e3eb3",
+          "kind": "markdown-reference"
+        },
+        {
+          "path": "issue-tracker-gitlab.md",
+          "bytes": 3992,
+          "lines": 47,
+          "sha256": "f18c649797b91d0d4e6848de74087c51c7cc332747ab1e4307ac4dcec26deedd",
+          "kind": "markdown-reference"
+        },
+        {
+          "path": "issue-tracker-local.md",
+          "bytes": 1817,
+          "lines": 31,
+          "sha256": "53615e49ad8a9d0bcfc2435274bff8c8e9802b769f2565f729324390b3d67f8d",
+          "kind": "markdown-reference"
+        },
+        {
+          "path": "triage-labels.md",
+          "bytes": 1057,
+          "lines": 16,
+          "sha256": "ae512af838c78b8750471c42cd2b20fa32319553e61d84c9a23d171b40ce14aa",
+          "kind": "markdown-reference"
+        }
+      ],
+      "staticScan": {
+        "externalUrls": [
+          "https://martinfowler.com/bliki/BoundedContext.html",
+          "https://gitlab.com/gitlab-org/cli"
+        ],
+        "shellFences": 0,
+        "hasLocalExecutable": false
+      }
+    },
+    {
+      "id": "engineering/tdd",
+      "name": "tdd",
+      "bucket": "engineering",
+      "promoted": true,
+      "invocation": "model-invocable",
+      "path": "upstream/mattpocock/skills/engineering/tdd/SKILL.md",
+      "lines": 40,
+      "bytes": 3926,
+      "sha256": "b180fc844c93498d5b159496f6b6a8c70c91fcf758119b3a1d3137d67c3c55de",
+      "supportFiles": [
+        "agents/openai.yaml",
+        "mocking.md",
+        "tests.md"
+      ],
+      "decision": "existing-baseline",
+      "risk": "incumbent",
+      "signals": [
+        "already-present-in-dbstack",
+        "m3-diff-pending"
+      ],
+      "rationale": "DBStack 已带同名 Matt Pocock 来源副本；本矩阵只登记现状，漂移/支持文件及更新的处置留给 M3，不能算本轮新增适配或 verified。",
+      "supportInventory": [
+        {
+          "path": "agents/openai.yaml",
+          "bytes": 87,
+          "lines": 4,
+          "sha256": "ea6f01cf1b8c06a4b0f5b649d74b1b8ce8685e72af1b38d70d877693e092af0b",
+          "kind": "agent-manifest"
+        },
+        {
+          "path": "mocking.md",
+          "bytes": 1481,
+          "lines": 60,
+          "sha256": "3ceb807fdf4a47d6a93d4d9a891e5ba6d362a6247bd08adc451feebfc17361ef",
+          "kind": "markdown-reference"
+        },
+        {
+          "path": "tests.md",
+          "bytes": 2214,
+          "lines": 78,
+          "sha256": "859f9e592c188fda4fc7277dd180e4ce9c7a2e13f6efe1f6f29eccc9d28c106a",
+          "kind": "markdown-reference"
+        }
+      ],
+      "staticScan": {
+        "externalUrls": [],
+        "shellFences": 0,
+        "hasLocalExecutable": false
+      }
+    },
+    {
+      "id": "engineering/to-spec",
+      "name": "to-spec",
+      "bucket": "engineering",
+      "promoted": true,
+      "invocation": "user-only",
+      "path": "upstream/mattpocock/skills/engineering/to-spec/SKILL.md",
+      "lines": 76,
+      "bytes": 3043,
+      "sha256": "43ad9cf318e5e7d3d1fa360253a37021796dc87a0c2e595ad262661a10f85088",
+      "supportFiles": [
+        "agents/openai.yaml"
+      ],
+      "decision": "accept-for-adaptation",
+      "risk": "high",
+      "signals": [
+        "tracker-publish",
+        "external-write",
+        "uses-setup-config"
+      ],
+      "rationale": "会综合对话并向配置的 issue tracker 发布 spec，是真实外部写入口。可先适配为本地草稿、用户确认后才走工具；本次不授权任何真实 tracker 写，未实测的发布不能报 verified。",
+      "supportInventory": [
+        {
+          "path": "agents/openai.yaml",
+          "bytes": 135,
+          "lines": 6,
+          "sha256": "1c5b4d1e3d8e52287ef19cc2742fdbbfae1914ac75d33af3e4c8174f08cc55bb",
+          "kind": "agent-manifest"
+        }
+      ],
+      "staticScan": {
+        "externalUrls": [],
+        "shellFences": 0,
+        "hasLocalExecutable": false
+      }
+    },
+    {
+      "id": "engineering/to-tickets",
+      "name": "to-tickets",
+      "bucket": "engineering",
+      "promoted": true,
+      "invocation": "user-only",
+      "path": "upstream/mattpocock/skills/engineering/to-tickets/SKILL.md",
+      "lines": 106,
+      "bytes": 5775,
+      "sha256": "d952e2e773ace0bf72e06356d37e375f06e7e89c6071668699b3f6dffb3543c1",
+      "supportFiles": [
+        "agents/openai.yaml"
+      ],
+      "decision": "accept-for-adaptation",
+      "risk": "high",
+      "signals": [
+        "tracker-publish",
+        "blocking-edges-labels",
+        "external-write"
+      ],
+      "rationale": "会发布 tickets 和依赖关系/标签到外部 tracker。需把本地文件或草稿路径纳入安全 fixture，并保持发布前明确确认；真实 GitHub/GitLab 写未验证。",
+      "supportInventory": [
+        {
+          "path": "agents/openai.yaml",
+          "bytes": 146,
+          "lines": 6,
+          "sha256": "21bc6215fffcd7614e9f772bb1760e87cc5fc7dcc707e7d282bc9414267a6090",
+          "kind": "agent-manifest"
+        }
+      ],
+      "staticScan": {
+        "externalUrls": [],
+        "shellFences": 0,
+        "hasLocalExecutable": false
+      }
+    },
+    {
+      "id": "engineering/triage",
+      "name": "triage",
+      "bucket": "engineering",
+      "promoted": true,
+      "invocation": "user-only",
+      "path": "upstream/mattpocock/skills/engineering/triage/SKILL.md",
+      "lines": 113,
+      "bytes": 6558,
+      "sha256": "917b0baf74be583e74f110857ed45df2766617f75c00baf61fd136d7af515edf",
+      "supportFiles": [
+        "AGENT-BRIEF.md",
+        "OUT-OF-SCOPE.md",
+        "agents/openai.yaml"
+      ],
+      "decision": "accept-for-adaptation",
+      "risk": "high",
+      "signals": [
+        "tracker-labels-and-writes",
+        "skill-invocation:grilling",
+        "skill-invocation:domain-modeling"
+      ],
+      "rationale": "按标签状态机处理外部 issue/PR，可能回写标签和 brief。先用本地 synthetic fixture 审流程与权限，只默认产出建议；不能把 get 读权限当写授权。",
+      "supportInventory": [
+        {
+          "path": "AGENT-BRIEF.md",
+          "bytes": 7942,
+          "lines": 208,
+          "sha256": "7f5f87fed3033df1b06e083c480f3e847b1fbb0647746b8a4c6a50f9f26ef44f",
+          "kind": "markdown-reference"
+        },
+        {
+          "path": "OUT-OF-SCOPE.md",
+          "bytes": 4667,
+          "lines": 106,
+          "sha256": "1fbf9b432130c6380aa65813b55553cfda150309b27c595e183f8e335b8a190d",
+          "kind": "markdown-reference"
+        },
+        {
+          "path": "agents/openai.yaml",
+          "bytes": 135,
+          "lines": 6,
+          "sha256": "2e683717720cf456d165d0bb1a68bb600d0b6a8ccb61841c172e50d26f95351c",
+          "kind": "agent-manifest"
+        }
+      ],
+      "staticScan": {
+        "externalUrls": [],
+        "shellFences": 0,
+        "hasLocalExecutable": false
+      }
+    },
+    {
+      "id": "engineering/wayfinder",
+      "name": "wayfinder",
+      "bucket": "engineering",
+      "promoted": true,
+      "invocation": "user-only",
+      "path": "upstream/mattpocock/skills/engineering/wayfinder/SKILL.md",
+      "lines": 129,
+      "bytes": 12452,
+      "sha256": "b607096a028c2c22e51d332beca34f31ae03c51a52d2e4c6aed3a2e7561ac514",
+      "supportFiles": [
+        "agents/openai.yaml"
+      ],
+      "decision": "reference-only",
+      "risk": "high",
+      "signals": [
+        "issue-tracker-decision-graph",
+        "labels",
+        "subagent-research",
+        "skill-invocation:prototype",
+        "skill-invocation:grilling"
+      ],
+      "rationale": "把跨会话大计划写成 tracker 的决策图并派研究子代理、依赖标签与未适配路线。当前无本地 fixture 与完整路由/隔离证据，暂不纳入。",
+      "supportInventory": [
+        {
+          "path": "agents/openai.yaml",
+          "bytes": 144,
+          "lines": 6,
+          "sha256": "88bc81a11a6d52ac67aeaa76b8b619e387020d47c5133a4dd4927fd15c4ad073",
+          "kind": "agent-manifest"
+        }
+      ],
+      "staticScan": {
+        "externalUrls": [],
+        "shellFences": 0,
+        "hasLocalExecutable": false
+      }
+    },
+    {
+      "id": "engineering/wizard",
+      "name": "wizard",
+      "bucket": "engineering",
+      "promoted": true,
+      "invocation": "model-invocable",
+      "path": "upstream/mattpocock/skills/engineering/wizard/SKILL.md",
+      "lines": 45,
+      "bytes": 4123,
+      "sha256": "bdf31d48211ea559878f95a4f344aeabf8d85897488ba564382bab0b000daac1",
+      "supportFiles": [
+        "agents/openai.yaml",
+        "template.sh"
+      ],
+      "decision": "reference-only",
+      "risk": "high",
+      "signals": [
+        "generates-bash",
+        "opens-browsers",
+        "captures-secrets",
+        "writes-env",
+        "writes-github-secrets"
+      ],
+      "rationale": "产出会捕获秘密、写 .env/GitHub secrets 并开浏览器的 Bash 向导；本次环境不验证真实凭据或外部效果。没有安全端到端证据前只参考模板，不自动适配。",
+      "supportInventory": [
+        {
+          "path": "agents/openai.yaml",
+          "bytes": 96,
+          "lines": 4,
+          "sha256": "98f44d682d58e262f160dc59a8befc365e0aa65820dd0261864af26aa8e59d83",
+          "kind": "agent-manifest"
+        },
+        {
+          "path": "template.sh",
+          "bytes": 10144,
+          "lines": 236,
+          "sha256": "50acbae873cab02ded55e61be817275b83fad4e7f562b2aea49719fe2920dd64",
+          "kind": "shell-template"
+        }
+      ],
+      "staticScan": {
+        "externalUrls": [
+          "https://dashboard.stripe.com/test/apikeys"
+        ],
+        "shellFences": 0,
+        "hasLocalExecutable": true
+      }
+    },
+    {
+      "id": "in-progress/claude-handoff",
+      "name": "claude-handoff",
+      "bucket": "in-progress",
+      "promoted": false,
+      "invocation": "user-only",
+      "path": "upstream/mattpocock/skills/in-progress/claude-handoff/SKILL.md",
+      "lines": 19,
+      "bytes": 1424,
+      "sha256": "79357a18425d66d4c24048bedf83dceb79d3bba356f38014950f764a7fab4026",
+      "supportFiles": [
+        "agents/openai.yaml"
+      ],
+      "decision": "reference-only",
+      "risk": "medium",
+      "signals": [
+        "beta-in-progress",
+        "fresh-background-agent",
+        "overlaps-handoff"
+      ],
+      "rationale": "beta-in-progress; depends on spawning a fresh background agent for immediate pickup; overlapping handoff already candidate",
+      "supportInventory": [
+        {
+          "path": "agents/openai.yaml",
+          "bytes": 141,
+          "lines": 6,
+          "sha256": "2308a672978864633286fb9f0792b08657e501426b3f7883fc418d5d2eac5eb0",
+          "kind": "agent-manifest"
+        }
+      ],
+      "staticScan": {
+        "externalUrls": [],
+        "shellFences": 0,
+        "hasLocalExecutable": false
+      }
+    },
+    {
+      "id": "in-progress/ea",
+      "name": "ea",
+      "bucket": "in-progress",
+      "promoted": false,
+      "invocation": "user-only",
+      "path": "upstream/mattpocock/skills/in-progress/ea/SKILL.md",
+      "lines": 56,
+      "bytes": 4534,
+      "sha256": "ea85dd879e71c3f782b882d9819902e5c5480fa35c0b9dc36fe69953c6c6da33",
+      "supportFiles": [
+        "agents/openai.yaml"
+      ],
+      "decision": "reference-only",
+      "risk": "high",
+      "signals": [
+        "beta-in-progress",
+        "persistent-memory-and-jobs",
+        "subagent-routing"
+      ],
+      "rationale": "beta-in-progress; long-lived delegated assistant with wiki memory, recurring jobs and sibling skill routes; no default install",
+      "supportInventory": [
+        {
+          "path": "agents/openai.yaml",
+          "bytes": 204,
+          "lines": 6,
+          "sha256": "47f4cfe0a27c6f0429462e2062111e1fec95a220e658b1a559bec70afeaf1ad1",
+          "kind": "agent-manifest"
+        }
+      ],
+      "staticScan": {
+        "externalUrls": [],
+        "shellFences": 0,
+        "hasLocalExecutable": false
+      }
+    },
+    {
+      "id": "in-progress/loop-me",
+      "name": "loop-me",
+      "bucket": "in-progress",
+      "promoted": false,
+      "invocation": "user-only",
+      "path": "upstream/mattpocock/skills/in-progress/loop-me/SKILL.md",
+      "lines": 33,
+      "bytes": 2522,
+      "sha256": "e44d1cc3e760fb86ac42964c2a5f1fcac511715db50fb375f3f7be814de1eaa7",
+      "supportFiles": [
+        "agents/openai.yaml"
+      ],
+      "decision": "reference-only",
+      "risk": "low",
+      "signals": [
+        "beta-in-progress",
+        "grilling-workflow"
+      ],
+      "rationale": "beta-in-progress; user-only stateful grilling for workflow specs; not part of promoted plugin",
+      "supportInventory": [
+        {
+          "path": "agents/openai.yaml",
+          "bytes": 140,
+          "lines": 6,
+          "sha256": "b66fa10079957051be6a812f45e55b67ac394b71d5ba88349962b4c9205802c3",
+          "kind": "agent-manifest"
+        }
+      ],
+      "staticScan": {
+        "externalUrls": [],
+        "shellFences": 0,
+        "hasLocalExecutable": false
+      }
+    },
+    {
+      "id": "in-progress/perfect-docs",
+      "name": "perfect-docs",
+      "bucket": "in-progress",
+      "promoted": false,
+      "invocation": "model-invocable",
+      "path": "upstream/mattpocock/skills/in-progress/perfect-docs/SKILL.md",
+      "lines": 67,
+      "bytes": 4892,
+      "sha256": "77d954d095ec75db277ed4e5e90e619ec5951c4be85ab2acb063dc0406a8f2e2",
+      "supportFiles": [
+        "agents/openai.yaml",
+        "examples.md",
+        "guides.md",
+        "learn.md",
+        "links.md",
+        "reference.md",
+        "style.md"
+      ],
+      "decision": "reference-only",
+      "risk": "medium",
+      "signals": [
+        "beta-in-progress",
+        "specialized-docs-workflow",
+        "support-references"
+      ],
+      "rationale": "beta-in-progress; specialized documentation-site model with six format/reference files; excluded from promoted plugin",
+      "supportInventory": [
+        {
+          "path": "agents/openai.yaml",
+          "bytes": 98,
+          "lines": 4,
+          "sha256": "74ca8cbf9638d07d8b88be028fb5e9435695402f24f6322d58a6fb3e7cb46221",
+          "kind": "agent-manifest"
+        },
+        {
+          "path": "examples.md",
+          "bytes": 1034,
+          "lines": 21,
+          "sha256": "97da1794bd3fec31850570c818d5500849f2597ca2ca1aa61d811176b09d2e68",
+          "kind": "markdown-reference"
+        },
+        {
+          "path": "guides.md",
+          "bytes": 952,
+          "lines": 19,
+          "sha256": "e54d633cd0ff3121b221390e6000cd77f1d80eb315756a9c090cb55189ccc58c",
+          "kind": "markdown-reference"
+        },
+        {
+          "path": "learn.md",
+          "bytes": 2505,
+          "lines": 36,
+          "sha256": "608a30158ee2fc69342f02939f277eec9cce53f6e4faf9e1dc72e06be76050c7",
+          "kind": "markdown-reference"
+        },
+        {
+          "path": "links.md",
+          "bytes": 1289,
+          "lines": 28,
+          "sha256": "8832881e1bb4819351c9da37ba530c68a9b9f83649b5982cc1ac664a0bd6ea5f",
+          "kind": "markdown-reference"
+        },
+        {
+          "path": "reference.md",
+          "bytes": 1442,
+          "lines": 25,
+          "sha256": "4b9521bc1ba3d82b004b6949eb1d95ce889c3044a50a8e8b74f93db2efae20ee",
+          "kind": "markdown-reference"
+        },
+        {
+          "path": "style.md",
+          "bytes": 973,
+          "lines": 15,
+          "sha256": "097f7f6b31f9593465f97ee313f9e602846a2e76f35db790b981c4d117fae472",
+          "kind": "markdown-reference"
+        }
+      ],
+      "staticScan": {
+        "externalUrls": [],
+        "shellFences": 0,
+        "hasLocalExecutable": false
+      }
+    },
+    {
+      "id": "in-progress/setup-ts-deep-modules",
+      "name": "setup-ts-deep-modules",
+      "bucket": "in-progress",
+      "promoted": false,
+      "invocation": "user-only",
+      "path": "upstream/mattpocock/skills/in-progress/setup-ts-deep-modules/SKILL.md",
+      "lines": 103,
+      "bytes": 7699,
+      "sha256": "c7356ee122a8a60d9f95d08d4a73b1156387699f91147a16e21c45e55af65a29",
+      "supportFiles": [
+        "agents/openai.yaml",
+        "dependency-cruiser.config.cjs"
+      ],
+      "decision": "reference-only",
+      "risk": "high",
+      "signals": [
+        "beta-in-progress",
+        "mutates-project-config",
+        "package-installs"
+      ],
+      "rationale": "beta-in-progress; mutates TypeScript repo, package manager and dependency-cruiser config plus npm/pnpm install checks; high side-effect not default",
+      "supportInventory": [
+        {
+          "path": "agents/openai.yaml",
+          "bytes": 149,
+          "lines": 6,
+          "sha256": "159f680217d50747702620c05fd65734a152185b3219a8ca5ee4630878a354fa",
+          "kind": "agent-manifest"
+        },
+        {
+          "path": "dependency-cruiser.config.cjs",
+          "bytes": 3792,
+          "lines": 97,
+          "sha256": "25bed905b9261590226d572fd9630877f23c9a63d53be9c61ec74cf6103e9858",
+          "kind": "config-template"
+        }
+      ],
+      "staticScan": {
+        "externalUrls": [
+          "https://github.com/sverweij/dependency-cruiser"
+        ],
+        "shellFences": 0,
+        "hasLocalExecutable": true
+      }
+    },
+    {
+      "id": "in-progress/software-factory",
+      "name": "software-factory",
+      "bucket": "in-progress",
+      "promoted": false,
+      "invocation": "user-only",
+      "path": "upstream/mattpocock/skills/in-progress/software-factory/SKILL.md",
+      "lines": 99,
+      "bytes": 6110,
+      "sha256": "567326e926d5bab0548aad11effaa6aef3d4dfa1ed385af22413628f49a48285",
+      "supportFiles": [
+        "EXAMPLE-TASKS.md",
+        "GIT-HOSTS.md",
+        "OBSERVABILITY-PLATFORMS.md",
+        "RUNNERS.md",
+        "TICKET-TRACKERS.md"
+      ],
+      "decision": "reference-only",
+      "risk": "low",
+      "signals": [
+        "beta-in-progress",
+        "conceptual-vocabulary"
+      ],
+      "rationale": "beta-in-progress; conceptual vocabulary for tickets, runners, remote infra and agents; not a shipped promoted workflow",
+      "supportInventory": [
+        {
+          "path": "EXAMPLE-TASKS.md",
+          "bytes": 3844,
+          "lines": 81,
+          "sha256": "31c73748cd47b040fb11737f47634bba63b32cc6680000a9b22b6bc898155e49",
+          "kind": "markdown-reference"
+        },
+        {
+          "path": "GIT-HOSTS.md",
+          "bytes": 7706,
+          "lines": 85,
+          "sha256": "f6b453cd0b1601c329dcfbffcb4added077683a4b777c819530ff0a940b1147f",
+          "kind": "markdown-reference"
+        },
+        {
+          "path": "OBSERVABILITY-PLATFORMS.md",
+          "bytes": 7849,
+          "lines": 76,
+          "sha256": "c3bd68e1bd105ccdda407a7aa909807131a20117bbf510d1ad0cfefffa25cb4c",
+          "kind": "markdown-reference"
+        },
+        {
+          "path": "RUNNERS.md",
+          "bytes": 8738,
+          "lines": 95,
+          "sha256": "85aacfb9acac67948c1659562d60b52c2a13936faddd24de26c9094b35ff70e7",
+          "kind": "markdown-reference"
+        },
+        {
+          "path": "TICKET-TRACKERS.md",
+          "bytes": 8465,
+          "lines": 86,
+          "sha256": "4b68a198d6c1a6d47f9ad7eb1f02cc3e60778a2b1610f8b2ac23f72230d575b2",
+          "kind": "markdown-reference"
+        }
+      ],
+      "staticScan": {
+        "externalUrls": [
+          "https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api",
+          "https://about.gitlab.com/pricing/",
+          "https://support.atlassian.com/bitbucket-cloud/docs/api-request-limits/",
+          "https://learn.microsoft.com/en-us/azure/devops/integrate/concepts/rate-limits",
+          "https://aws.amazon.com/blogs/devops/aws-codecommit-returns-to-general-availability/",
+          "https://forgejo.org/2026-10-release-v17-0/",
+          "https://about.gitea.com/",
+          "https://about.gitlab.com/install/",
+          "https://docs.github.com/en/enterprise-server@latest",
+          "https://www.gerritcodereview.com/",
+          "https://blog.tangled.org/ci/",
+          "https://cursor.com/origin",
+          "https://about.gitlab.com/blog/gitlab-next-gen-scm/",
+          "https://www.cloudflare.com/product/artifacts/",
+          "https://code.storage/docs",
+          "https://code.claude.com/docs/en/agent-sdk/observability",
+          "https://code.claude.com/docs/en/monitoring-usage",
+          "https://developers.openai.com/codex/config-advanced",
+          "https://platform.claude.com/docs/en/manage-claude/opentelemetry/api",
+          "https://opentelemetry.io/docs/specs/semconv/gen-ai/gen-ai-agent-spans",
+          "https://docs.github.com/en/organizations/managing-organization-settings/configuring-the-retention-period-for-github-actions-artifacts-and-logs-in-your-organization",
+          "https://e2b.dev/docs",
+          "https://www.daytona.io/docs/en/observability/otel-collection/",
+          "https://openai.github.io/openai-agents-python/tracing/",
+          "https://langfuse.com/pricing",
+          "https://phoenix.arize.com",
+          "https://www.langchain.com/pricing-langsmith",
+          "https://www.braintrust.dev/pricing",
+          "https://www.datadoghq.com/product/llm-observability/",
+          "https://grafana.com/pricing/",
+          "https://www.honeycomb.io/pricing",
+          "https://signoz.io/pricing/",
+          "https://docs.litellm.ai/docs/proxy/logging",
+          "https://portkey.ai/pricing",
+          "https://docs.github.com/en/actions/reference/limits",
+          "https://docs.github.com/en/billing/reference/actions-runner-pricing",
+          "https://code.claude.com/docs/en/github-actions",
+          "https://docs.gitlab.com/ci/runners/hosted_runners/linux/",
+          "https://docs.github.com/en/actions/concepts/runners/actions-runner-controller",
+          "https://e2b.dev/pricing",
+          "https://www.daytona.io/pricing",
+          "https://modal.com/docs/guide/sandboxes",
+          "https://vercel.com/docs/vercel-sandbox/pricing",
+          "https://code.claude.com/docs/en/claude-code-on-the-web",
+          "https://code.claude.com/docs/en/routines",
+          "https://platform.claude.com/docs/en/managed-agents/overview",
+          "https://developers.openai.com/codex/cloud",
+          "https://docs.github.com/en/copilot/concepts/agents/coding-agent/about-coding-agent",
+          "https://code.claude.com/docs/en/self-hosted-environments",
+          "https://cursor.com/docs/cloud-agent/self-hosted-pool",
+          "https://docs.github.com/en/copilot/how-tos/use-copilot-agents/coding-agent/customize-the-agent-environment",
+          "https://docs.fly.io/machines/overview",
+          "https://docs.fly.io/about/pricing",
+          "https://www.hetzner.com/cloud/",
+          "https://kubernetes.io/docs/concepts/workloads/controllers/job/",
+          "https://docs.github.com/en/copilot/concepts/agents/about-third-party-agents",
+          "https://about.gitlab.com/blog/how-to-use-a-work-item-created-trigger/",
+          "https://linear.app/developers/agents",
+          "https://support.atlassian.com/jira-software-cloud/docs/collaborate-on-work-items-with-ai-agents/",
+          "https://www.shortcut.com/help/integrations/using-ai-agents",
+          "https://www.jetbrains.com/youtrack/",
+          "https://developers.plane.so/dev-tools/agents/overview",
+          "https://github.com/hcengineering/huly-selfhost",
+          "https://www.openproject.org/",
+          "https://www.notion.com/help/custom-agents",
+          "https://asana.com/product/ai/ai-teammates",
+          "https://clickup.com/brain/cloud-agents",
+          "https://developer.atlassian.com/cloud/trello/guides/rest-api/webhooks/",
+          "https://github.com/steveyegge/beads",
+          "https://github.com/MrLesk/Backlog.md",
+          "https://airtable.com/developers/web/api/webhooks-overview"
+        ],
+        "shellFences": 0,
+        "hasLocalExecutable": false
+      }
+    },
+    {
+      "id": "in-progress/writing-beats",
+      "name": "writing-beats",
+      "bucket": "in-progress",
+      "promoted": false,
+      "invocation": "user-only",
+      "path": "upstream/mattpocock/skills/in-progress/writing-beats/SKILL.md",
+      "lines": 68,
+      "bytes": 4855,
+      "sha256": "a96abafa2372eede8267d770138b322d6125da8adaa7ccf0a5e08e4ee13ee71e",
+      "supportFiles": [
+        "agents/openai.yaml"
+      ],
+      "decision": "reference-only",
+      "risk": "low",
+      "signals": [
+        "beta-in-progress",
+        "article-file-edits"
+      ],
+      "rationale": "beta-in-progress; exploratory article-writing flow with file edits; not promoted",
+      "supportInventory": [
+        {
+          "path": "agents/openai.yaml",
+          "bytes": 142,
+          "lines": 6,
+          "sha256": "ddaef01da61d8e3c5f482c4403033c20cf5823f08a1dbf1d4c871670831d01e2",
+          "kind": "agent-manifest"
+        }
+      ],
+      "staticScan": {
+        "externalUrls": [],
+        "shellFences": 0,
+        "hasLocalExecutable": false
+      }
+    },
+    {
+      "id": "in-progress/writing-fragments",
+      "name": "writing-fragments",
+      "bucket": "in-progress",
+      "promoted": false,
+      "invocation": "user-only",
+      "path": "upstream/mattpocock/skills/in-progress/writing-fragments/SKILL.md",
+      "lines": 80,
+      "bytes": 3558,
+      "sha256": "298b0edd23df229183630de592ed8aa4289233560f2040691f6eb77caeaad4ea",
+      "supportFiles": [
+        "agents/openai.yaml"
+      ],
+      "decision": "reference-only",
+      "risk": "low",
+      "signals": [
+        "beta-in-progress",
+        "article-file-edits"
+      ],
+      "rationale": "beta-in-progress; raw fragment-writing flow with file edits; not promoted",
+      "supportInventory": [
+        {
+          "path": "agents/openai.yaml",
+          "bytes": 140,
+          "lines": 6,
+          "sha256": "81167f25ee8ea1bb4b4958f12b6702ea972ad31b05e03ec91e39fa4bae0c2641",
+          "kind": "agent-manifest"
+        }
+      ],
+      "staticScan": {
+        "externalUrls": [],
+        "shellFences": 0,
+        "hasLocalExecutable": false
+      }
+    },
+    {
+      "id": "in-progress/writing-shape",
+      "name": "writing-shape",
+      "bucket": "in-progress",
+      "promoted": false,
+      "invocation": "user-only",
+      "path": "upstream/mattpocock/skills/in-progress/writing-shape/SKILL.md",
+      "lines": 80,
+      "bytes": 5922,
+      "sha256": "f5e6c57bdd85178ace4a260c92f46da6b64ddee18215b461d875739c68976f72",
+      "supportFiles": [
+        "agents/openai.yaml"
+      ],
+      "decision": "reference-only",
+      "risk": "low",
+      "signals": [
+        "beta-in-progress",
+        "article-file-edits"
+      ],
+      "rationale": "beta-in-progress; paragraph shaping flow reading and writing article files; not promoted",
+      "supportInventory": [
+        {
+          "path": "agents/openai.yaml",
+          "bytes": 144,
+          "lines": 6,
+          "sha256": "56de45430e23104ff178415f5ecf7821d51a9cfabd8814b1607ebf39da2ef5cd",
+          "kind": "agent-manifest"
+        }
+      ],
+      "staticScan": {
+        "externalUrls": [],
+        "shellFences": 0,
+        "hasLocalExecutable": false
+      }
+    },
+    {
+      "id": "misc/git-guardrails-claude-code",
+      "name": "git-guardrails-claude-code",
+      "bucket": "misc",
+      "promoted": false,
+      "invocation": "model-invocable",
+      "path": "upstream/mattpocock/skills/misc/git-guardrails-claude-code/SKILL.md",
+      "lines": 96,
+      "bytes": 2313,
+      "sha256": "69b291d655626a01602b998a1836fcb93c058ede68dfafddfd71e87f17074764",
+      "supportFiles": [
+        "agents/openai.yaml",
+        "scripts/block-dangerous-git.sh"
+      ],
+      "decision": "rejected",
+      "risk": "high",
+      "signals": [
+        "claude-code-pretooluse-hook",
+        "shell-script",
+        "git-command-restriction"
+      ],
+      "rationale": "Claude Code PreToolUse hook plus shell script is not a DSH skill hook; do not claim native guardrail or install hook",
+      "supportInventory": [
+        {
+          "path": "agents/openai.yaml",
+          "bytes": 112,
+          "lines": 4,
+          "sha256": "d53cd783fc0ac208dec9a4c267989284384785aab6422dccdaed42f9e40243ec",
+          "kind": "agent-manifest"
+        },
+        {
+          "path": "scripts/block-dangerous-git.sh",
+          "bytes": 507,
+          "lines": 26,
+          "sha256": "234922b83c0a1737ee7300806c21ac0f389b07aaeb65c2d71ccedafbc5e1ea4b",
+          "kind": "shell-template"
+        }
+      ],
+      "staticScan": {
+        "externalUrls": [],
+        "shellFences": 1,
+        "hasLocalExecutable": true
+      }
+    },
+    {
+      "id": "misc/migrate-to-shoehorn",
+      "name": "migrate-to-shoehorn",
+      "bucket": "misc",
+      "promoted": false,
+      "invocation": "model-invocable",
+      "path": "upstream/mattpocock/skills/misc/migrate-to-shoehorn/SKILL.md",
+      "lines": 119,
+      "bytes": 2795,
+      "sha256": "de4da4c11d924fac79c924b2ee3d2db4a5cb98386eb490a599119463d036ae72",
+      "supportFiles": [
+        "agents/openai.yaml"
+      ],
+      "decision": "reference-only",
+      "risk": "medium",
+      "signals": [
+        "ecosystem-specific",
+        "package-install"
+      ],
+      "rationale": "ecosystem-specific migration requiring npm install of @total-typescript/shoehorn; outside default DSH scope",
+      "supportInventory": [
+        {
+          "path": "agents/openai.yaml",
+          "bytes": 110,
+          "lines": 4,
+          "sha256": "395c2db852e66a199f1cd07f7ed92d66cb6f0787460c5475926f1a5e778b699d",
+          "kind": "agent-manifest"
+        }
+      ],
+      "staticScan": {
+        "externalUrls": [],
+        "shellFences": 1,
+        "hasLocalExecutable": false
+      }
+    },
+    {
+      "id": "misc/scaffold-exercises",
+      "name": "scaffold-exercises",
+      "bucket": "misc",
+      "promoted": false,
+      "invocation": "model-invocable",
+      "path": "upstream/mattpocock/skills/misc/scaffold-exercises/SKILL.md",
+      "lines": 107,
+      "bytes": 3589,
+      "sha256": "75f5c9d771606fb9762f16522efc954df11c324f87148d8ff069bce166257de9",
+      "supportFiles": [
+        "agents/openai.yaml"
+      ],
+      "decision": "reference-only",
+      "risk": "medium",
+      "signals": [
+        "author-specific-layout",
+        "external-cli-convention"
+      ],
+      "rationale": "author-specific course layout and pnpm ai-hero-cli lint convention; not generic DSH capability",
+      "supportInventory": [
+        {
+          "path": "agents/openai.yaml",
+          "bytes": 108,
+          "lines": 4,
+          "sha256": "525b33913340bea7947ad2de17f2a7c5fb94be543345fe80ae753b9a44ba601d",
+          "kind": "agent-manifest"
+        }
+      ],
+      "staticScan": {
+        "externalUrls": [],
+        "shellFences": 1,
+        "hasLocalExecutable": false
+      }
+    },
+    {
+      "id": "productivity/grill-me",
+      "name": "grill-me",
+      "bucket": "productivity",
+      "promoted": true,
+      "invocation": "user-only",
+      "path": "upstream/mattpocock/skills/productivity/grill-me/SKILL.md",
+      "lines": 8,
+      "bytes": 157,
+      "sha256": "caaf8b8de1684f96e26b28f3c29189db5c89cce4b73e1c93d86164f66ef88637",
+      "supportFiles": [
+        "agents/openai.yaml"
+      ],
+      "decision": "accept-for-adaptation",
+      "risk": "low",
+      "signals": [
+        "skill-invocation:grilling",
+        "user-only"
+      ],
+      "rationale": "仅一行委托给 grilling 的访谈入口；适配点主要是 DSH 的 skill 工具名称及用户发起语义，必须保留 user-only 可见性证据。",
+      "supportInventory": [
+        {
+          "path": "agents/openai.yaml",
+          "bytes": 137,
+          "lines": 6,
+          "sha256": "c061e39c3e0f9d865fb1b97556d485704af2a8a58f4b8221a8917a5c2074a32b",
+          "kind": "agent-manifest"
+        }
+      ],
+      "staticScan": {
+        "externalUrls": [],
+        "shellFences": 0,
+        "hasLocalExecutable": false
+      }
+    },
+    {
+      "id": "productivity/grilling",
+      "name": "grilling",
+      "bucket": "productivity",
+      "promoted": true,
+      "invocation": "model-invocable",
+      "path": "upstream/mattpocock/skills/productivity/grilling/SKILL.md",
+      "lines": 31,
+      "bytes": 1921,
+      "sha256": "f0596f6b01bf15857a2f237f1243cb70e38663d6bf44f13955c83fb0263ca5bb",
+      "supportFiles": [
+        "agents/openai.yaml"
+      ],
+      "decision": "existing-baseline",
+      "risk": "incumbent",
+      "signals": [
+        "already-present-in-dbstack",
+        "m3-diff-pending"
+      ],
+      "rationale": "DBStack 已带同名 Matt Pocock 来源副本；本矩阵只登记现状，漂移/支持文件及更新的处置留给 M3，不能算本轮新增适配或 verified。",
+      "supportInventory": [
+        {
+          "path": "agents/openai.yaml",
+          "bytes": 113,
+          "lines": 4,
+          "sha256": "1411d7df7d99b7e621a1ff8283c8133cc2464be63d064e52d8ce169c6800ee9b",
+          "kind": "agent-manifest"
+        }
+      ],
+      "staticScan": {
+        "externalUrls": [],
+        "shellFences": 0,
+        "hasLocalExecutable": false
+      }
+    },
+    {
+      "id": "productivity/handoff",
+      "name": "handoff",
+      "bucket": "productivity",
+      "promoted": true,
+      "invocation": "user-only",
+      "path": "upstream/mattpocock/skills/productivity/handoff/SKILL.md",
+      "lines": 19,
+      "bytes": 1136,
+      "sha256": "b6976f8159ee2d55c4810f955bbf6e16183c80ffcaff6f9627c0d7b6fa96fb05",
+      "supportFiles": [
+        "agents/openai.yaml"
+      ],
+      "decision": "accept-for-adaptation",
+      "risk": "low",
+      "signals": [
+        "writes-os-temp-file",
+        "redact-sensitive-data",
+        "references-skills"
+      ],
+      "rationale": "只写临时目录交接文档，不提交仓库；需验证 Windows 临时路径、敏感信息脱敏 instruction 和 skill 引用，不能声称运行时自动保证脱敏。",
+      "supportInventory": [
+        {
+          "path": "agents/openai.yaml",
+          "bytes": 141,
+          "lines": 6,
+          "sha256": "5c479fd562c691851690e8b18c8501045bef0943c10743d636b2fae26add1d28",
+          "kind": "agent-manifest"
+        }
+      ],
+      "staticScan": {
+        "externalUrls": [],
+        "shellFences": 0,
+        "hasLocalExecutable": false
+      }
+    },
+    {
+      "id": "productivity/teach",
+      "name": "teach",
+      "bucket": "productivity",
+      "promoted": true,
+      "invocation": "user-only",
+      "path": "upstream/mattpocock/skills/productivity/teach/SKILL.md",
+      "lines": 143,
+      "bytes": 9779,
+      "sha256": "daddaa2b6bfad40135e2b422be1b9a6e8b240552d39177264c56ead9b3284add",
+      "supportFiles": [
+        "LEARNING-RECORD-FORMAT.md",
+        "MISSION-FORMAT.md",
+        "RESOURCES-FORMAT.md",
+        "agents/openai.yaml"
+      ],
+      "decision": "accept-for-adaptation",
+      "risk": "medium",
+      "signals": [
+        "stateful-workspace-files",
+        "html-reference-materials",
+        "near-name:pstack-teach",
+        "user-only"
+      ],
+      "rationale": "读写当前教学目录里的任务/资源/学习记录和 HTML 参考，是用户发起的多会话状态流程；与现有 pstack-teach 存在语义近撞名，必须触发共存评审和命名决策后才安装。",
+      "supportInventory": [
+        {
+          "path": "LEARNING-RECORD-FORMAT.md",
+          "bytes": 2653,
+          "lines": 46,
+          "sha256": "30873a44cb8cb5475617b166b0c9dbdc0bdb146289c6f273d9b3338ed5bacddf",
+          "kind": "markdown-reference"
+        },
+        {
+          "path": "MISSION-FORMAT.md",
+          "bytes": 1540,
+          "lines": 32,
+          "sha256": "8cacbb3c0644d3ae0ea4965564797099401a6930a23f7cf462918576587f2418",
+          "kind": "markdown-reference"
+        },
+        {
+          "path": "RESOURCES-FORMAT.md",
+          "bytes": 1924,
+          "lines": 33,
+          "sha256": "e9cacf34026e11a8d1c8f9de88abe5bcbf654f4ebdb25cae8c0de0d5f48f44ec",
+          "kind": "markdown-reference"
+        },
+        {
+          "path": "agents/openai.yaml",
+          "bytes": 139,
+          "lines": 6,
+          "sha256": "5856f3ae8aec742f1499c640aecdd5f1d6af5fa210a7c6ec794de8263a6f733f",
+          "kind": "agent-manifest"
+        }
+      ],
+      "staticScan": {
+        "externalUrls": [
+          "https://example.com",
+          "https://reddit.com/r/weightroom"
+        ],
+        "shellFences": 0,
+        "hasLocalExecutable": false
+      }
+    },
+    {
+      "id": "productivity/to-questionnaire",
+      "name": "to-questionnaire",
+      "bucket": "productivity",
+      "promoted": true,
+      "invocation": "user-only",
+      "path": "upstream/mattpocock/skills/productivity/to-questionnaire/SKILL.md",
+      "lines": 55,
+      "bytes": 2904,
+      "sha256": "b5eb929842ee0e93d867c5e906d183d350f2f2d149eaeaa86967d94d8eda1d3b",
+      "supportFiles": [
+        "agents/openai.yaml"
+      ],
+      "decision": "accept-for-adaptation",
+      "risk": "low",
+      "signals": [
+        "interactive-interview",
+        "writes-markdown-workspace"
+      ],
+      "rationale": "只起草问卷 Markdown，先问收件对象与所需信息。DSH 可直接提问和写文件；需验证交互入口及文件名/路径约束，不默认外发问卷。",
+      "supportInventory": [
+        {
+          "path": "agents/openai.yaml",
+          "bytes": 166,
+          "lines": 6,
+          "sha256": "9e8a06c38c8842eea8d4922cb9d1ead8e3ace647bab259b943c994a1b4742bc2",
+          "kind": "agent-manifest"
+        }
+      ],
+      "staticScan": {
+        "externalUrls": [],
+        "shellFences": 0,
+        "hasLocalExecutable": false
+      }
+    },
+    {
+      "id": "productivity/wait-what",
+      "name": "wait-what",
+      "bucket": "productivity",
+      "promoted": true,
+      "invocation": "user-only",
+      "path": "upstream/mattpocock/skills/productivity/wait-what/SKILL.md",
+      "lines": 8,
+      "bytes": 396,
+      "sha256": "d961bb37defd975c539427edb8f450cdbccdcdd552e213c1ece46676a7970905",
+      "supportFiles": [
+        "agents/openai.yaml"
+      ],
+      "decision": "accept-for-adaptation",
+      "risk": "low",
+      "signals": [
+        "no-scripts",
+        "optional-glossary-read",
+        "user-only"
+      ],
+      "rationale": "仅要求用可理解的术语重述，可选参考 GLOSSARY.md，无脚本或外部写入。可做最小文本适配作为 DSH 入口试点，但不得宣称已验证理解质量提升。",
+      "supportInventory": [
+        {
+          "path": "agents/openai.yaml",
+          "bytes": 158,
+          "lines": 6,
+          "sha256": "b41faadf741d51e4ea184148b2d1854d93f947aaf754c7844f70a00f04194999",
+          "kind": "agent-manifest"
+        }
+      ],
+      "staticScan": {
+        "externalUrls": [],
+        "shellFences": 0,
+        "hasLocalExecutable": false
+      }
+    },
+    {
+      "id": "productivity/writing-for-agents",
+      "name": "writing-for-agents",
+      "bucket": "productivity",
+      "promoted": true,
+      "invocation": "model-invocable",
+      "path": "upstream/mattpocock/skills/productivity/writing-for-agents/SKILL.md",
+      "lines": 82,
+      "bytes": 10886,
+      "sha256": "551adca942227b44192edba88acd4e8db911f0121ce58ad16944ccf6a896a74a",
+      "supportFiles": [
+        "SKILL-MECHANICS.md",
+        "agents/openai.yaml"
+      ],
+      "decision": "accept-for-adaptation",
+      "risk": "medium",
+      "signals": [
+        "guidance-for-skills-and-agent-docs",
+        "subagent-reference",
+        "long-support-file"
+      ],
+      "rationale": "是写技能、AGENTS.md 等给 agent 文档的风格指导，不是代码运行器；需检查与 DSH 工具/用户级 AGENTS 约定冲突的措辞和 support 相对引用。",
+      "supportInventory": [
+        {
+          "path": "SKILL-MECHANICS.md",
+          "bytes": 2629,
+          "lines": 23,
+          "sha256": "c768e6307c7c10728c401c213f2c4ba71c542127eeb7ad2956aabd15a0fa0059",
+          "kind": "markdown-reference"
+        },
+        {
+          "path": "agents/openai.yaml",
+          "bytes": 102,
+          "lines": 4,
+          "sha256": "eacb24b2a618cfb81dacb0416f4fdd75ddf3a8060f8ddb99aae1b1e301907e4b",
+          "kind": "agent-manifest"
+        }
+      ],
+      "staticScan": {
+        "externalUrls": [],
+        "shellFences": 0,
+        "hasLocalExecutable": false
+      }
+    }
+  ],
+  "hashDefinition": "sha256 over UTF-8 SKILL.md bytes with CRLF normalized to LF; raw upstream remains immutable."
+}

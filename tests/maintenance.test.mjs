@@ -54,8 +54,8 @@ test('upstream maintenance check rejects malformed input and reports query error
 test('v1.0 reconciliation gives every pinned-upstream item a final evidence-backed disposition', async () => {
   const manifest = await readJson('stack.json');
   const coverage = await readJson('coverage.json');
-  assert.equal(manifest.version, '1.8.0');
-  assert.equal(manifest.skills.length, 83);
+  assert.equal(manifest.version, '1.9.0');
+  assert.equal(manifest.skills.length, 84);
   assert.equal(coverage.items.length, 73);
   const byStatus = {}; for (const item of coverage.items) (byStatus[item.status] ||= []).push(item);
   assert.equal(byStatus.verified.length, 61);
@@ -88,7 +88,7 @@ test('v1.0 reconciliation gives every pinned-upstream item a final evidence-back
     }
   }
   const rec = coverage.reconciliation;
-  assert.equal(rec.release, 'v1.8.0');
+  assert.equal(rec.release, 'v1.9.0');
   assert.equal(rec.lockedVersion, '0.15.51');
   assert.equal(rec.lockedCommit, '3f7f415a493a0d5d42c8a178469f0146e8e7f6a1');
   assert.deepEqual(rec.counts, { verified: 61, partiallyAdapted: 2, referenceOnly: 5, explicitlyExcluded: 5, unreconciled: 0 });

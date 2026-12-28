@@ -1,0 +1,593 @@
+{
+  "schemaVersion": 1,
+  "artifact": "mattpocock-incumbent-baseline-review",
+  "pinnedUpstreamCommit": "a4351dd7ce7ab86cc94a183efb05abaccbae2470",
+  "reviewedAt": "2026-12-28T03:35:55.859Z",
+  "scope": "M3 incumbent review only. No incumbent skill or LICENSE was edited. Historical comparisons used a disposable upstream git clone; the artifact records object hashes, and current-pin checks do not depend on that clone. This is not a claim that either pinned or incumbent prompt behavior is superior, nor that a refreshed skill has been verified.",
+  "comparison": {
+    "normalization": "CRLF normalized to LF for text comparison; raw equality separately recorded",
+    "sha256": "local and upstream content hashes are retained per compared file via Git blob SHA-1; normalized body SHA-256 remains in audit/mattpocock-skills.json",
+    "historyProbe": "git log --all --find-object=<local blob> plus parent tree object equality in a full upstream clone at a4351dd7ce7ab86cc94a183efb05abaccbae2470",
+    "historyProbeConclusion": "All 10 drifted shared files match the parent Git blob of an upstream transition commit; no bespoke local wording was found in shared files. This is provenance evidence, not a normative endorsement of the older content.",
+    "historicalCloneRemoved": true
+  },
+  "summary": {
+    "incumbents": 8,
+    "sharedFilesCompared": 28,
+    "driftedSharedFiles": 10,
+    "identicalSharedFiles": 18,
+    "localOnlyLicenses": 8,
+    "localSkillsRetained": 8,
+    "localPlusUpstreamBodyEdits": 0,
+    "missingUpstreamSupportFiles": 0,
+    "skillsIdentical": 3,
+    "skillsWithDrift": 5,
+    "refreshRecommendationSeparateUpgrade": 5
+  },
+  "entries": [
+    {
+      "name": "code-review",
+      "dbstackPath": "skills/code-review",
+      "upstreamPath": "upstream/mattpocock/skills/engineering/code-review",
+      "decision": "retain-local-defer-upstream-refresh",
+      "sourceAssessment": "older-upstream-revision-mirrored-locally",
+      "refreshRecommendation": "separate-reviewed-upgrade-candidate",
+      "rationale": "本地正文与固定上游的历史父对象一致，属于较旧的上游副本而非自写 DSH 差异。上游后来把未跟踪文件纳入 review，并移除了子代理报告的固定字数上限、改了命令措辞；会影响范围与成本，故本轮保留旧契约，列为单独刷新候选。",
+      "sharedFiles": [
+        {
+          "file": "SKILL.md",
+          "localPath": "skills/code-review/SKILL.md",
+          "upstreamPath": "upstream/mattpocock/skills/engineering/code-review/SKILL.md",
+          "localBytes": 6721,
+          "upstreamBytes": 6672,
+          "rawEqual": false,
+          "normalizedEqual": false,
+          "localGitBlob": "83183e0ad36fd0eef25d37c7e483284b7e34c1f0",
+          "upstreamGitBlob": "fff8fcd6ef95b61c3d7deaa2b6d65b5be1a71ef5",
+          "history": {
+            "transitionCommit": "793bb190af8077b579b3d0e1b6dcfc5f41c21f6f",
+            "committerDate": "2026-12-03T11:38:32Z",
+            "subject": "code-review: review uncommitted work too (#1532)",
+            "localMatchesHistoricalParent": true,
+            "parentGitBlob": "83183e0ad36fd0eef25d37c7e483284b7e34c1f0",
+            "currentUpstreamGitBlob": "fff8fcd6ef95b61c3d7deaa2b6d65b5be1a71ef5"
+          }
+        },
+        {
+          "file": "agents/openai.yaml",
+          "localPath": "skills/code-review/agents/openai.yaml",
+          "upstreamPath": "upstream/mattpocock/skills/engineering/code-review/agents/openai.yaml",
+          "localBytes": 100,
+          "upstreamBytes": 100,
+          "rawEqual": true,
+          "normalizedEqual": true,
+          "localGitBlob": "9076774ba327f49068db9273feceda03bfe940fa",
+          "upstreamGitBlob": "9076774ba327f49068db9273feceda03bfe940fa"
+        }
+      ],
+      "localOnlyFiles": [
+        {
+          "file": "LICENSE",
+          "localOnly": true,
+          "localPath": "skills/code-review/LICENSE",
+          "purpose": "MIT notice retained outside the pinned upstream skill directory",
+          "bytes": 1068,
+          "sha256": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
+          "equalToPinnedRootLicense": true
+        }
+      ]
+    },
+    {
+      "name": "codebase-design",
+      "dbstackPath": "skills/codebase-design",
+      "upstreamPath": "upstream/mattpocock/skills/engineering/codebase-design",
+      "decision": "keep-identical",
+      "sourceAssessment": "matches-pinned-upstream",
+      "refreshRecommendation": "none-identical",
+      "rationale": "本地 SKILL.md 与所有对应支持文件均与固定上游等价，仅多本地 MIT LICENSE；无需刷新。",
+      "sharedFiles": [
+        {
+          "file": "SKILL.md",
+          "localPath": "skills/codebase-design/SKILL.md",
+          "upstreamPath": "upstream/mattpocock/skills/engineering/codebase-design/SKILL.md",
+          "localBytes": 6446,
+          "upstreamBytes": 6446,
+          "rawEqual": true,
+          "normalizedEqual": true,
+          "localGitBlob": "3f63c8146dd2604b419c929e9876b90c30d410e9",
+          "upstreamGitBlob": "3f63c8146dd2604b419c929e9876b90c30d410e9"
+        },
+        {
+          "file": "DEEPENING.md",
+          "localPath": "skills/codebase-design/DEEPENING.md",
+          "upstreamPath": "upstream/mattpocock/skills/engineering/codebase-design/DEEPENING.md",
+          "localBytes": 2553,
+          "upstreamBytes": 2553,
+          "rawEqual": true,
+          "normalizedEqual": true,
+          "localGitBlob": "cd94075cfd754d147555c5d747a16431ed4c7dd8",
+          "upstreamGitBlob": "cd94075cfd754d147555c5d747a16431ed4c7dd8"
+        },
+        {
+          "file": "DESIGN-IT-TWICE.md",
+          "localPath": "skills/codebase-design/DESIGN-IT-TWICE.md",
+          "upstreamPath": "upstream/mattpocock/skills/engineering/codebase-design/DESIGN-IT-TWICE.md",
+          "localBytes": 2699,
+          "upstreamBytes": 2699,
+          "rawEqual": true,
+          "normalizedEqual": true,
+          "localGitBlob": "aebdc9f8c05b40d7832de38e2fd8380e1e5507ac",
+          "upstreamGitBlob": "aebdc9f8c05b40d7832de38e2fd8380e1e5507ac"
+        },
+        {
+          "file": "agents/openai.yaml",
+          "localPath": "skills/codebase-design/agents/openai.yaml",
+          "upstreamPath": "upstream/mattpocock/skills/engineering/codebase-design/agents/openai.yaml",
+          "localBytes": 102,
+          "upstreamBytes": 102,
+          "rawEqual": true,
+          "normalizedEqual": true,
+          "localGitBlob": "3180715edb37f6e96bec42f92f00169faa8886ef",
+          "upstreamGitBlob": "3180715edb37f6e96bec42f92f00169faa8886ef"
+        }
+      ],
+      "localOnlyFiles": [
+        {
+          "file": "LICENSE",
+          "localOnly": true,
+          "localPath": "skills/codebase-design/LICENSE",
+          "purpose": "MIT notice retained outside the pinned upstream skill directory",
+          "bytes": 1068,
+          "sha256": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
+          "equalToPinnedRootLicense": true
+        }
+      ]
+    },
+    {
+      "name": "diagnosing-bugs",
+      "dbstackPath": "skills/diagnosing-bugs",
+      "upstreamPath": "upstream/mattpocock/skills/engineering/diagnosing-bugs",
+      "decision": "keep-identical",
+      "sourceAssessment": "matches-pinned-upstream",
+      "refreshRecommendation": "none-identical",
+      "rationale": "本地 SKILL.md、agent manifest 与 HITL 模板均与固定上游一致，仅多本地 MIT LICENSE；无需刷新。",
+      "sharedFiles": [
+        {
+          "file": "SKILL.md",
+          "localPath": "skills/diagnosing-bugs/SKILL.md",
+          "upstreamPath": "upstream/mattpocock/skills/engineering/diagnosing-bugs/SKILL.md",
+          "localBytes": 8664,
+          "upstreamBytes": 8664,
+          "rawEqual": true,
+          "normalizedEqual": true,
+          "localGitBlob": "d039541ddd1c46e6ddbd662fe99d49b686fc5e12",
+          "upstreamGitBlob": "d039541ddd1c46e6ddbd662fe99d49b686fc5e12"
+        },
+        {
+          "file": "agents/openai.yaml",
+          "localPath": "skills/diagnosing-bugs/agents/openai.yaml",
+          "upstreamPath": "upstream/mattpocock/skills/engineering/diagnosing-bugs/agents/openai.yaml",
+          "localBytes": 103,
+          "upstreamBytes": 103,
+          "rawEqual": true,
+          "normalizedEqual": true,
+          "localGitBlob": "a13a755a77634ce61a649a3a0d905a66d3865b35",
+          "upstreamGitBlob": "a13a755a77634ce61a649a3a0d905a66d3865b35"
+        },
+        {
+          "file": "scripts/hitl-loop.template.sh",
+          "localPath": "skills/diagnosing-bugs/scripts/hitl-loop.template.sh",
+          "upstreamPath": "upstream/mattpocock/skills/engineering/diagnosing-bugs/scripts/hitl-loop.template.sh",
+          "localBytes": 1316,
+          "upstreamBytes": 1316,
+          "rawEqual": true,
+          "normalizedEqual": true,
+          "localGitBlob": "243198464a8401a7ba1d63b3708fa43c3d067665",
+          "upstreamGitBlob": "243198464a8401a7ba1d63b3708fa43c3d067665"
+        }
+      ],
+      "localOnlyFiles": [
+        {
+          "file": "LICENSE",
+          "localOnly": true,
+          "localPath": "skills/diagnosing-bugs/LICENSE",
+          "purpose": "MIT notice retained outside the pinned upstream skill directory",
+          "bytes": 1068,
+          "sha256": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
+          "equalToPinnedRootLicense": true
+        }
+      ]
+    },
+    {
+      "name": "domain-modeling",
+      "dbstackPath": "skills/domain-modeling",
+      "upstreamPath": "upstream/mattpocock/skills/engineering/domain-modeling",
+      "decision": "retain-local-defer-upstream-refresh",
+      "sourceAssessment": "older-upstream-revision-mirrored-locally",
+      "refreshRecommendation": "separate-reviewed-upgrade-candidate",
+      "rationale": "本地正文和两个格式参考匹配较早的上游父对象，上游已补限定通用名词、术语关系表达与有界上下文链接等；会改变建模写作规则，本轮不盲合，列单独刷新候选。",
+      "sharedFiles": [
+        {
+          "file": "SKILL.md",
+          "localPath": "skills/domain-modeling/SKILL.md",
+          "upstreamPath": "upstream/mattpocock/skills/engineering/domain-modeling/SKILL.md",
+          "localBytes": 3346,
+          "upstreamBytes": 3694,
+          "rawEqual": false,
+          "normalizedEqual": false,
+          "localGitBlob": "a4438c6879c517d1a08e2b5fbca049b632688dfe",
+          "upstreamGitBlob": "bf06c98006c3f43b739b7ae0a16f7a427e789392",
+          "history": {
+            "transitionCommit": "64dedfb8f9e7fa11ecdac4d0a3d11f26feabb390",
+            "committerDate": "2026-12-04T15:28:14Z",
+            "subject": "domain-modeling, setup: link to Fowler's bounded context page (#1551)",
+            "localMatchesHistoricalParent": true,
+            "parentGitBlob": "a4438c6879c517d1a08e2b5fbca049b632688dfe",
+            "currentUpstreamGitBlob": "bf06c98006c3f43b739b7ae0a16f7a427e789392"
+          }
+        },
+        {
+          "file": "ADR-FORMAT.md",
+          "localPath": "skills/domain-modeling/ADR-FORMAT.md",
+          "upstreamPath": "upstream/mattpocock/skills/engineering/domain-modeling/ADR-FORMAT.md",
+          "localBytes": 2733,
+          "upstreamBytes": 2981,
+          "rawEqual": false,
+          "normalizedEqual": false,
+          "localGitBlob": "d7e61f30a9fd8ca70d9ee68f019c2a9ebf2d13f7",
+          "upstreamGitBlob": "274ca5e7f62aea2d3f08be4b10f2e7ebbd2295d6",
+          "history": {
+            "transitionCommit": "8755a4c96542ff9da36645553da16948ca9f77f1",
+            "committerDate": "2026-11-30T09:27:15Z",
+            "subject": "domain-modeling: say what happens to an ADR when the code moves on (#1507)",
+            "localMatchesHistoricalParent": true,
+            "parentGitBlob": "d7e61f30a9fd8ca70d9ee68f019c2a9ebf2d13f7",
+            "currentUpstreamGitBlob": "274ca5e7f62aea2d3f08be4b10f2e7ebbd2295d6"
+          }
+        },
+        {
+          "file": "GLOSSARY-FORMAT.md",
+          "localPath": "skills/domain-modeling/GLOSSARY-FORMAT.md",
+          "upstreamPath": "upstream/mattpocock/skills/engineering/domain-modeling/GLOSSARY-FORMAT.md",
+          "localBytes": 2300,
+          "upstreamBytes": 2504,
+          "rawEqual": false,
+          "normalizedEqual": false,
+          "localGitBlob": "9c0b4c7a2e8507c23cbb5e0baa66d81699321cc6",
+          "upstreamGitBlob": "09f5f79d9f625304e51ee93a1940167a582360c1",
+          "history": {
+            "transitionCommit": "2b7ab8c9471fad3fca0a9c0c9e1f52153408172b",
+            "committerDate": "2026-11-25T12:07:02Z",
+            "subject": "domain-modeling: express term relationships inside definitions",
+            "localMatchesHistoricalParent": true,
+            "parentGitBlob": "9c0b4c7a2e8507c23cbb5e0baa66d81699321cc6",
+            "currentUpstreamGitBlob": "09f5f79d9f625304e51ee93a1940167a582360c1"
+          }
+        },
+        {
+          "file": "agents/openai.yaml",
+          "localPath": "skills/domain-modeling/agents/openai.yaml",
+          "upstreamPath": "upstream/mattpocock/skills/engineering/domain-modeling/agents/openai.yaml",
+          "localBytes": 101,
+          "upstreamBytes": 101,
+          "rawEqual": true,
+          "normalizedEqual": true,
+          "localGitBlob": "7f1522d2f11506ee205275ab7c282aa52366ecf6",
+          "upstreamGitBlob": "7f1522d2f11506ee205275ab7c282aa52366ecf6"
+        }
+      ],
+      "localOnlyFiles": [
+        {
+          "file": "LICENSE",
+          "localOnly": true,
+          "localPath": "skills/domain-modeling/LICENSE",
+          "purpose": "MIT notice retained outside the pinned upstream skill directory",
+          "bytes": 1068,
+          "sha256": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
+          "equalToPinnedRootLicense": true
+        }
+      ]
+    },
+    {
+      "name": "grill-with-docs",
+      "dbstackPath": "skills/grill-with-docs",
+      "upstreamPath": "upstream/mattpocock/skills/engineering/grill-with-docs",
+      "decision": "keep-identical",
+      "sourceAssessment": "matches-pinned-upstream",
+      "refreshRecommendation": "none-identical",
+      "rationale": "本地 SKILL.md 与 agent manifest 均与固定上游等价，仅多本地 MIT LICENSE；无需刷新。",
+      "sharedFiles": [
+        {
+          "file": "SKILL.md",
+          "localPath": "skills/grill-with-docs/SKILL.md",
+          "upstreamPath": "upstream/mattpocock/skills/engineering/grill-with-docs/SKILL.md",
+          "localBytes": 247,
+          "upstreamBytes": 247,
+          "rawEqual": true,
+          "normalizedEqual": true,
+          "localGitBlob": "62b9efb6f991d1b229adee7506962f13ced0c499",
+          "upstreamGitBlob": "62b9efb6f991d1b229adee7506962f13ced0c499"
+        },
+        {
+          "file": "agents/openai.yaml",
+          "localPath": "skills/grill-with-docs/agents/openai.yaml",
+          "upstreamPath": "upstream/mattpocock/skills/engineering/grill-with-docs/agents/openai.yaml",
+          "localBytes": 145,
+          "upstreamBytes": 145,
+          "rawEqual": true,
+          "normalizedEqual": true,
+          "localGitBlob": "5dbe2780a51be3e9b118bd7758a73e54a9384e11",
+          "upstreamGitBlob": "5dbe2780a51be3e9b118bd7758a73e54a9384e11"
+        }
+      ],
+      "localOnlyFiles": [
+        {
+          "file": "LICENSE",
+          "localOnly": true,
+          "localPath": "skills/grill-with-docs/LICENSE",
+          "purpose": "MIT notice retained outside the pinned upstream skill directory",
+          "bytes": 1068,
+          "sha256": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
+          "equalToPinnedRootLicense": true
+        }
+      ]
+    },
+    {
+      "name": "grilling",
+      "dbstackPath": "skills/grilling",
+      "upstreamPath": "upstream/mattpocock/skills/productivity/grilling",
+      "decision": "retain-local-defer-upstream-refresh",
+      "sourceAssessment": "older-upstream-revision-mirrored-locally",
+      "refreshRecommendation": "separate-reviewed-upgrade-candidate",
+      "rationale": "本地正文匹配较早上游对象；上游后来调整了子代理探索期间的前沿询问顺序与事实/结束条件措辞，会改变提问时机，需独立回归后再刷新。",
+      "sharedFiles": [
+        {
+          "file": "SKILL.md",
+          "localPath": "skills/grilling/SKILL.md",
+          "upstreamPath": "upstream/mattpocock/skills/productivity/grilling/SKILL.md",
+          "localBytes": 2077,
+          "upstreamBytes": 1921,
+          "rawEqual": false,
+          "normalizedEqual": false,
+          "localGitBlob": "d2f09a18e6a6c65c55f1271ba08dfeaf06f0bed3",
+          "upstreamGitBlob": "bfbc297f16d840487f8682b91d40cd8004b1f8ce",
+          "history": {
+            "transitionCommit": "72188b29f453b07d5759c56e303e1542cb1cea92",
+            "committerDate": "2026-12-04T20:12:06Z",
+            "subject": "grilling: stop asking questions while sub-agents explore (#1553)",
+            "localMatchesHistoricalParent": true,
+            "parentGitBlob": "d2f09a18e6a6c65c55f1271ba08dfeaf06f0bed3",
+            "currentUpstreamGitBlob": "bfbc297f16d840487f8682b91d40cd8004b1f8ce"
+          }
+        },
+        {
+          "file": "agents/openai.yaml",
+          "localPath": "skills/grilling/agents/openai.yaml",
+          "upstreamPath": "upstream/mattpocock/skills/productivity/grilling/agents/openai.yaml",
+          "localBytes": 113,
+          "upstreamBytes": 113,
+          "rawEqual": true,
+          "normalizedEqual": true,
+          "localGitBlob": "ddbdb96139c0c1dfe6bca698f39d0465674b8a39",
+          "upstreamGitBlob": "ddbdb96139c0c1dfe6bca698f39d0465674b8a39"
+        }
+      ],
+      "localOnlyFiles": [
+        {
+          "file": "LICENSE",
+          "localOnly": true,
+          "localPath": "skills/grilling/LICENSE",
+          "purpose": "MIT notice retained outside the pinned upstream skill directory",
+          "bytes": 1068,
+          "sha256": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
+          "equalToPinnedRootLicense": true
+        }
+      ]
+    },
+    {
+      "name": "setup-matt-pocock-skills",
+      "dbstackPath": "skills/setup-matt-pocock-skills",
+      "upstreamPath": "upstream/mattpocock/skills/engineering/setup-matt-pocock-skills",
+      "decision": "retain-local-defer-upstream-refresh",
+      "sourceAssessment": "older-upstream-revision-mirrored-locally",
+      "refreshRecommendation": "separate-reviewed-upgrade-candidate",
+      "rationale": "本地正文与三个 tracker 参考文档匹配较早上游对象；上游改进了 monorepo/上下文判定、GitLab MR 指引和 GitHub/GitLab/local 决策图记录。会改变配置行为，本轮保留稳定版并列单独刷新候选。",
+      "sharedFiles": [
+        {
+          "file": "SKILL.md",
+          "localPath": "skills/setup-matt-pocock-skills/SKILL.md",
+          "upstreamPath": "upstream/mattpocock/skills/engineering/setup-matt-pocock-skills/SKILL.md",
+          "localBytes": 7526,
+          "upstreamBytes": 7535,
+          "rawEqual": false,
+          "normalizedEqual": false,
+          "localGitBlob": "2df0b07981718fa5d9a51526dfbcaee87e3a543d",
+          "upstreamGitBlob": "13895e3e466d750c350a666ed24097c7ffd74bdd",
+          "history": {
+            "transitionCommit": "12634f63ac25e60a32869116a6e3c06032cf1e17",
+            "committerDate": "2026-12-03T11:21:54Z",
+            "subject": "setup-matt-pocock-skills: point GitLab repos at pr for merge requests (#1530)",
+            "localMatchesHistoricalParent": true,
+            "parentGitBlob": "2df0b07981718fa5d9a51526dfbcaee87e3a543d",
+            "currentUpstreamGitBlob": "13895e3e466d750c350a666ed24097c7ffd74bdd"
+          }
+        },
+        {
+          "file": "agents/openai.yaml",
+          "localPath": "skills/setup-matt-pocock-skills/agents/openai.yaml",
+          "upstreamPath": "upstream/mattpocock/skills/engineering/setup-matt-pocock-skills/agents/openai.yaml",
+          "localBytes": 152,
+          "upstreamBytes": 152,
+          "rawEqual": true,
+          "normalizedEqual": true,
+          "localGitBlob": "65a0da8128c98051183235e490767a8065310868",
+          "upstreamGitBlob": "65a0da8128c98051183235e490767a8065310868"
+        },
+        {
+          "file": "domain.md",
+          "localPath": "skills/setup-matt-pocock-skills/domain.md",
+          "upstreamPath": "upstream/mattpocock/skills/engineering/setup-matt-pocock-skills/domain.md",
+          "localBytes": 2042,
+          "upstreamBytes": 2042,
+          "rawEqual": true,
+          "normalizedEqual": true,
+          "localGitBlob": "4032de016c1e91119d33d477633e2b8f265f4195",
+          "upstreamGitBlob": "4032de016c1e91119d33d477633e2b8f265f4195"
+        },
+        {
+          "file": "issue-tracker-github.md",
+          "localPath": "skills/setup-matt-pocock-skills/issue-tracker-github.md",
+          "upstreamPath": "upstream/mattpocock/skills/engineering/setup-matt-pocock-skills/issue-tracker-github.md",
+          "localBytes": 5082,
+          "upstreamBytes": 5299,
+          "rawEqual": false,
+          "normalizedEqual": false,
+          "localGitBlob": "dc806f5655ae34c1701170f98208e5fb5dba7045",
+          "upstreamGitBlob": "46a25ac868f7d8e645022ac473ddb66cd82ddb77",
+          "history": {
+            "transitionCommit": "9d775f407fb793553675fbe2c12749c89263825d",
+            "committerDate": "2026-11-30T09:30:05Z",
+            "subject": "setup-matt-pocock-skills: GitHub frontier query reads the map's sub-issues (#1508)",
+            "localMatchesHistoricalParent": true,
+            "parentGitBlob": "dc806f5655ae34c1701170f98208e5fb5dba7045",
+            "currentUpstreamGitBlob": "46a25ac868f7d8e645022ac473ddb66cd82ddb77"
+          }
+        },
+        {
+          "file": "issue-tracker-gitlab.md",
+          "localPath": "skills/setup-matt-pocock-skills/issue-tracker-gitlab.md",
+          "upstreamPath": "upstream/mattpocock/skills/engineering/setup-matt-pocock-skills/issue-tracker-gitlab.md",
+          "localBytes": 3979,
+          "upstreamBytes": 3992,
+          "rawEqual": false,
+          "normalizedEqual": false,
+          "localGitBlob": "1aeb5d04fadd9b7240e3f70dff20a758a1c729ea",
+          "upstreamGitBlob": "123519a61fd9ad278f899e8837aeb34618364ec1",
+          "history": {
+            "transitionCommit": "8497ce434abe59d36dc159ef47d46b4f84912c4f",
+            "committerDate": "2026-12-12T09:20:57Z",
+            "subject": "wayfinder: add resolved decisions under the Decisions so far heading (#1585)",
+            "localMatchesHistoricalParent": true,
+            "parentGitBlob": "1aeb5d04fadd9b7240e3f70dff20a758a1c729ea",
+            "currentUpstreamGitBlob": "123519a61fd9ad278f899e8837aeb34618364ec1"
+          }
+        },
+        {
+          "file": "issue-tracker-local.md",
+          "localPath": "skills/setup-matt-pocock-skills/issue-tracker-local.md",
+          "upstreamPath": "upstream/mattpocock/skills/engineering/setup-matt-pocock-skills/issue-tracker-local.md",
+          "localBytes": 1810,
+          "upstreamBytes": 1817,
+          "rawEqual": false,
+          "normalizedEqual": false,
+          "localGitBlob": "0209a19af92c9c485cf3acc3d9e253171517ea17",
+          "upstreamGitBlob": "8b26afbb7579a0cb7c63a84b21747b55e240a09b",
+          "history": {
+            "transitionCommit": "8497ce434abe59d36dc159ef47d46b4f84912c4f",
+            "committerDate": "2026-12-12T09:20:57Z",
+            "subject": "wayfinder: add resolved decisions under the Decisions so far heading (#1585)",
+            "localMatchesHistoricalParent": true,
+            "parentGitBlob": "0209a19af92c9c485cf3acc3d9e253171517ea17",
+            "currentUpstreamGitBlob": "8b26afbb7579a0cb7c63a84b21747b55e240a09b"
+          }
+        },
+        {
+          "file": "triage-labels.md",
+          "localPath": "skills/setup-matt-pocock-skills/triage-labels.md",
+          "upstreamPath": "upstream/mattpocock/skills/engineering/setup-matt-pocock-skills/triage-labels.md",
+          "localBytes": 1057,
+          "upstreamBytes": 1057,
+          "rawEqual": true,
+          "normalizedEqual": true,
+          "localGitBlob": "5276464244857a3cc29890ff4a978a197b21f3fc",
+          "upstreamGitBlob": "5276464244857a3cc29890ff4a978a197b21f3fc"
+        }
+      ],
+      "localOnlyFiles": [
+        {
+          "file": "LICENSE",
+          "localOnly": true,
+          "localPath": "skills/setup-matt-pocock-skills/LICENSE",
+          "purpose": "MIT notice retained outside the pinned upstream skill directory",
+          "bytes": 1068,
+          "sha256": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
+          "equalToPinnedRootLicense": true
+        }
+      ]
+    },
+    {
+      "name": "tdd",
+      "dbstackPath": "skills/tdd",
+      "upstreamPath": "upstream/mattpocock/skills/engineering/tdd",
+      "decision": "retain-local-defer-upstream-refresh",
+      "sourceAssessment": "older-upstream-revision-mirrored-locally",
+      "refreshRecommendation": "separate-reviewed-upgrade-candidate",
+      "rationale": "本地正文匹配较早上游对象，缺少上游新增的 Mock drift 反模式；属于规则补强，列为单独刷新候选而非与本批新增混改。",
+      "sharedFiles": [
+        {
+          "file": "SKILL.md",
+          "localPath": "skills/tdd/SKILL.md",
+          "upstreamPath": "upstream/mattpocock/skills/engineering/tdd/SKILL.md",
+          "localBytes": 3629,
+          "upstreamBytes": 3926,
+          "rawEqual": false,
+          "normalizedEqual": false,
+          "localGitBlob": "01eadaa34e7c9a63a67d6dc3cce1cc81b0e49985",
+          "upstreamGitBlob": "2b63efb42ec0ed6884b33a2e4e0bf9eb3383a1dd",
+          "history": {
+            "transitionCommit": "5bcbabacf49c8158152a05ce361e0b5b846dd888",
+            "committerDate": "2026-12-11T12:10:06Z",
+            "subject": "tdd: mock drift anti-pattern (#1580)",
+            "localMatchesHistoricalParent": true,
+            "parentGitBlob": "01eadaa34e7c9a63a67d6dc3cce1cc81b0e49985",
+            "currentUpstreamGitBlob": "2b63efb42ec0ed6884b33a2e4e0bf9eb3383a1dd"
+          }
+        },
+        {
+          "file": "agents/openai.yaml",
+          "localPath": "skills/tdd/agents/openai.yaml",
+          "upstreamPath": "upstream/mattpocock/skills/engineering/tdd/agents/openai.yaml",
+          "localBytes": 87,
+          "upstreamBytes": 87,
+          "rawEqual": true,
+          "normalizedEqual": true,
+          "localGitBlob": "651b838a7663e027b1b8884491e867f26bb9a021",
+          "upstreamGitBlob": "651b838a7663e027b1b8884491e867f26bb9a021"
+        },
+        {
+          "file": "mocking.md",
+          "localPath": "skills/tdd/mocking.md",
+          "upstreamPath": "upstream/mattpocock/skills/engineering/tdd/mocking.md",
+          "localBytes": 1481,
+          "upstreamBytes": 1481,
+          "rawEqual": true,
+          "normalizedEqual": true,
+          "localGitBlob": "71cbfee674d93244ce81d1830b930ca9a69200bd",
+          "upstreamGitBlob": "71cbfee674d93244ce81d1830b930ca9a69200bd"
+        },
+        {
+          "file": "tests.md",
+          "localPath": "skills/tdd/tests.md",
+          "upstreamPath": "upstream/mattpocock/skills/engineering/tdd/tests.md",
+          "localBytes": 2214,
+          "upstreamBytes": 2214,
+          "rawEqual": true,
+          "normalizedEqual": true,
+          "localGitBlob": "7ab86479f925a1f9e8ba680af33cb3b12e015381",
+          "upstreamGitBlob": "7ab86479f925a1f9e8ba680af33cb3b12e015381"
+        }
+      ],
+      "localOnlyFiles": [
+        {
+          "file": "LICENSE",
+          "localOnly": true,
+          "localPath": "skills/tdd/LICENSE",
+          "purpose": "MIT notice retained outside the pinned upstream skill directory",
+          "bytes": 1068,
+          "sha256": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
+          "equalToPinnedRootLicense": true
+        }
+      ]
+    }
+  ]
+}

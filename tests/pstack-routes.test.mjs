@@ -168,6 +168,6 @@ test('the setup-pstack ledger entry points to its contract evidence and current 
   assert.match(last.result, /7\/7 focused tests pass/); assert.match(last.result, /no model call verified runtime compliance/);
   assert.equal(coverage.summary.verifiedSkills, 59); assert.equal(coverage.summary.partiallyAdaptedSkills, 1);
   assert.equal(coverage.summary.verifiedAdaptations, 61); assert.equal(coverage.summary.partiallyAdapted, 2);
-  assert.equal(coverage.reconciliation.release, 'v1.8.0');
+  assert.equal(coverage.reconciliation.release, 'v1.9.0');
   for (const rel of ['docs/verification.zh-CN.md', 'docs/verification-v1.3.0.zh-CN.md', 'docs/reconciliation-v1.4.zh-CN.md', 'docs/verification-v1.5.0.zh-CN.md', 'docs/reconciliation-v1.5.zh-CN.md']) await fs.access(path.join(root, rel));
 });

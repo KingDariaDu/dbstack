@@ -2,6 +2,20 @@
 
 All milestones are separate releases. `captured` or `planned` does not mean implemented or verified.
 
+## [v1.9.0] — 2026-12-28 — Matt Pocock audit, rc1 invocation probe and wait-what pilot
+
+### Added
+
+- Frozen upstream snapshot/lock for `mattpocock/skills` at `a4351dd7ce7ab86cc94a183efb05abaccbae2470`, MIT; a 39-entry audit matrix plus an eight-incumbent baseline review. The existing eight adapted skills remain unchanged.
+- `scripts/probe-matt-invocation.mjs`, its report and opt-in real-runtime tests: 39 upstream policies (24 user-only, 15 model-invocable), two valid independent-axis controls and three malformed-frontmatter negative controls.
+- `skills/wait-what`: minimal DSH clarification of optional workspace glossary files, retaining upstream name/description/user-only guard, LICENSE and Codex display manifest.
+- Separate `audit/mattpocock-coverage.json`: 1 adapted-verified, 15 accepted-not-yet-adapted, 8 existing-baseline-retained, 14 reference-only, 1 rejected.
+
+### Changed
+
+- Stack/package version 1.9.0, 84 skills; repository verification also validates the Matt ledger, source license equality and evidence pointers. pstack coverage and both partial residuals remain unchanged.
+- Current verification, reconciliation, README summaries and plan execution record updated with actual measured results. No live model call, external write, upstream script execution or installed-profile change.
+
 ## [v1.8.0] — 2026-12-28 — Experimental native GitHub triage ingress; IM availability evidence (partials retained)
 
 ### Added

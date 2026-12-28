@@ -1,6 +1,6 @@
-# mattpocock/skills：后续评估与适配计划（尚未开工）
+# mattpocock/skills：评估与适配执行计划（v1.9 里程碑完成，后续阶段未完成）
 
-> 记录时间：2026-12-28（Asia/Hong_Kong）。状态：**active，M1 已冻结来源**。两个剩余 partial 的 v1.8.0 探索和发布已完成。现在仅新增独立只读快照与哈希锁，尚未安装技能、改 skill manifest、调用模型或运行上游脚本；M2 起的审计和适配仍按本计划逐项留证。
+> 记录时间：2026-12-28（Asia/Hong_Kong）。状态：**active，v1.9 里程碑完成，最终目标未完成**。M1/M2/M3 完成；M4 已完成39项调用面探针和第一项 `wait-what` 试点，见文末执行记录与 [调用面报告](mattpocock-invocation-probe.zh-CN.md)。pstack 两个 partial 的 v1.8.0 探索和发布已完成；它们仍为 partial。Matt 独立账本为1 adapted-verified、15尚未适配、8基线保留、14参考、1拒绝。只有已实测的第一项进入清单，没有调用模型、执行上游脚本或外部写入。
 
 ## 1. 评估对象与已核实事实
 
@@ -67,4 +67,13 @@ M0 到 M1 不改现有 `stack.json`、skills、coverage 或默认 DSH profile。
 - **版本与命名**：新技能保留上游名称，还是用 dbstack 前缀？默认保留上游名称并对近撞名先实测，必要才改名；不将旧别名静默删除。
 - **验证预算**：是否允许一次范围受限的 sensenova-6.8-flash-lite 行为试验？默认零模型完成结构、加载、本地工具/fixture 验证；真实行为未做就保留验证边界。
 
-本规划不是新功能发布，也没有完成任何上游技能适配。M1 已把固定提交的 244 个受版本控制文件冻结为只读快照，并由 `verify` 及测试核对大小、树哈希、版本和 MIT 署名；M2 起的审计和适配仍待办。
+本规划不是新功能发布，也没有完成任何上游技能适配。M1 已把固定提交的 244 个受版本控制文件冻结为只读快照，并由 `verify` 及测试核对大小、树哈希、版本和 MIT 署名；M2 已对固定快照的 39/39 项作静态分诊并为 75 个 support files 留存哈希/扫描结果（[`mattpocock-audit.zh-CN.md`](mattpocock-audit.zh-CN.md)、[`audit/mattpocock-skills.json`](../audit/mattpocock-skills.json)）。M3 起才是既有漂移、隔离加载与逐项适配/行为验收。
+
+
+## 执行记录（2026-12-28）
+
+- **M1 完成：** 冻结 `a4351dd7ce7ab86cc94a183efb05abaccbae2470`，244 个受版本控制文件、824,283 bytes；公网树核对、锁与 MIT 测试通过。
+- **M2 完成：** `tests/mattpocock-audit.test.mjs` 校验 39 个唯一 ID、分桶/调用面/判定总账、75 个 support files 的 SHA-256 与静态外链清单。16 个后续适配候选、8 个既有基线、14 个 reference-only、1 个 rejected；审计时点 `2026-12-28T03:22:46.304Z`。本轮仍零安装、零模型调用、零真实外写。
+- **M3 完成：** [`docs/mattpocock-baseline-review.zh-CN.md`](mattpocock-baseline-review.zh-CN.md)、[`audit/mattpocock-baseline-review.json`](../audit/mattpocock-baseline-review.json)、`tests/mattpocock-baseline-review.test.mjs`。8 项全部保留：3 项与固定上游一致，5 项的 10 个共享文件是匹配上游历史父对象的旧副本（28 个共享文件中 18 相同/10 漂移，另有 8 份相同 MIT LICENSE）。5 项仅列单独刷新候选，本轮不改既有技能、不宣称行为更好。聚焦 M2/M3/冻结三套测试 8/8 通过。
+
+- **M4 里程碑（v1.9.0）完成范围：** [`docs/mattpocock-invocation-probe.zh-CN.md`](mattpocock-invocation-probe.zh-CN.md) 与 [`audit/mattpocock-invocation-probe.json`](../audit/mattpocock-invocation-probe.json) 记录真实打包 rc1 provider 39 项调用策略：24 user-only、15 model-invocable，与矩阵一致；5 个合法/非法对照加载2/拒绝3。只适配并验证第一项 [`wait-what`](../skills/wait-what/SKILL.md)：保留规范 user-only、MIT/support文件，仅澄清术语表可选；缺术语表时继续重述。真实 provider 载入仓库84/84，hidden 包含 wait-what；移除 guard 的隔离 mutant 变 modelInvocable，证明回归检查能捕获策略回归。独立 [`Matt账本`](../audit/mattpocock-coverage.json)：1 adapted-verified + 15 accepted-not-yet-adapted + 8 baseline-retained + 14 reference-only + 1 rejected。聚焦13/13，默认75 tests/66 pass/9 optin skip，check-runtime pass（无模型）。`grill-me`、`handoff`、`to-questionnaire` 等均未宣称适配完成；M5/M6及最终复核仍未完成。

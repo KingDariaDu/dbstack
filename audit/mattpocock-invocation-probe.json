@@ -1,0 +1,454 @@
+{
+  "schemaVersion": 1,
+  "artifact": "mattpocock-invocation-probe",
+  "observedAt": "2026-12-28T03:50:53.358Z",
+  "sourceLock": "upstream/MATTPOCOCK_UPSTREAM.json",
+  "installedDshVersion": "0.4.0-rc.1",
+  "runtimeExecutable": "E:/DSH/DeepSeek Harness.exe",
+  "appAsar": "E:/DSH/resources/app.asar",
+  "runtimeVersion": "v24.22.3",
+  "electronVersion": "44.11.5",
+  "command": "ELECTRON_RUN_AS_NODE=1 \"E:/DSH/DeepSeek Harness.exe\" --expose-internals scripts/probe-matt-invocation.mjs --asar E:/DSH/resources/app.asar --source upstream/mattpocock/skills",
+  "modelCalls": 0,
+  "realProfileOrSkillWrites": false,
+  "scope": "Actual packaged DSH 0.4.0-rc.1 FileSystemSkillProvider parsing and policy results on a temporary copy of the frozen upstream tree. It verifies frontmatter acceptance, the provider invocation flags, and provider-loaded descriptions/content hashes. It does not execute any skill body, invoke a language model, measure trigger quality, or authorize tools.",
+  "summary": {
+    "upstreamDirectories": 39,
+    "upstreamLoaded": 39,
+    "modelInvocable": 15,
+    "userInvocable": 39,
+    "userOnly": 24,
+    "modelOnly": 0,
+    "controlDirectories": 5,
+    "controlsLoaded": 2,
+    "controlsIgnored": 3
+  },
+  "probe": {
+    "schemaVersion": 1,
+    "kind": "dbstack-matt-invocation-probe",
+    "runtimeVersion": "v24.22.3",
+    "electronVersion": "44.11.5",
+    "sourceDirectoryCount": 39,
+    "providerCandidateCount": 41,
+    "loadedCount": 41,
+    "upstream": [
+      {
+        "name": "ask-matt",
+        "invocation": {
+          "modelInvocable": false,
+          "userInvocable": true
+        },
+        "descriptionChars": 83,
+        "bodyChars": 12456,
+        "bodySha256": "118b92cc220b33af0bbff2c0c8d6ef372d4effaf7d137661ba2b0729d8774748"
+      },
+      {
+        "name": "claude-handoff",
+        "invocation": {
+          "modelInvocable": false,
+          "userInvocable": true
+        },
+        "descriptionChars": 97,
+        "bodyChars": 1194,
+        "bodySha256": "d7f1386c2469399c09a2c4a9f424db57287f3e2603fabc321b0388dca8e09c59"
+      },
+      {
+        "name": "code-review",
+        "invocation": {
+          "modelInvocable": true,
+          "userInvocable": true
+        },
+        "descriptionChars": 417,
+        "bodyChars": 6179,
+        "bodySha256": "596cb16535662d9d0ae5f11918f8d06a674db16efa8f2d26d5f141019b274e39"
+      },
+      {
+        "name": "codebase-design",
+        "invocation": {
+          "modelInvocable": true,
+          "userInvocable": true
+        },
+        "descriptionChars": 265,
+        "bodyChars": 5755,
+        "bodySha256": "fea5eb56e5f87a54ab5ccd09db98fe78e9abe664050d2bd367c41507283f4e60"
+      },
+      {
+        "name": "diagnosing-bugs",
+        "invocation": {
+          "modelInvocable": true,
+          "userInvocable": true
+        },
+        "descriptionChars": 156,
+        "bodyChars": 8459,
+        "bodySha256": "033cd47ca2199a39f966f54bbb1de67ae1b667fdf9311c2b6ef36b6f2489bb0e"
+      },
+      {
+        "name": "domain-modeling",
+        "invocation": {
+          "modelInvocable": true,
+          "userInvocable": true
+        },
+        "descriptionChars": 151,
+        "bodyChars": 3373,
+        "bodySha256": "3075fc99eb43e2f48f2b5f62c6e98109b1f8243014dff568b8ffa36f65830a17"
+      },
+      {
+        "name": "ea",
+        "invocation": {
+          "modelInvocable": false,
+          "userInvocable": true
+        },
+        "descriptionChars": 106,
+        "bodyChars": 4362,
+        "bodySha256": "0657e2d41c759cf677ff53de3ab4353539bc1f6214113fd2c09a738a5c06a5f2"
+      },
+      {
+        "name": "git-guardrails-claude-code",
+        "invocation": {
+          "modelInvocable": true,
+          "userInvocable": true
+        },
+        "descriptionChars": 243,
+        "bodyChars": 2013,
+        "bodySha256": "7bca73a382c884269fac1d30ff69c401d13c89b88477c227faa01e918c928b1f"
+      },
+      {
+        "name": "grill-me",
+        "invocation": {
+          "modelInvocable": false,
+          "userInvocable": true
+        },
+        "descriptionChars": 51,
+        "bodyChars": 36,
+        "bodySha256": "bf38d0fd87f9d8a9398372ae358f97b241f4c14218d898c30c9340872155fecc"
+      },
+      {
+        "name": "grill-with-docs",
+        "invocation": {
+          "modelInvocable": false,
+          "userInvocable": true
+        },
+        "descriptionChars": 106,
+        "bodyChars": 64,
+        "bodySha256": "4556452bcc835e645c8c5f265f94c9354a69aede13f959aa46c155f024d7a732"
+      },
+      {
+        "name": "grilling",
+        "invocation": {
+          "modelInvocable": true,
+          "userInvocable": true
+        },
+        "descriptionChars": 152,
+        "bodyChars": 1718,
+        "bodySha256": "3c7c353e130677815b14bd90684098d8402343fe657db6e6cad97a33f21e52b6"
+      },
+      {
+        "name": "handoff",
+        "invocation": {
+          "modelInvocable": false,
+          "userInvocable": true
+        },
+        "descriptionChars": 86,
+        "bodyChars": 924,
+        "bodySha256": "06be6feba39bbeb0ba9e7bba888264732d2ab70b0daefb3b22b126cf99e34da6"
+      },
+      {
+        "name": "implement",
+        "invocation": {
+          "modelInvocable": false,
+          "userInvocable": true
+        },
+        "descriptionChars": 60,
+        "bodyChars": 559,
+        "bodySha256": "c84861cf6c9e4041c2e76d663331b44610068f5607dac3d75a35c70e080bab97"
+      },
+      {
+        "name": "implement-spec",
+        "invocation": {
+          "modelInvocable": false,
+          "userInvocable": true
+        },
+        "descriptionChars": 57,
+        "bodyChars": 2850,
+        "bodySha256": "96fd4e52a22f56bb84a85d514a4d79e4200c08cf033ab74b685370bc56d4db80"
+      },
+      {
+        "name": "improve-codebase-architecture",
+        "invocation": {
+          "modelInvocable": false,
+          "userInvocable": true
+        },
+        "descriptionChars": 125,
+        "bodyChars": 5756,
+        "bodySha256": "e7bd0b5e8d2f7bf88e5024f0c17e7ccee358f54918f62078e7d9b203b227044d"
+      },
+      {
+        "name": "loop-me",
+        "invocation": {
+          "modelInvocable": false,
+          "userInvocable": true
+        },
+        "descriptionChars": 78,
+        "bodyChars": 2310,
+        "bodySha256": "0c3ff9519dc4f5ece8e0d1e989b399c62468db85fd745b557c040248b10854cd"
+      },
+      {
+        "name": "migrate-to-shoehorn",
+        "invocation": {
+          "modelInvocable": true,
+          "userInvocable": true
+        },
+        "descriptionChars": 168,
+        "bodyChars": 2573,
+        "bodySha256": "6627964f8f8ee6959c4121771d790b237923d5870f3f34dc7e92871d72380765"
+      },
+      {
+        "name": "perfect-docs",
+        "invocation": {
+          "modelInvocable": true,
+          "userInvocable": true
+        },
+        "descriptionChars": 435,
+        "bodyChars": 4412,
+        "bodySha256": "f3a8b01fc079d9056832a6c0b356156f0b465a2b242ce403ad1e57a4e39084be"
+      },
+      {
+        "name": "pr",
+        "invocation": {
+          "modelInvocable": true,
+          "userInvocable": true
+        },
+        "descriptionChars": 27,
+        "bodyChars": 3855,
+        "bodySha256": "7abd9dabe191820e07d62d3f726dd2dd2b108f1485f00ae6f37b02f8f688f6fe"
+      },
+      {
+        "name": "prototype",
+        "invocation": {
+          "modelInvocable": true,
+          "userInvocable": true
+        },
+        "descriptionChars": 179,
+        "bodyChars": 2376,
+        "bodySha256": "da1fe78c494f07758cba7e3fbbb7a462e1234df2227ddf939ee814b585a3cc24"
+      },
+      {
+        "name": "research",
+        "invocation": {
+          "modelInvocable": true,
+          "userInvocable": true
+        },
+        "descriptionChars": 238,
+        "bodyChars": 555,
+        "bodySha256": "b229ed26202ddcc9acd2e4a2b8e848675e0f948f01a3ebeba358a94237f5dbfc"
+      },
+      {
+        "name": "retro",
+        "invocation": {
+          "modelInvocable": false,
+          "userInvocable": true
+        },
+        "descriptionChars": 44,
+        "bodyChars": 4266,
+        "bodySha256": "70289172f442e96cf9b9e5b590b75d4968bae78c1194df6fdd1590b9dc7b14c3"
+      },
+      {
+        "name": "scaffold-exercises",
+        "invocation": {
+          "modelInvocable": true,
+          "userInvocable": true
+        },
+        "descriptionChars": 204,
+        "bodyChars": 3336,
+        "bodySha256": "bf34985ec28b25f8bb85f32961da24b8ad0ed0d0eaef9e0485ebec0a9d005fbf"
+      },
+      {
+        "name": "setup-matt-pocock-skills",
+        "invocation": {
+          "modelInvocable": false,
+          "userInvocable": true
+        },
+        "descriptionChars": 180,
+        "bodyChars": 7267,
+        "bodySha256": "c96b8cf55d6ed7ad3b8fea16bb64549fa2d3b39bc7d7a78bd134423f0bebd7da"
+      },
+      {
+        "name": "setup-ts-deep-modules",
+        "invocation": {
+          "modelInvocable": false,
+          "userInvocable": true
+        },
+        "descriptionChars": 185,
+        "bodyChars": 7417,
+        "bodySha256": "9c8686aae85186c541c09501bc9172d8898fce2aa858e54e3602eb464b3c22c7"
+      },
+      {
+        "name": "software-factory",
+        "invocation": {
+          "modelInvocable": false,
+          "userInvocable": true
+        },
+        "descriptionChars": 99,
+        "bodyChars": 5931,
+        "bodySha256": "c4ada7600b1b2c1015163d911b338ea6cd1ff7c073f805f8ab05d40391aa6aea"
+      },
+      {
+        "name": "tdd",
+        "invocation": {
+          "modelInvocable": true,
+          "userInvocable": true
+        },
+        "descriptionChars": 149,
+        "bodyChars": 3735,
+        "bodySha256": "f4094e4f48746e3201ed52dab798fa9407d3351fa5d21eea7e53450574bca7d6"
+      },
+      {
+        "name": "teach",
+        "invocation": {
+          "modelInvocable": false,
+          "userInvocable": true
+        },
+        "descriptionChars": 61,
+        "bodyChars": 9598,
+        "bodySha256": "07960d43c9ca1d4810fec5e6e1c2078f398c13cd97cfea57b306ef5cc2bb9b49"
+      },
+      {
+        "name": "to-questionnaire",
+        "invocation": {
+          "modelInvocable": false,
+          "userInvocable": true
+        },
+        "descriptionChars": 88,
+        "bodyChars": 2736,
+        "bodySha256": "01bceb52e179e7bb2eb785d71e85f6905487075c7fa72ca7280f7cc1f241c163"
+      },
+      {
+        "name": "to-spec",
+        "invocation": {
+          "modelInvocable": false,
+          "userInvocable": true
+        },
+        "descriptionChars": 149,
+        "bodyChars": 2823,
+        "bodySha256": "e9dac7a2e0c2a7afe40876fe816d05d6041e4e60d2556bb6cdb69f663f84d916"
+      },
+      {
+        "name": "to-tickets",
+        "invocation": {
+          "modelInvocable": false,
+          "userInvocable": true
+        },
+        "descriptionChars": 247,
+        "bodyChars": 5448,
+        "bodySha256": "06f8ef372b0ad503a63d14831ec82ce4da30fe7122fd89fc71e8b3ac8f634d4f"
+      },
+      {
+        "name": "triage",
+        "invocation": {
+          "modelInvocable": false,
+          "userInvocable": true
+        },
+        "descriptionChars": 136,
+        "bodyChars": 6354,
+        "bodySha256": "12e915610ce9f1705cd877b5d3d344b662f61dc58ee7b45263f2ec5148f152a1"
+      },
+      {
+        "name": "wait-what",
+        "invocation": {
+          "modelInvocable": false,
+          "userInvocable": true
+        },
+        "descriptionChars": 50,
+        "bodyChars": 273,
+        "bodySha256": "18f77d8518af9768c484bf516ab70cd914ca79e56e4aaf7c931e86f6911eed04"
+      },
+      {
+        "name": "wayfinder",
+        "invocation": {
+          "modelInvocable": false,
+          "userInvocable": true
+        },
+        "descriptionChars": 197,
+        "bodyChars": 12184,
+        "bodySha256": "006658553f628ddbbd8b39de8fac9d656dc538189e2af4c1024f0691f97ecf18"
+      },
+      {
+        "name": "wizard",
+        "invocation": {
+          "modelInvocable": true,
+          "userInvocable": true
+        },
+        "descriptionChars": 313,
+        "bodyChars": 3765,
+        "bodySha256": "1da4ca22be00c59ef22654641c803da66dce38c86e14ef305b106e5c25c65d88"
+      },
+      {
+        "name": "writing-beats",
+        "invocation": {
+          "modelInvocable": false,
+          "userInvocable": true
+        },
+        "descriptionChars": 111,
+        "bodyChars": 4663,
+        "bodySha256": "ebfec4073686fb544509a461dfdce58278c6f910088bd1c14763b248636ba445"
+      },
+      {
+        "name": "writing-for-agents",
+        "invocation": {
+          "modelInvocable": true,
+          "userInvocable": true
+        },
+        "descriptionChars": 103,
+        "bodyChars": 10730,
+        "bodySha256": "44d3b277b1ac16f004179e7df9435d071e6ace0c8e4997782efbda979e114a92"
+      },
+      {
+        "name": "writing-fragments",
+        "invocation": {
+          "modelInvocable": false,
+          "userInvocable": true
+        },
+        "descriptionChars": 55,
+        "bodyChars": 3422,
+        "bodySha256": "a17459e152cdf4b1769ca623377c24fe32eb78f9ea9f02094e1c04798f5e8c9f"
+      },
+      {
+        "name": "writing-shape",
+        "invocation": {
+          "modelInvocable": false,
+          "userInvocable": true
+        },
+        "descriptionChars": 77,
+        "bodyChars": 5762,
+        "bodySha256": "a78ae5b33b0523fa3337ca99c7b041b92ca2636f7236b38e6254b3e240552aa8"
+      }
+    ],
+    "controls": [
+      {
+        "name": "probe-model-only",
+        "invocation": {
+          "modelInvocable": true,
+          "userInvocable": false
+        },
+        "descriptionChars": 18,
+        "bodyChars": 13,
+        "bodySha256": "c359fc65a3fe16756664c3d0b18ae98bda35431651dba0f4c29c155fafd67220"
+      },
+      {
+        "name": "probe-user-only-control",
+        "invocation": {
+          "modelInvocable": false,
+          "userInvocable": true
+        },
+        "descriptionChars": 17,
+        "bodyChars": 13,
+        "bodySha256": "c359fc65a3fe16756664c3d0b18ae98bda35431651dba0f4c29c155fafd67220"
+      }
+    ],
+    "warnings": [
+      "skill file <fixture>\\probe-invalid-boolean\\SKILL.md ignored: invalid invocation frontmatter: frontmatter field \"disable-model-invocation\" must be a boolean",
+      "skill file <fixture>\\probe-invalid-legacy\\SKILL.md ignored: invalid invocation frontmatter: frontmatter field \"disableModelInvocation\" is unsupported; use \"disable-model-invocation\"",
+      "skill file <fixture>\\probe-missing-description\\SKILL.md ignored: frontmatter requires name and description"
+    ]
+  }
+}

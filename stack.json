@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "name": "dbstack",
-  "version": "1.8.0",
-  "description": "dbstack v1.8: portable DSH-native engineering stack. v1.8 adds an experimental opt-in native GitHub issues webhook rule that creates read-only Benny triage draft Sessions in isolated DSH 0.4.0-rc.1, and an official IM connector availability probe. Both adaptations remain partial: no live GitHub edge/model validation, Slack/tracker posting, dedupe, bot provisioning or Cursor routine/secret-request parity.",
+  "version": "1.9.0",
+  "description": "dbstack v1.9: portable DSH-native engineering stack. Adds a frozen Matt Pocock skills audit (39 decisions), an actual DSH rc1 invocation-policy probe, and the first bounded wait-what pilot (user-only, explanation-only). The pstack coverage remains 61 verified + 2 partial; no model-compliance or trigger-quality claim.",
   "license": "MIT",
   "repository": "https://github.com/KingDariaDu/dbstack",
-  "releaseChannel": "v1.8 experimental native GitHub triage ingress and IM availability evidence; both gaps remain partial",
+  "releaseChannel": "v1.9 audited Matt source; first wait-what pilot verified for DSH discovery and user-only policy, not model outcomes",
   "requires": {
     "dshTested": [
       "0.4.0-alpha.1",
@@ -764,6 +764,15 @@
       "upstreamPath": "upstream/pstack/skills/why/SKILL.md",
       "coverageId": "skill:why",
       "adaptation": "upstream-derived-dsh-names"
+    },
+    {
+      "name": "wait-what",
+      "path": "skills/wait-what",
+      "origin": "third-party:Matt Pocock",
+      "license": "MIT",
+      "upstreamName": "wait-what",
+      "upstreamPath": "upstream/mattpocock/skills/productivity/wait-what/SKILL.md",
+      "adaptation": "manual-dsh-rewrite"
     }
   ],
   "plugins": [
@@ -781,7 +790,8 @@
     "pstackAdaptation": "v1.7 ledger at pstack 0.15.51: 60/60 upstream skills have DSH-native entrypoints (59 verified, 1 partial); both native roles verified; make-bot-ui adds a bounded local relay but remains partial; benny remains a partial two-workflow adaptation; 5 reference groups are reference-only and 5 upstream-explicit external items are excluded, not vendored. See coverage.json.",
     "pluginInstallation": "manual; skill pack via scripts/install.mjs or plugin_manager/CLI; optional preset bundle installations are explicit and not automatic",
     "platform": "Windows verified only; historical probes on DSH 0.4.0-alpha.1, current routing contract checked against 0.4.0-rc.1, and v1.7 relay on Node 24.15.0 with loopback fixtures",
-    "maintenance": "node scripts/check-upstream.mjs compares the immutable pin with upstream main read-only; drift requires a new audited release."
+    "maintenance": "node scripts/check-upstream.mjs compares the immutable pin with upstream main read-only; drift requires a new audited release.",
+    "mattPocockAdaptation": "as of v1.9: frozen 39-skill audit, rc1 invocation probe and one verified wait-what pilot (user-only; provider load and policy guard only). Ledger audit/mattpocock-coverage.json; 15 candidates remain not yet adapted, 8 baseline retained, 14 reference-only, 1 rejected."
   },
   "optionalBundles": [
     {
@@ -791,5 +801,6 @@
       "status": "optional-not-auto-installed",
       "note": "Optional config-only DSH bundle: DBStack Engineering, Poteto Agent (dbstack), Comment Sicko (dbstack), and the official native prior-session search group. Install explicitly in Plugin Manager/plugin manager tools if wanted, then restart the Host and start a new session with the chosen preset. The recall skill detects absent search tools and reports a limited recap."
     }
-  ]
+  ],
+  "mattCoverage": "audit/mattpocock-coverage.json"
 }

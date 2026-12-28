@@ -2,16 +2,16 @@
 
 **一套可迁移、对 DSH 原生友好的工程栈。** 方法论来自 [cursor/plugins 中的 pstack](https://github.com/cursor/plugins/tree/main/pstack)。dbstack 保留不可变上游快照和逐项来源，把经过整理的本地技能与 DSH 适配合分层、分版本发布。
 
-> **当前 v1.8.0 — 实验性原生 GitHub triage 入站与官方 IM 可用性探针，两个缺口仍为 partial。** `plugins/dsh-dbstack-github/` 是面向 DSH 0.4.0-rc.1、独立安装且默认关闭的本地 bundle：另装官方 rc1 实验 webhook 包后，匹配的签名 `issues` 投递会创建一条新的只读 DSH Session 并加载 `pstack-benny-triage`。真实隔离 rc1 测试验证坏签名拒绝、忽略的投递不建 Session、匹配后持久化的只读权限和原生 webhook 来源、故意不存在的模型路由在任何真实模型调用前失败、相同 delivery 重寄会再建一条 Session。它**只产草稿**：没有公网 HTTPS 边缘/隧道、真实 GitHub 投递、Slack/tracker 写回、去重限流、复现唤醒或模型完成证明。第二个隔离探针记录官方 `dsh-im-bundle` 可用性（`qq`/`lark` 平台与 `im_*` 工具、零 bot 配置），不是已配置 bot 或 Cursor 等价。账本保持 **73 = 61 verified + 2 partial + 5 仅参考 + 5 上游显式排除**，83 个技能、bundle 0.5.0。详见 [v1.8.0 验收记录](docs/verification.zh-CN.md)、[当前对账](docs/reconciliation-v1.8.zh-CN.md) 与[插件操作/安全说明](plugins/dsh-dbstack-github/README.md)；旧证据保留归档。
+> **当前 v1.9.0 — Matt Pocock skills 固定源审计、DSH rc1 调用面探针与 wait-what 最小试点。** 冻结39项独立审计账本，打包 provider 实测24 user-only / 15 model-invocable；新增1个 `wait-what` 适配并验证发现、隐藏与移除 guard 的 mutant。pstack账本仍 **73 = 61 verified + 2 partial + 5 仅参考 + 5 排除**；清单84个技能、bundle0.5.0。此版不是整个 Matt 目标完成：其余15候选未适配，未调用模型或衡量触发/理解提升。见 [v1.9.0 验收](docs/verification.zh-CN.md)、[当前对账](docs/reconciliation-v1.9.zh-CN.md)、[调用面探针](docs/mattpocock-invocation-probe.zh-CN.md)。
 
-[English](README.md) · [v1.8 当前对账](docs/reconciliation-v1.8.zh-CN.md) · [v1.7 历史对账](docs/reconciliation-v1.7.zh-CN.md) · [v1.6 历史对账](docs/reconciliation-v1.6.zh-CN.md) · [v1.5 历史对账](docs/reconciliation-v1.5.zh-CN.md) · [v1.4 路由历史对账](docs/reconciliation-v1.4.zh-CN.md) · [v1.3 历史对账](docs/reconciliation-v1.3.zh-CN.md) · [v1.0 历史对账](docs/reconciliation-v1.0.zh-CN.md) · [逐项覆盖账本](docs/coverage.zh-CN.md) · [v1.7.0 验收存档](docs/verification-v1.7.0.zh-CN.md) · [v1.6.0 验收存档](docs/verification-v1.6.0.zh-CN.md) · [v1.5.0 验收存档](docs/verification-v1.5.0.zh-CN.md) · [v1.4.0 验收存档](docs/verification-v1.4.0.zh-CN.md) · [v1.3.0 验收存档](docs/verification-v1.3.0.zh-CN.md) · [v1.2.0 验收存档](docs/verification-v1.2.0.zh-CN.md) · [v1.1.0 验收存档](docs/verification-v1.1.0.zh-CN.md) · [v1.0.0 验收存档](docs/verification-v1.0.0.zh-CN.md) · [原生角色预设](docs/presets.zh-CN.md) · [v0.3.0 验收存档](docs/verification-v0.3.0.zh-CN.md) · [v0.2.0 验收存档](docs/verification-v0.2.0.zh-CN.md) · [v0.1.0 验收存档](docs/verification-v0.1.0.zh-CN.md)
+[English](README.md) · [v1.9 当前对账](docs/reconciliation-v1.9.zh-CN.md) · [v1.8 历史对账](docs/reconciliation-v1.8.zh-CN.md) · [v1.7 历史对账](docs/reconciliation-v1.7.zh-CN.md) · [v1.6 历史对账](docs/reconciliation-v1.6.zh-CN.md) · [v1.5 历史对账](docs/reconciliation-v1.5.zh-CN.md) · [v1.4 路由历史对账](docs/reconciliation-v1.4.zh-CN.md) · [v1.3 历史对账](docs/reconciliation-v1.3.zh-CN.md) · [v1.0 历史对账](docs/reconciliation-v1.0.zh-CN.md) · [逐项覆盖账本](docs/coverage.zh-CN.md) · [v1.7.0 验收存档](docs/verification-v1.7.0.zh-CN.md) · [v1.6.0 验收存档](docs/verification-v1.6.0.zh-CN.md) · [v1.5.0 验收存档](docs/verification-v1.5.0.zh-CN.md) · [v1.4.0 验收存档](docs/verification-v1.4.0.zh-CN.md) · [v1.3.0 验收存档](docs/verification-v1.3.0.zh-CN.md) · [v1.2.0 验收存档](docs/verification-v1.2.0.zh-CN.md) · [v1.1.0 验收存档](docs/verification-v1.1.0.zh-CN.md) · [v1.0.0 验收存档](docs/verification-v1.0.0.zh-CN.md) · [原生角色预设](docs/presets.zh-CN.md) · [v0.3.0 验收存档](docs/verification-v0.3.0.zh-CN.md) · [v0.2.0 验收存档](docs/verification-v0.2.0.zh-CN.md) · [v0.1.0 验收存档](docs/verification-v0.1.0.zh-CN.md)
 
 ## 新设备：先在隔离 home 试用
 
 需要 Node.js 20 或更新版本，无 npm 依赖；核心安装与校验只需要 Node。可选 ketchup 小图另需本机 Edge/Chrome 可执行文件，视频还需 FFmpeg 与 FFprobe；生成前先确认工具可用，缺失时按各技能说明回退，不伪造产物。v1.5 在 Windows、Node 24.15.0、Edge 159、FFmpeg/FFprobe 9.0.2 实测，零模型调用。v1.4 路由契约与运行时自检另在 Windows + DSH `0.4.0-rc.1` 实测；更早证据保留各自记录的 `0.4.0-alpha.1` 运行。 v1.6 在 Windows、Node 24.15.0、Git Bash 与已认证 GitHub CLI 的只读查询上实测；watcher 的 Node 原生 TypeScript 执行需要 Node 22.18+，核心安装与校验仍要求 Node 20+。本轮 Poteto 移植零模型调用。v1.7 追加 Node 24.15.0 / Windows 回环中继测试，只使用合成本地接收端；未调用真实外部服务或模型。v1.8 的 GitHub issue ingress 单独安装，只在隔离的 DSH 0.4.0-rc.1 home 中用本地合成签名请求和故意不可用的模型路由测试；另有官方 IM bundle 服务/工具隔离探针。没有真实模型、真实提供器、GitHub 外网入口或已安装 profile 变更。
 
 ```powershell
-git clone --branch v1.8.0 --depth 1 https://github.com/KingDariaDu/dbstack.git
+git clone --branch v1.9.0 --depth 1 https://github.com/KingDariaDu/dbstack.git
 cd dbstack
 node scripts/verify.mjs
 node scripts/install.mjs --home D:\temp\dsh-dbstack --dry-run
@@ -29,7 +29,7 @@ node scripts/doctor.mjs --home D:\temp\dsh-dbstack --json
 
 | 组件 | 实际交付与边界 |
 |---|---|
-| 本地精选 | 21 个，沿用 v0.1 审计结果。原 `architect`、`sharpen`、`tdd` 与同名 `pstack-*` 仍相互独立。 |
+| 本地精选与原基线 | 21 个原精选沿用 v0.1；另保留 v1.8 的既有 Matt 八项基线。v1.9 新增 Matt 来源的 `wait-what`（user-only，仅发现/策略范围 verified）；两项分开记账，不把原始审计资产业强行改写。 |
 | pstack 全部 60 个上游技能 | 24 条原则、v0.2 的 18 个核心、v0.3 的 18 个，统一用 `pstack-<上游名>`。**59 个技能 verified，1 个技能 partial；60 个入口都已适配并可被发现、载入。** 逐项以 `coverage.json` 为准。 |
 | v0.3 新增 18 个技能 | `arena`、`automate-me`、`bro`、`create-formal-verification-skill`、`create-verification-skill`、`in-your-own-words`、`interrogate`、`ketchup`、`ketchup-video`、`maintain-formal-verification-skill`、`maintain-verification-skill`、`make-bot-ui`、`recall`、`reframe`、`setup-pstack`、`statechart`、`swarm`、`teach`。其中 7 个由上游文本派生，其余为手工 DSH 版（含 v1.3–v1.5 升级）。 |
 | 剩余一个技能部分适配 | `pstack-make-bot-ui` 在 v1.7 新增面向已有接收端、由用户手动启动且经过测试的本地中继；DSH 仍无原生 Cursor webhook/routine 创建器、secret-request 界面或 Grok wake 管线，中继没有补齐这些缺口。`pstack-poteto-mode` 在 v1.6 追加证据后升为 verified；recall、setup-pstack 与两个 ketchup 技能分别在 v1.3–v1.5 升级。有限验证不等同于所有情况下行为等价。 |

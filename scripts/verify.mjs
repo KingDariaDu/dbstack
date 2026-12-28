@@ -61,6 +61,17 @@ async function main() {
   check(mattPackage.license === 'MIT' && mattLock.license === 'MIT' && mattPlugin.license === 'MIT', 'Matt upstream MIT license mismatch');
   check((await text(path.join(mattUpstream, 'LICENSE'))).includes('Copyright (c) 2026 Matt Pocock') && mattLock.copyright === 'Copyright (c) 2026 Matt Pocock', 'Matt upstream copyright notice missing');
   const coverage = await readJson(path.join(REPO_ROOT, manifest.coverage));
+  const mattLedger = await readJson(path.join(REPO_ROOT, manifest.mattCoverage || 'audit/mattpocock-coverage.json'));
+  check(mattLedger.artifact === 'mattpocock-adaptation-ledger' && mattLedger.items?.length === 39, 'Matt adaptation ledger must account for all 39 frozen decisions');
+  const mattAdapted = (mattLedger.items || []).filter((item) => item.disposition === 'adapted-verified');
+  const mattAdaptedNames = new Set(mattAdapted.map((item) => item.name));
+  check(mattLedger.upstreamCommit === mattLock.commit && mattLedger.summary?.total === 39, 'Matt ledger lock/count differs');
+  check(mattAdapted.length === mattLedger.summary?.adaptedAndVerified, 'Matt adapted count differs from its ledger');
+  for (const item of mattAdapted) {
+    const skill = manifest.skills.find((entry) => entry.name === item.adaptedName);
+    check(skill && skill.path === item.adaptedPath && skill.origin === 'third-party:Matt Pocock', `${item.name}: Matt adapted manifest pointer differs`);
+    if (skill) { const dir = path.join(REPO_ROOT, skill.path); check(await text(path.join(dir, 'LICENSE')) === await text(path.join(mattUpstream, 'LICENSE')), `${item.name}: same-source MIT license differs`); check(item.evidence?.test && await pathExists(path.join(REPO_ROOT, item.evidence.test)), `${item.name}: adaptation evidence missing`); }
+  }
   const byId = new Map(coverage.items.map((item) => [item.id, item]));
   const upstreamSkills = (await fs.readdir(path.join(upstream, 'skills'), { withFileTypes: true })).filter((e) => e.isDirectory()).map((e) => e.name).sort();
   for (const name of upstreamSkills) check(byId.has(`skill:${name}`), `coverage missing upstream skill ${name}`);
@@ -129,12 +140,12 @@ async function main() {
     check(!item.adaptedPath && !item.adaptedPaths && (item.verification || []).length === 0, `${item.id}: non-adapted item claims adaptation evidence`);
   }
   const rec = coverage.reconciliation;
-  check(rec?.release === 'v1.8.0' && rec.lockedCommit === lock.commit && rec.lockedVersion === lock.pluginVersion, 'coverage reconciliation is not tied to the locked release');
+  check(rec?.release === 'v1.9.0' && rec.lockedCommit === lock.commit && rec.lockedVersion === lock.pluginVersion, 'coverage reconciliation is not tied to the locked release');
   check(rec?.counts?.verified === verified.length && rec?.counts?.partiallyAdapted === partial.length && rec?.counts?.referenceOnly === referenceOnly.length && rec?.counts?.explicitlyExcluded === excluded.length && rec?.counts?.unreconciled === 0, 'coverage reconciliation counts differ from items');
   check(verified.length + partial.length + referenceOnly.length + excluded.length === coverage.items.length, 'not every coverage item has a final disposition');
   check(coverage.summary.referenceOnly === referenceOnly.length && coverage.summary.explicitlyExcluded === excluded.length && coverage.summary.unreconciled === 0, 'coverage summary reconciliation counts differ');
   const inventory = await readJson(path.join(REPO_ROOT, 'inventory', 'local-assets.json'));
-  const localSkills = manifest.skills.filter((skill) => skill.origin !== 'third-party:pstack');
+  const localSkills = manifest.skills.filter((skill) => skill.origin !== 'third-party:pstack' && !mattAdaptedNames.has(skill.name));
   check(inventory.count === 24 && inventory.assets.length === 24, 'local asset inventory must account for 24 skills');
   check(inventory.assets.filter((a) => a.bundled).length === localSkills.length, 'bundled inventory count differs from curated manifest entries');
   for (const a of inventory.assets) {

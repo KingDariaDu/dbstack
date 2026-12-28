@@ -24,7 +24,7 @@ The installer carries 62 pstack-derived skills named `pstack-<upstream-name>` (a
 |---|---|---|
 | dbstack-authored | MIT (root LICENSE) | `dsh-client-plugin-bundle-verification`, `dsh-run-code-script-authoring`, `engineering-loop`, `sharpen` |
 | Nagi Studio, Copyright (c) 2026 Nagi Studio | MIT | `architect`, `checkup`, `de-slop`, `prove-it`, `tidy` |
-| Matt Pocock, Copyright (c) 2026 Matt Pocock | MIT | `code-review`, `codebase-design`, `diagnosing-bugs`, `domain-modeling`, `grill-with-docs`, `grilling`, `setup-matt-pocock-skills`, `tdd` |
+| Matt Pocock, Copyright (c) 2026 Matt Pocock | MIT | `code-review`, `codebase-design`, `diagnosing-bugs`, `domain-modeling`, `grill-with-docs`, `grilling`, `setup-matt-pocock-skills`, `tdd`, `wait-what` |
 | Anthropic, Copyright 2026 Anthropic PBC | Apache-2.0 | `skill-creator` |
 | Microsoft, derived from `microsoft/playwright-cli` and adapted for the Codex skill collection | Apache-2.0; preserve the upstream NOTICE | `playwright` |
 | Apache-2.0, publisher/copyright not stated in the supplied license | Apache-2.0 | `frontend-design`, `security-best-practices` |
@@ -34,3 +34,6 @@ Exact per-skill origin, license and bundled digest fields are in [stack.json](st
 ## Excluded local assets
 
 `find-skills` (no clear license basis found), `read-pc-config-env` (machine-specific, with spoofed-hardware details) and `reverse-engineer-anything` (license not established) were not copied. Exclusions and reasons are recorded in the inventory; exclusion is not a legal conclusion about the original authors.
+
+
+v1.9 adds the first bounded Matt Pocock adaptation, `wait-what`, under the same frozen-source MIT copyright. The original 24 local-asset inventory remains closed; the new pilot is tracked in `audit/mattpocock-coverage.json` with its source, license and verification evidence.
