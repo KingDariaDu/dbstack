@@ -1,21 +1,21 @@
 {
   "schemaVersion": 1,
   "artifact": "mattpocock-adaptation-ledger",
-  "releasedBy": "v1.11.0",
-  "updatedAt": "2026-12-28T04:52:20.820Z",
+  "releasedBy": "v1.12.0",
+  "updatedAt": "2026-12-28T05:12:37.412Z",
   "sourceLock": "upstream/MATTPOCOCK_UPSTREAM.json",
   "upstreamCommit": "a4351dd7ce7ab86cc94a183efb05abaccbae2470",
   "auditMatrix": "audit/mattpocock-skills.json",
   "summary": {
     "total": 39,
-    "adaptedAndVerified": 10,
-    "acceptedNotYetAdapted": 5,
+    "adaptedAndVerified": 14,
+    "acceptedNotYetAdapted": 0,
     "existingBaselineRetained": 8,
-    "referenceOnly": 15,
+    "referenceOnly": 16,
     "rejected": 1,
     "modelCalls": 0
   },
-  "verificationScope": "This ledger records static audits and bounded packaged-DSH 0.4.0-rc.1 filesystem-provider discovery/invocation-policy evidence for the adapted skills. It is not a model-compliance, trigger-quality, research-quality, or outcome-improvement claim. Ten adapted items have provider/guard evidence according to their own evidence records; existing baseline items are retained by M3, not newly adapted.",
+  "verificationScope": "This ledger records static audits and bounded packaged-DSH 0.4.0-rc.1 filesystem-provider discovery/invocation-policy evidence for the adapted skills. It is not a model-compliance, trigger-quality, research-quality, or outcome-improvement claim. Ten adapted items have provider/guard evidence according to their own evidence records; existing baseline items are retained by M3, not newly adapted. v1.12.0 adds only the four final low-risk user-invoked productivity adaptations and their actual packaged-provider guard evidence; pr remains reference-only pending independent license/provenance resolution. Final summary has no accepted-unadapted item. Evidence remains provider loading/policy and static DSH contracts, not model behavior or external tracker integration.",
   "baselineReview": "audit/mattpocock-baseline-review.json",
   "items": [
     {
@@ -177,8 +177,10 @@
       "sourcePath": "skills/engineering/pr/SKILL.md",
       "sourcePolicy": "model-invocable",
       "rationale": "主要产出 PR 正文草稿而非自动写入；CREDITS.md 说明部分文案几乎逐字取自 Dex Horthy 的 show-me，必须保留署名并在适配前核对许可。",
-      "disposition": "accepted-not-yet-adapted",
-      "residual": "M5 reviewed the template as low-execution-risk writing guidance, but deferred adaptation: its CREDITS.md says the Summary visual menu is reproduced almost verbatim from Dex Horthy's show-me. The upstream Matt MIT license is locked, while permission/notice coverage for that inherited part was not independently verified; do not redistribute a copy as verified until that is resolved."
+      "disposition": "reference-only",
+      "residual": "Not copied, installed or verified as an adaptation. Upstream/mattpocock retains the frozen source. Permission/notice coverage for the inherited show-me template portion was not independently verified; that is the sole reason it remains reference-only at final review.",
+      "finalDispositionRelease": "v1.12.0",
+      "dispositionReason": "M7 final review: kept out of the installable package because the inherited show-me template portion has no independently verified permission/notice coverage beyond the Matt MIT license. The snapshot stays available for reading; a later license resolution could justify a new reviewed upgrade."
     },
     {
       "id": "engineering/prototype",
@@ -560,8 +562,28 @@
       "sourcePath": "skills/productivity/grill-me/SKILL.md",
       "sourcePolicy": "user-only",
       "rationale": "仅一行委托给 grilling 的访谈入口；适配点主要是 DSH 的 skill 工具名称及用户发起语义，必须保留 user-only 可见性证据。",
-      "disposition": "accepted-not-yet-adapted",
-      "residual": "Audited as a later candidate only; not copied, installed or behavior-verified in M4."
+      "disposition": "adapted-verified",
+      "residual": "M7 adaptation complete under the stated DSH boundary; see final review for remaining limitations.",
+      "adaptedPath": "skills/grill-me",
+      "adaptedName": "grill-me",
+      "invocation": {
+        "modelInvocable": false,
+        "userInvocable": true
+      },
+      "adaptation": "user-invoked-dsh-alias-for-grilling",
+      "supportFilesPreserved": [
+        "agents/openai.yaml"
+      ],
+      "license": "MIT",
+      "evidence": {
+        "kind": "dsh-filesystem-provider-and-static-dsh-adaptation",
+        "test": "tests/mattpocock-final-review.test.mjs",
+        "runtime": "DSH 0.4.0-rc.1 packaged provider / Electron Node v24.22.3 / Windows",
+        "observedAt": "2026-12-28T05:12:37.412Z",
+        "result": "Shipped provider probe: 97 candidates, 97 loaded, 84 modelInvocable, 97 userInvocable, hiddenFromModel includes all four. Disposable four-skill probe: loaded=4, modelInvocable=0, userInvocable=4; removing handoff guard exposed only handoff (modelInvocable=1). No model called.",
+        "release": "v1.12.0"
+      },
+      "limits": "No real model session, lesson generation, browser opening, real handoff secret test, questionnaire write or external send was performed. Provider loading and user-only guards are verified; these are instruction contracts, not runtime enforcement or a quality claim."
     },
     {
       "id": "productivity/grilling",
@@ -584,8 +606,28 @@
       "sourcePath": "skills/productivity/handoff/SKILL.md",
       "sourcePolicy": "user-only",
       "rationale": "只写临时目录交接文档，不提交仓库；需验证 Windows 临时路径、敏感信息脱敏 instruction 和 skill 引用，不能声称运行时自动保证脱敏。",
-      "disposition": "accepted-not-yet-adapted",
-      "residual": "Audited as a later candidate only; not copied, installed or behavior-verified in M4."
+      "disposition": "adapted-verified",
+      "residual": "M7 adaptation complete under the stated DSH boundary; see final review for remaining limitations.",
+      "adaptedPath": "skills/handoff",
+      "adaptedName": "handoff",
+      "invocation": {
+        "modelInvocable": false,
+        "userInvocable": true
+      },
+      "adaptation": "user-invoked-redaction-aware-temporary-handoff",
+      "supportFilesPreserved": [
+        "agents/openai.yaml"
+      ],
+      "license": "MIT",
+      "evidence": {
+        "kind": "dsh-filesystem-provider-and-static-dsh-adaptation",
+        "test": "tests/mattpocock-final-review.test.mjs",
+        "runtime": "DSH 0.4.0-rc.1 packaged provider / Electron Node v24.22.3 / Windows",
+        "observedAt": "2026-12-28T05:12:37.412Z",
+        "result": "Shipped provider probe: 97 candidates, 97 loaded, 84 modelInvocable, 97 userInvocable, hiddenFromModel includes all four. Disposable four-skill probe: loaded=4, modelInvocable=0, userInvocable=4; removing handoff guard exposed only handoff (modelInvocable=1). No model called.",
+        "release": "v1.12.0"
+      },
+      "limits": "No real model session, lesson generation, browser opening, real handoff secret test, questionnaire write or external send was performed. Provider loading and user-only guards are verified; these are instruction contracts, not runtime enforcement or a quality claim."
     },
     {
       "id": "productivity/teach",
@@ -596,8 +638,31 @@
       "sourcePath": "skills/productivity/teach/SKILL.md",
       "sourcePolicy": "user-only",
       "rationale": "读写当前教学目录里的任务/资源/学习记录和 HTML 参考，是用户发起的多会话状态流程；与现有 pstack-teach 存在语义近撞名，必须触发共存评审和命名决策后才安装。",
-      "disposition": "accepted-not-yet-adapted",
-      "residual": "Audited as a later candidate only; not copied, installed or behavior-verified in M4."
+      "disposition": "adapted-verified",
+      "residual": "M7 adaptation complete under the stated DSH boundary; see final review for remaining limitations.",
+      "adaptedPath": "skills/teach",
+      "adaptedName": "teach",
+      "invocation": {
+        "modelInvocable": false,
+        "userInvocable": true
+      },
+      "adaptation": "user-invoked-local-stateful-learning-workspace",
+      "supportFilesPreserved": [
+        "agents/openai.yaml",
+        "MISSION-FORMAT.md",
+        "RESOURCES-FORMAT.md",
+        "LEARNING-RECORD-FORMAT.md"
+      ],
+      "license": "MIT",
+      "evidence": {
+        "kind": "dsh-filesystem-provider-and-static-dsh-adaptation",
+        "test": "tests/mattpocock-final-review.test.mjs",
+        "runtime": "DSH 0.4.0-rc.1 packaged provider / Electron Node v24.22.3 / Windows",
+        "observedAt": "2026-12-28T05:12:37.412Z",
+        "result": "Shipped provider probe: 97 candidates, 97 loaded, 84 modelInvocable, 97 userInvocable, hiddenFromModel includes all four. Disposable four-skill probe: loaded=4, modelInvocable=0, userInvocable=4; removing handoff guard exposed only handoff (modelInvocable=1). No model called.",
+        "release": "v1.12.0"
+      },
+      "limits": "No real model session, lesson generation, browser opening, real handoff secret test, questionnaire write or external send was performed. Provider loading and user-only guards are verified; these are instruction contracts, not runtime enforcement or a quality claim."
     },
     {
       "id": "productivity/to-questionnaire",
@@ -608,8 +673,28 @@
       "sourcePath": "skills/productivity/to-questionnaire/SKILL.md",
       "sourcePolicy": "user-only",
       "rationale": "只起草问卷 Markdown，先问收件对象与所需信息。DSH 可直接提问和写文件；需验证交互入口及文件名/路径约束，不默认外发问卷。",
-      "disposition": "accepted-not-yet-adapted",
-      "residual": "Audited as a later candidate only; not copied, installed or behavior-verified in M4."
+      "disposition": "adapted-verified",
+      "residual": "M7 adaptation complete under the stated DSH boundary; see final review for remaining limitations.",
+      "adaptedPath": "skills/to-questionnaire",
+      "adaptedName": "to-questionnaire",
+      "invocation": {
+        "modelInvocable": false,
+        "userInvocable": true
+      },
+      "adaptation": "user-invoked-interview-and-local-questionnaire-draft",
+      "supportFilesPreserved": [
+        "agents/openai.yaml"
+      ],
+      "license": "MIT",
+      "evidence": {
+        "kind": "dsh-filesystem-provider-and-static-dsh-adaptation",
+        "test": "tests/mattpocock-final-review.test.mjs",
+        "runtime": "DSH 0.4.0-rc.1 packaged provider / Electron Node v24.22.3 / Windows",
+        "observedAt": "2026-12-28T05:12:37.412Z",
+        "result": "Shipped provider probe: 97 candidates, 97 loaded, 84 modelInvocable, 97 userInvocable, hiddenFromModel includes all four. Disposable four-skill probe: loaded=4, modelInvocable=0, userInvocable=4; removing handoff guard exposed only handoff (modelInvocable=1). No model called.",
+        "release": "v1.12.0"
+      },
+      "limits": "No real model session, lesson generation, browser opening, real handoff secret test, questionnaire write or external send was performed. Provider loading and user-only guards are verified; these are instruction contracts, not runtime enforcement or a quality claim."
     },
     {
       "id": "productivity/wait-what",
@@ -675,5 +760,6 @@
     }
   ],
   "toolCoupledReview": "audit/mattpocock-tool-coupled-review.json",
-  "trackerFlowsReview": "audit/mattpocock-tracker-flows-review.json"
+  "trackerFlowsReview": "audit/mattpocock-tracker-flows-review.json",
+  "finalReview": "audit/mattpocock-final-review.json"
 }

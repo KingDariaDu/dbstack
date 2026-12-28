@@ -2,6 +2,19 @@
 
 All milestones are separate releases. `captured` or `planned` does not mean implemented or verified.
 
+## [v1.12.0] — 2026-12-28 — M7 final review and four bounded user-invoked adaptations
+
+### Added
+
+- Four Matt Pocock user-only adaptations under the frozen MIT source, each with upstream `agents/openai.yaml` preserved: `grill-me` (DSH `skill` alias to real `grilling`), `handoff` (redaction-aware handoff draft in the actual OS temp directory), `teach` (stateful local teaching workspace preserving MISSION/RESOURCES/LEARNING-RECORD formats), and `to-questionnaire` (two recipient/need exchanges, then a local Markdown draft, never auto-sent).
+- `audit/mattpocock-final-review.json`, `docs/mattpocock-final-review.zh-CN.md`, `tests/mattpocock-final-review.test.mjs`; `docs/reconciliation-v1.12.zh-CN.md`; current v1.12 verification and archived v1.11 verification.
+
+### Changed
+
+- Stack/package 1.12.0, 97 skills (four added). Final Matt ledger: **14 adapted-verified, 8 existing-baseline-retained, 16 reference-only, 1 rejected, 0 accepted-not-yet-adapted**. `engineering/pr` becomes reference-only at final review pending independent license/notice resolution for its inherited show-me template portion; it is not copied or installed. The frozen M2 source decision matrix is preserved as history.
+- Real installed DSH 0.4.0-rc.1 packaged provider: **97/97 candidates loaded, 84 model-invocable, 97 user-invocable, pstack 62/62**; hidden 13. Isolated four-skill copy: 4/4 loaded, 0 model-invocable; removing only handoff’s guard exposes only that skill. Verification now checks final-disposition totals, final-review-to-ledger consistency and that reference-only items claim no packaged adaptation.
+- Both pstack partials remain unchanged: ledger 73 items / 61 verified / 2 partial. No live model call, upstream installer/script execution, external write or installed-profile change. Evidence is provider loading/policy and static contracts, not model compliance or learning quality.
+
 ## [v1.11.0] — 2026-12-28 — M6 tracker/local workflow group: five bounded guidance adaptations
 
 ### Added

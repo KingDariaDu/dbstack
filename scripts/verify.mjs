@@ -72,6 +72,17 @@ async function main() {
     check(skill && skill.path === item.adaptedPath && skill.origin === 'third-party:Matt Pocock', `${item.name}: Matt adapted manifest pointer differs`);
     if (skill) { const dir = path.join(REPO_ROOT, skill.path); check(await text(path.join(dir, 'LICENSE')) === await text(path.join(mattUpstream, 'LICENSE')), `${item.name}: same-source MIT license differs`); check(item.evidence?.test && await pathExists(path.join(REPO_ROOT, item.evidence.test)), `${item.name}: adaptation evidence missing`); }
   }
+  const dispositionCounts = Object.fromEntries(['adapted-verified', 'existing-baseline-retained', 'reference-only', 'rejected'].map((key) => [key, mattLedger.items.filter((item) => item.disposition === key).length]));
+  check(dispositionCounts['adapted-verified'] + dispositionCounts['existing-baseline-retained'] + dispositionCounts['reference-only'] + dispositionCounts.rejected === 39, 'Matt final dispositions must account for all 39 items');
+  check(mattLedger.summary.adaptedAndVerified === dispositionCounts['adapted-verified'] && mattLedger.summary.existingBaselineRetained === dispositionCounts['existing-baseline-retained'] && mattLedger.summary.referenceOnly === dispositionCounts['reference-only'] && mattLedger.summary.rejected === dispositionCounts.rejected && mattLedger.summary.acceptedNotYetAdapted === 0, 'Matt final disposition counts differ from its summary');
+  check(mattLedger.items.every((item) => !item.adaptedPath || item.disposition === 'adapted-verified'), 'Only adapted-verified Matt items may claim a packaged path');
+  check(typeof mattLedger.finalReview === 'string' && await pathExists(path.join(REPO_ROOT, mattLedger.finalReview)), 'Matt final review artifact missing');
+  if (typeof mattLedger.finalReview === 'string' && await pathExists(path.join(REPO_ROOT, mattLedger.finalReview))) {
+    const finalReview = await readJson(path.join(REPO_ROOT, mattLedger.finalReview));
+    check(finalReview.artifact === 'mattpocock-final-review' && finalReview.upstreamCommit === mattLock.commit && finalReview.summary?.total === 39 && finalReview.summary?.acceptedNotYetAdapted === 0, 'Matt final review identity/count differs');
+    check(JSON.stringify(finalReview.allItemDecisions) === JSON.stringify(mattLedger.items.map((item) => ({ id: item.id, disposition: item.disposition }))), 'Matt final review item dispositions differ from the ledger');
+    check(['adaptedAndVerified', 'existingBaselineRetained', 'referenceOnly', 'rejected', 'acceptedNotYetAdapted', 'modelCalls'].every((key) => finalReview.summary[key] === mattLedger.summary[key]), 'Matt final review summary differs from the ledger');
+  }
   const byId = new Map(coverage.items.map((item) => [item.id, item]));
   const upstreamSkills = (await fs.readdir(path.join(upstream, 'skills'), { withFileTypes: true })).filter((e) => e.isDirectory()).map((e) => e.name).sort();
   for (const name of upstreamSkills) check(byId.has(`skill:${name}`), `coverage missing upstream skill ${name}`);
@@ -140,7 +151,7 @@ async function main() {
     check(!item.adaptedPath && !item.adaptedPaths && (item.verification || []).length === 0, `${item.id}: non-adapted item claims adaptation evidence`);
   }
   const rec = coverage.reconciliation;
-  check(rec?.release === 'v1.11.0' && rec.lockedCommit === lock.commit && rec.lockedVersion === lock.pluginVersion, 'coverage reconciliation is not tied to the locked release');
+  check(rec?.release === 'v1.12.0' && rec.lockedCommit === lock.commit && rec.lockedVersion === lock.pluginVersion, 'coverage reconciliation is not tied to the locked release');
   check(rec?.counts?.verified === verified.length && rec?.counts?.partiallyAdapted === partial.length && rec?.counts?.referenceOnly === referenceOnly.length && rec?.counts?.explicitlyExcluded === excluded.length && rec?.counts?.unreconciled === 0, 'coverage reconciliation counts differ from items');
   check(verified.length + partial.length + referenceOnly.length + excluded.length === coverage.items.length, 'not every coverage item has a final disposition');
   check(coverage.summary.referenceOnly === referenceOnly.length && coverage.summary.explicitlyExcluded === excluded.length && coverage.summary.unreconciled === 0, 'coverage summary reconciliation counts differ');

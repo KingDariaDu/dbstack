@@ -42,7 +42,7 @@ test('Matt ledger reconciles all 39 frozen decisions and retains the original wa
     assert.ok(item.rationale.length > 20, item.id + ' needs a recorded rationale');
   }
   const adapted = ledger.items.filter((item) => item.disposition === 'adapted-verified');
-  assert.deepEqual(adapted.map((item) => item.name), ['ask-matt', 'implement', 'prototype', 'research', 'retro', 'to-spec', 'to-tickets', 'triage', 'wait-what', 'writing-for-agents']);
+  assert.deepEqual(adapted.map((item) => item.name), ['ask-matt', 'implement', 'prototype', 'research', 'retro', 'to-spec', 'to-tickets', 'triage', 'grill-me', 'handoff', 'teach', 'to-questionnaire', 'wait-what', 'writing-for-agents']);
   const wait = adapted.find((item) => item.name === 'wait-what');
   assert.equal(wait.adaptedPath, localSkill);
   assert.equal(wait.sourcePath, upstreamSkill + '/SKILL.md');
@@ -50,11 +50,11 @@ test('Matt ledger reconciles all 39 frozen decisions and retains the original wa
   assert.equal(wait.invocation.userInvocable, true);
   assert.equal(wait.evidence.test, 'tests/mattpocock-wait-what.test.mjs');
   assert.match(wait.evidence.result, /84 candidates.*84 loaded|84.*loaded.*84/);
-  assert.equal(ledger.items.filter((item) => item.disposition === 'accepted-not-yet-adapted').length, 5);
+  assert.equal(ledger.items.filter((item) => item.disposition === 'accepted-not-yet-adapted').length, 0);
   assert.equal(ledger.items.filter((item) => item.disposition === 'existing-baseline-retained').length, 8);
-  assert.equal(ledger.items.filter((item) => item.disposition === 'reference-only').length, 15);
+  assert.equal(ledger.items.filter((item) => item.disposition === 'reference-only').length, 16);
   assert.equal(ledger.items.filter((item) => item.disposition === 'rejected').length, 1);
-  assert.deepEqual(ledger.summary, { total: 39, adaptedAndVerified: 10, acceptedNotYetAdapted: 5, existingBaselineRetained: 8, referenceOnly: 15, rejected: 1, modelCalls: 0 });
+  assert.deepEqual(ledger.summary, { total: 39, adaptedAndVerified: 14, acceptedNotYetAdapted: 0, existingBaselineRetained: 8, referenceOnly: 16, rejected: 1, modelCalls: 0 });
   assert.match(ledger.verificationScope, /no.*model.*compliance|not.*model|provider/i);
 });
 
@@ -71,7 +71,7 @@ test('installed rc1 provider loads the shipped pilot as user-only and removing i
   assert.equal(shipped.candidates, manifest.skills.length);
   assert.equal(shipped.loaded, manifest.skills.length);
   assert.equal(shipped.userInvocable, manifest.skills.length);
-  assert.deepEqual(shipped.hiddenFromModel, ['ask-matt', 'grill-with-docs', 'implement', 'retro', 'setup-matt-pocock-skills', 'to-spec', 'to-tickets', 'triage', 'wait-what']);
+  assert.deepEqual(shipped.hiddenFromModel, ['ask-matt', 'grill-me', 'grill-with-docs', 'handoff', 'implement', 'retro', 'setup-matt-pocock-skills', 'teach', 'to-questionnaire', 'to-spec', 'to-tickets', 'triage', 'wait-what']);
   const temp = await fs.mkdtemp(path.join(os.tmpdir(), 'dbstack-wait-what-policy-'));
   try {
     const root = path.join(temp, 'skills'); const only = path.join(root, 'wait-what');

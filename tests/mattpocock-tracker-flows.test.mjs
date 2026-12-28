@@ -53,8 +53,8 @@ test('M6 packages only MIT-licensed, explicitly bounded adaptations of the five 
     assert.ok(name === 'ask-matt' ? main.includes('# Ask Matt for DSH') : main.indexOf(boundary) >= 0, name + ': missing boundary');
     assert.equal(main.includes('Skill tool'), false, name + ': old host invocation remains');
   }
-  assert.deepEqual(ledger.summary, { total: 39, adaptedAndVerified: 10, acceptedNotYetAdapted: 5, existingBaselineRetained: 8, referenceOnly: 15, rejected: 1, modelCalls: 0 });
-  assert.equal(ledger.releasedBy, 'v1.11.0');
+  assert.deepEqual(ledger.summary, { total: 39, adaptedAndVerified: 14, acceptedNotYetAdapted: 0, existingBaselineRetained: 8, referenceOnly: 16, rejected: 1, modelCalls: 0 });
+  assert.equal(ledger.releasedBy, 'v1.12.0');
   assert.equal(ledger.trackerFlowsReview, 'audit/mattpocock-tracker-flows-review.json');
 });
 
@@ -126,5 +126,5 @@ test('installed DSH provider loads five M6 user-invoked skills and removing impl
   const shipped = probe(path.join(ROOT, 'skills'));
   assert.equal(shipped.candidates, manifest.skills.length); assert.equal(shipped.loaded, manifest.skills.length);
   assert.equal(shipped.modelInvocable, 84); assert.equal(shipped.userInvocable, manifest.skills.length);
-  assert.deepEqual(shipped.hiddenFromModel, review.providerProbe.repository.hiddenFromModel);
+  assert.deepEqual(shipped.hiddenFromModel, ['ask-matt', 'grill-me', 'grill-with-docs', 'handoff', 'implement', 'retro', 'setup-matt-pocock-skills', 'teach', 'to-questionnaire', 'to-spec', 'to-tickets', 'triage', 'wait-what']);
 });

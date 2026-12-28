@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "name": "dbstack",
-  "version": "1.11.0",
-  "description": "dbstack v1.11: portable DSH-native engineering stack. Six Matt Pocock milestones add five user-invoked tracker/local workflow adaptations to ten adapted+verified items; pstack remains 61 verified + 2 partial. Evidence is provider loading and static adaptation boundaries, not model behavior or live tracker writes.",
+  "version": "1.12.0",
+  "description": "dbstack v1.12: portable DSH-native engineering stack. Final Matt Pocock audit release adapts 14 of 39 items with truthful DSH contracts; pstack remains 61 verified + 2 partial. Evidence is provider loading and static adaptation boundaries, not model behavior or live tracker writes.",
   "license": "MIT",
   "repository": "https://github.com/KingDariaDu/dbstack",
-  "releaseChannel": "v1.11.0: M6 tracker/local workflows; ten Matt adapted+verified; five accepted pending; evidence is packaged-provider loading/guards and static DSH boundary contracts, no live model or tracker write validation",
+  "releaseChannel": "v1.12.0: final Matt audit adaptation milestone; fourteen adapted+verified, eight baseline retained, sixteen reference-only, one rejected; no accepted-unadapted item; local/provider evidence only",
   "requires": {
     "dshTested": [
       "0.4.0-alpha.1",
@@ -854,6 +854,42 @@
       "upstreamName": "ask-matt",
       "upstreamPath": "upstream/mattpocock/skills/engineering/ask-matt/SKILL.md",
       "adaptation": "dsh-route-advice-only-over-shipped-skills"
+    },
+    {
+      "name": "grill-me",
+      "path": "skills/grill-me",
+      "origin": "third-party:Matt Pocock",
+      "license": "MIT",
+      "upstreamName": "grill-me",
+      "upstreamPath": "upstream/mattpocock/skills/productivity/grill-me/SKILL.md",
+      "adaptation": "user-invoked-dsh-alias-for-grilling"
+    },
+    {
+      "name": "handoff",
+      "path": "skills/handoff",
+      "origin": "third-party:Matt Pocock",
+      "license": "MIT",
+      "upstreamName": "handoff",
+      "upstreamPath": "upstream/mattpocock/skills/productivity/handoff/SKILL.md",
+      "adaptation": "user-invoked-redaction-aware-temporary-handoff"
+    },
+    {
+      "name": "teach",
+      "path": "skills/teach",
+      "origin": "third-party:Matt Pocock",
+      "license": "MIT",
+      "upstreamName": "teach",
+      "upstreamPath": "upstream/mattpocock/skills/productivity/teach/SKILL.md",
+      "adaptation": "user-invoked-local-stateful-learning-workspace"
+    },
+    {
+      "name": "to-questionnaire",
+      "path": "skills/to-questionnaire",
+      "origin": "third-party:Matt Pocock",
+      "license": "MIT",
+      "upstreamName": "to-questionnaire",
+      "upstreamPath": "upstream/mattpocock/skills/productivity/to-questionnaire/SKILL.md",
+      "adaptation": "user-invoked-interview-and-local-questionnaire-draft"
     }
   ],
   "plugins": [
@@ -872,7 +908,7 @@
     "pluginInstallation": "manual; skill pack via scripts/install.mjs or plugin_manager/CLI; optional preset bundle installations are explicit and not automatic",
     "platform": "Windows verified only; historical probes on DSH 0.4.0-alpha.1, current routing contract checked against 0.4.0-rc.1, and v1.7 relay on Node 24.15.0 with loopback fixtures",
     "maintenance": "node scripts/check-upstream.mjs compares the immutable pin with upstream main read-only; drift requires a new audited release.",
-    "mattPocockAdaptation": "as of v1.11: frozen 39-skill audit, rc1 invocation evidence and 10 adapted+verified skills (writing-for-agents, research, retro, prototype, wait-what, to-spec, to-tickets, triage, implement, ask-matt); 5 accepted pending, 8 baseline retained, 15 reference-only, 1 rejected. Evidence is provider loading/policy and static adaptation contracts, not model behavior or external tracker integration."
+    "mattPocockAdaptation": "as of v1.12 final: frozen 39-skill audit, rc1 invocation evidence and 14 adapted+verified skills; 8 baseline retained, 16 reference-only (including pr with unresolved inherited-template license/notice coverage), 1 rejected, 0 accepted-unadapted. Evidence is packaged provider loading/policy and static adaptation contracts, not model behavior, lesson quality or external tracker integration."
   },
   "optionalBundles": [
     {

@@ -436,5 +436,5 @@ test('bundled example config is valid and inert, and the skill keeps its partial
   assert.match(item.residual, /no bots provisioned/);
   assert.equal(coverage.summary.verifiedAdaptations, 61);
   assert.equal(coverage.summary.partiallyAdapted, 2);
-  assert.equal(coverage.reconciliation.release, 'v1.11.0');
+  assert.equal(coverage.reconciliation.release, 'v1.12.0');
 });

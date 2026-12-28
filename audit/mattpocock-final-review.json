@@ -1,0 +1,395 @@
+{
+  "schemaVersion": 1,
+  "artifact": "mattpocock-final-review",
+  "upstreamCommit": "a4351dd7ce7ab86cc94a183efb05abaccbae2470",
+  "observedAt": "2026-12-28T05:12:37.412Z",
+  "release": "v1.12.0",
+  "scope": "M7 final review of the frozen 39-item audit. This release adapts four low-risk productivity entries, records the license-gated engineering/pr source as reference-only, and supplies an evidence-bounded final disposition for every item. It does not alter the frozen source or install into a live profile.",
+  "summary": {
+    "total": 39,
+    "adaptedAndVerified": 14,
+    "existingBaselineRetained": 8,
+    "referenceOnly": 16,
+    "rejected": 1,
+    "acceptedNotYetAdapted": 0,
+    "modelCalls": 0
+  },
+  "finalReviewItems": [
+    {
+      "id": "productivity/grill-me",
+      "name": "grill-me",
+      "bucket": "productivity",
+      "finalDisposition": "adapted-verified",
+      "upstreamMain": "upstream/mattpocock/skills/productivity/grill-me/SKILL.md",
+      "adaptedPath": "skills/grill-me",
+      "kind": "user-invoked-one-line-dsh-grilling-alias",
+      "upstreamMainSha256": "caaf8b8de1684f96e26b28f3c29189db5c89cce4b73e1c93d86164f66ef88637",
+      "localMainSha256": "069cbdbf657fc41b3b955bcbf7ba97e60fe25ef34b2c6fcedaa335337c9f8b0f",
+      "localLicenseSha256": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
+      "rootLicenseSha256": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
+      "supportFilesPreserved": [
+        "agents/openai.yaml"
+      ],
+      "verified": [
+        "Installed provider loads this user-invocable-only skill; removing the guard in a disposable isolated copy exposes that skill to model invocation.",
+        "The adapted main includes an explicit DSH execution boundary; local LICENSE and support metadata match the frozen source/root license."
+      ],
+      "limits": [
+        "No real model session, lesson generation, browser opening, real handoff secret test, questionnaire write or external send was performed. Contract checks do not establish instruction compliance or teaching quality."
+      ]
+    },
+    {
+      "id": "productivity/handoff",
+      "name": "handoff",
+      "bucket": "productivity",
+      "finalDisposition": "adapted-verified",
+      "upstreamMain": "upstream/mattpocock/skills/productivity/handoff/SKILL.md",
+      "adaptedPath": "skills/handoff",
+      "kind": "user-invoked-redacted-temporary-handoff-document",
+      "upstreamMainSha256": "b6976f8159ee2d55c4810f955bbf6e16183c80ffcaff6f9627c0d7b6fa96fb05",
+      "localMainSha256": "684b9d174014aa297c0f8e3a367be0041e7f0256a58b4356f0024ad17e912256",
+      "localLicenseSha256": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
+      "rootLicenseSha256": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
+      "supportFilesPreserved": [
+        "agents/openai.yaml"
+      ],
+      "verified": [
+        "Installed provider loads this user-invocable-only skill; removing the guard in a disposable isolated copy exposes that skill to model invocation.",
+        "The adapted main includes an explicit DSH execution boundary; local LICENSE and support metadata match the frozen source/root license."
+      ],
+      "limits": [
+        "No real model session, lesson generation, browser opening, real handoff secret test, questionnaire write or external send was performed. Contract checks do not establish instruction compliance or teaching quality."
+      ]
+    },
+    {
+      "id": "productivity/teach",
+      "name": "teach",
+      "bucket": "productivity",
+      "finalDisposition": "adapted-verified",
+      "upstreamMain": "upstream/mattpocock/skills/productivity/teach/SKILL.md",
+      "adaptedPath": "skills/teach",
+      "kind": "user-invoked-stateful-local-teaching-workspace",
+      "upstreamMainSha256": "daddaa2b6bfad40135e2b422be1b9a6e8b240552d39177264c56ead9b3284add",
+      "localMainSha256": "031c1dfc2cba49f96b1af02b6e92215cde24657cab2284b01414e4a8e6e37575",
+      "localLicenseSha256": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
+      "rootLicenseSha256": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
+      "supportFilesPreserved": [
+        "agents/openai.yaml",
+        "MISSION-FORMAT.md",
+        "RESOURCES-FORMAT.md",
+        "LEARNING-RECORD-FORMAT.md"
+      ],
+      "verified": [
+        "Installed provider loads this user-invocable-only skill; removing the guard in a disposable isolated copy exposes that skill to model invocation.",
+        "The adapted main includes an explicit DSH execution boundary; local LICENSE and support metadata match the frozen source/root license."
+      ],
+      "limits": [
+        "No real model session, lesson generation, browser opening, real handoff secret test, questionnaire write or external send was performed. Contract checks do not establish instruction compliance or teaching quality."
+      ]
+    },
+    {
+      "id": "productivity/to-questionnaire",
+      "name": "to-questionnaire",
+      "bucket": "productivity",
+      "finalDisposition": "adapted-verified",
+      "upstreamMain": "upstream/mattpocock/skills/productivity/to-questionnaire/SKILL.md",
+      "adaptedPath": "skills/to-questionnaire",
+      "kind": "user-invoked-recipient-interview-and-local-markdown-draft",
+      "upstreamMainSha256": "b5eb929842ee0e93d867c5e906d183d350f2f2d149eaeaa86967d94d8eda1d3b",
+      "localMainSha256": "f82f9a91013f2cec31fde8d242c870c8020d4cb4fce1bda9da1523b6b3041903",
+      "localLicenseSha256": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
+      "rootLicenseSha256": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
+      "supportFilesPreserved": [
+        "agents/openai.yaml"
+      ],
+      "verified": [
+        "Installed provider loads this user-invocable-only skill; removing the guard in a disposable isolated copy exposes that skill to model invocation.",
+        "The adapted main includes an explicit DSH execution boundary; local LICENSE and support metadata match the frozen source/root license."
+      ],
+      "limits": [
+        "No real model session, lesson generation, browser opening, real handoff secret test, questionnaire write or external send was performed. Contract checks do not establish instruction compliance or teaching quality."
+      ]
+    },
+    {
+      "id": "engineering/pr",
+      "name": "pr",
+      "bucket": "engineering",
+      "sourceDecision": "accept-for-adaptation",
+      "finalDisposition": "reference-only",
+      "upstreamMain": "upstream/mattpocock/skills/engineering/pr/SKILL.md",
+      "upstreamMainSha256": "ab63f1cf78647389edcd386c9427c5dfca27ed2836930c24773ffee834c19bcd",
+      "reason": "M7 final review: kept out of the installable package because the inherited show-me template portion has no independently verified permission/notice coverage beyond the Matt MIT license. The snapshot stays available for reading; a later license resolution could justify a new reviewed upgrade.",
+      "limits": [
+        "Not promoted, not adapted, not installed. No independent permission/notice conclusion is asserted; this is a conservative redistribution gate."
+      ]
+    }
+  ],
+  "allItemDecisions": [
+    {
+      "id": "engineering/ask-matt",
+      "disposition": "adapted-verified"
+    },
+    {
+      "id": "engineering/code-review",
+      "disposition": "existing-baseline-retained"
+    },
+    {
+      "id": "engineering/codebase-design",
+      "disposition": "existing-baseline-retained"
+    },
+    {
+      "id": "engineering/diagnosing-bugs",
+      "disposition": "existing-baseline-retained"
+    },
+    {
+      "id": "engineering/domain-modeling",
+      "disposition": "existing-baseline-retained"
+    },
+    {
+      "id": "engineering/grill-with-docs",
+      "disposition": "existing-baseline-retained"
+    },
+    {
+      "id": "engineering/implement",
+      "disposition": "adapted-verified"
+    },
+    {
+      "id": "engineering/implement-spec",
+      "disposition": "reference-only"
+    },
+    {
+      "id": "engineering/improve-codebase-architecture",
+      "disposition": "reference-only"
+    },
+    {
+      "id": "engineering/pr",
+      "disposition": "reference-only"
+    },
+    {
+      "id": "engineering/prototype",
+      "disposition": "adapted-verified"
+    },
+    {
+      "id": "engineering/research",
+      "disposition": "adapted-verified"
+    },
+    {
+      "id": "engineering/retro",
+      "disposition": "adapted-verified"
+    },
+    {
+      "id": "engineering/setup-matt-pocock-skills",
+      "disposition": "existing-baseline-retained"
+    },
+    {
+      "id": "engineering/tdd",
+      "disposition": "existing-baseline-retained"
+    },
+    {
+      "id": "engineering/to-spec",
+      "disposition": "adapted-verified"
+    },
+    {
+      "id": "engineering/to-tickets",
+      "disposition": "adapted-verified"
+    },
+    {
+      "id": "engineering/triage",
+      "disposition": "adapted-verified"
+    },
+    {
+      "id": "engineering/wayfinder",
+      "disposition": "reference-only"
+    },
+    {
+      "id": "engineering/wizard",
+      "disposition": "reference-only"
+    },
+    {
+      "id": "in-progress/claude-handoff",
+      "disposition": "reference-only"
+    },
+    {
+      "id": "in-progress/ea",
+      "disposition": "reference-only"
+    },
+    {
+      "id": "in-progress/loop-me",
+      "disposition": "reference-only"
+    },
+    {
+      "id": "in-progress/perfect-docs",
+      "disposition": "reference-only"
+    },
+    {
+      "id": "in-progress/setup-ts-deep-modules",
+      "disposition": "reference-only"
+    },
+    {
+      "id": "in-progress/software-factory",
+      "disposition": "reference-only"
+    },
+    {
+      "id": "in-progress/writing-beats",
+      "disposition": "reference-only"
+    },
+    {
+      "id": "in-progress/writing-fragments",
+      "disposition": "reference-only"
+    },
+    {
+      "id": "in-progress/writing-shape",
+      "disposition": "reference-only"
+    },
+    {
+      "id": "misc/git-guardrails-claude-code",
+      "disposition": "rejected"
+    },
+    {
+      "id": "misc/migrate-to-shoehorn",
+      "disposition": "reference-only"
+    },
+    {
+      "id": "misc/scaffold-exercises",
+      "disposition": "reference-only"
+    },
+    {
+      "id": "productivity/grill-me",
+      "disposition": "adapted-verified"
+    },
+    {
+      "id": "productivity/grilling",
+      "disposition": "existing-baseline-retained"
+    },
+    {
+      "id": "productivity/handoff",
+      "disposition": "adapted-verified"
+    },
+    {
+      "id": "productivity/teach",
+      "disposition": "adapted-verified"
+    },
+    {
+      "id": "productivity/to-questionnaire",
+      "disposition": "adapted-verified"
+    },
+    {
+      "id": "productivity/wait-what",
+      "disposition": "adapted-verified"
+    },
+    {
+      "id": "productivity/writing-for-agents",
+      "disposition": "adapted-verified"
+    }
+  ],
+  "byBucket": {
+    "engineering": {
+      "total": 20,
+      "dispositions": {
+        "adapted-verified": 8,
+        "existing-baseline-retained": 7,
+        "reference-only": 5
+      }
+    },
+    "productivity": {
+      "total": 7,
+      "dispositions": {
+        "adapted-verified": 6,
+        "existing-baseline-retained": 1
+      }
+    },
+    "misc": {
+      "total": 3,
+      "dispositions": {
+        "rejected": 1,
+        "reference-only": 2
+      }
+    },
+    "in-progress": {
+      "total": 9,
+      "dispositions": {
+        "reference-only": 9
+      }
+    },
+    "deprecated": {
+      "total": 0,
+      "dispositions": {}
+    }
+  },
+  "completionBoundary": {
+    "achieved": [
+      "All 39 frozen skills have an audit disposition with no accepted-but-unadapted remainder.",
+      "Fourteen packaged adaptations have static DSH boundary evidence and, where applicable, actual provider invocation-policy evidence; the eight baseline skills remain separately classified as retained, not newly adapted.",
+      "Sixteen higher-risk or unresolved source entries remain reference-only and one is rejected; none is installed by pretending native DSH capabilities exist.",
+      "License, source provenance, test scope and residual limitations are recorded per milestone; the pstack ledger remains separate."
+    ],
+    "notClaimed": [
+      "That all upstream skills are installable or equivalent in DSH.",
+      "That instructions guarantee model compliance, writing quality, teaching outcomes, correct secret redaction or safe behavior under every prompt.",
+      "That real LLM workflows, external tracker writes, community contact, browser lessons, real secrets or live bot provisioning were validated.",
+      "That unresolved third-party inherited-template permission can be inferred from the Matt root MIT license."
+    ]
+  },
+  "providerProbe": {
+    "runtime": "DSH 0.4.0-rc.1 packaged dsh-skill-filesystem provider / Electron Node v24.22.3 / Windows",
+    "observedAt": "2026-12-28T05:12:37.412Z",
+    "repository": {
+      "candidates": 97,
+      "loaded": 97,
+      "modelInvocable": 84,
+      "userInvocable": 97,
+      "pstackTotal": 62,
+      "pstackModelInvocable": 62,
+      "hiddenFromModel": [
+        "ask-matt",
+        "grill-me",
+        "grill-with-docs",
+        "handoff",
+        "implement",
+        "retro",
+        "setup-matt-pocock-skills",
+        "teach",
+        "to-questionnaire",
+        "to-spec",
+        "to-tickets",
+        "triage",
+        "wait-what"
+      ]
+    },
+    "isolatedFour": {
+      "skills": [
+        "grill-me",
+        "handoff",
+        "teach",
+        "to-questionnaire"
+      ],
+      "candidates": 4,
+      "loaded": 4,
+      "modelInvocable": 0,
+      "userInvocable": 4,
+      "hiddenFromModel": [
+        "grill-me",
+        "handoff",
+        "teach",
+        "to-questionnaire"
+      ]
+    },
+    "mutant": {
+      "skill": "handoff",
+      "change": "removed disable-model-invocation guard in disposable copy only",
+      "candidates": 4,
+      "loaded": 4,
+      "modelInvocable": 1,
+      "userInvocable": 4,
+      "hiddenFromModel": [
+        "grill-me",
+        "teach",
+        "to-questionnaire"
+      ]
+    },
+    "modelCalls": 0,
+    "externalWrites": 0,
+    "liveProfileChanged": false
+  },
+  "honestBoundary": "Final disposition means the audit and reasonable bounded DSH adaptation work are complete; it does not mean upstream parity or uniform runtime verification. Provider probes are not model behavior tests. All other residuals are preserved in the ledger, detailed review artifacts and verification notes."
+}
