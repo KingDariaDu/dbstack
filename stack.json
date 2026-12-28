@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "name": "dbstack",
-  "version": "1.10.0",
-  "description": "dbstack v1.10: portable DSH-native engineering stack. Adds four bounded M5 Matt Pocock adaptations (writing-for-agents, research, retro, prototype) on top of the frozen audit; 5 adapted+verified, 10 accepted pending, 8 baseline retained, 15 reference-only, 1 rejected. pstack remains 61 verified + 2 partial; no model-quality claim.",
+  "version": "1.11.0",
+  "description": "dbstack v1.11: portable DSH-native engineering stack. Six Matt Pocock milestones add five user-invoked tracker/local workflow adaptations to ten adapted+verified items; pstack remains 61 verified + 2 partial. Evidence is provider loading and static adaptation boundaries, not model behavior or live tracker writes.",
   "license": "MIT",
   "repository": "https://github.com/KingDariaDu/dbstack",
-  "releaseChannel": "v1.10 M5 tool-coupled review: four static/provider-verified adaptations; no model compliance, runtime prototype, or external-delivery claim",
+  "releaseChannel": "v1.11.0: M6 tracker/local workflows; ten Matt adapted+verified; five accepted pending; evidence is packaged-provider loading/guards and static DSH boundary contracts, no live model or tracker write validation",
   "requires": {
     "dshTested": [
       "0.4.0-alpha.1",
@@ -809,6 +809,51 @@
       "upstreamName": "prototype",
       "upstreamPath": "upstream/mattpocock/skills/engineering/prototype/SKILL.md",
       "adaptation": "local-first-prototype-with-authorized-capture-only"
+    },
+    {
+      "name": "to-spec",
+      "path": "skills/to-spec",
+      "origin": "third-party:Matt Pocock",
+      "license": "MIT",
+      "upstreamName": "to-spec",
+      "upstreamPath": "upstream/mattpocock/skills/engineering/to-spec/SKILL.md",
+      "adaptation": "user-invoked-spec-synthesis-and-local-persistence"
+    },
+    {
+      "name": "to-tickets",
+      "path": "skills/to-tickets",
+      "origin": "third-party:Matt Pocock",
+      "license": "MIT",
+      "upstreamName": "to-tickets",
+      "upstreamPath": "upstream/mattpocock/skills/engineering/to-tickets/SKILL.md",
+      "adaptation": "user-invoked-vertical-slice-breakdown-and-local-files"
+    },
+    {
+      "name": "triage",
+      "path": "skills/triage",
+      "origin": "third-party:Matt Pocock",
+      "license": "MIT",
+      "upstreamName": "triage",
+      "upstreamPath": "upstream/mattpocock/skills/engineering/triage/SKILL.md",
+      "adaptation": "user-invoked-advisory-triage-states"
+    },
+    {
+      "name": "implement",
+      "path": "skills/implement",
+      "origin": "third-party:Matt Pocock",
+      "license": "MIT",
+      "upstreamName": "implement",
+      "upstreamPath": "upstream/mattpocock/skills/engineering/implement/SKILL.md",
+      "adaptation": "user-invoked-bounded-implementation-with-dsh-helpers"
+    },
+    {
+      "name": "ask-matt",
+      "path": "skills/ask-matt",
+      "origin": "third-party:Matt Pocock",
+      "license": "MIT",
+      "upstreamName": "ask-matt",
+      "upstreamPath": "upstream/mattpocock/skills/engineering/ask-matt/SKILL.md",
+      "adaptation": "dsh-route-advice-only-over-shipped-skills"
     }
   ],
   "plugins": [
@@ -827,7 +872,7 @@
     "pluginInstallation": "manual; skill pack via scripts/install.mjs or plugin_manager/CLI; optional preset bundle installations are explicit and not automatic",
     "platform": "Windows verified only; historical probes on DSH 0.4.0-alpha.1, current routing contract checked against 0.4.0-rc.1, and v1.7 relay on Node 24.15.0 with loopback fixtures",
     "maintenance": "node scripts/check-upstream.mjs compares the immutable pin with upstream main read-only; drift requires a new audited release.",
-    "mattPocockAdaptation": "as of v1.10: frozen 39-skill audit, rc1 invocation evidence and 5 adapted+verified skills (writing-for-agents, research, retro, prototype, wait-what); 10 accepted pending, 8 baseline retained, 15 reference-only, 1 rejected. Evidence is provider loading/policy and static adaptation contracts, not model behavior."
+    "mattPocockAdaptation": "as of v1.11: frozen 39-skill audit, rc1 invocation evidence and 10 adapted+verified skills (writing-for-agents, research, retro, prototype, wait-what, to-spec, to-tickets, triage, implement, ask-matt); 5 accepted pending, 8 baseline retained, 15 reference-only, 1 rejected. Evidence is provider loading/policy and static adaptation contracts, not model behavior or external tracker integration."
   },
   "optionalBundles": [
     {

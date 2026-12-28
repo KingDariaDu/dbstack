@@ -63,8 +63,8 @@ test('M5 review records all seven tool-coupled outcomes and reconciles the separ
   assert.equal(review.items.find((item) => item.name === 'improve-codebase-architecture').outcome, 'reference-only');
   assert.match(review.items.find((item) => item.name === 'improve-codebase-architecture').reason, /CDNs.*auto-opening/i);
   assert.match(review.scope, /no model calls.*no upstream scripts executed.*no external writes/i);
-  assert.deepEqual(ledger.summary, { total: 39, adaptedAndVerified: 5, acceptedNotYetAdapted: 10, existingBaselineRetained: 8, referenceOnly: 15, rejected: 1, modelCalls: 0 });
-  assert.deepEqual(ledger.items.filter((item) => item.disposition === 'adapted-verified').map((item) => item.name), ['prototype', 'research', 'retro', 'wait-what', 'writing-for-agents']);
+  assert.deepEqual(ledger.summary, { total: 39, adaptedAndVerified: 10, acceptedNotYetAdapted: 5, existingBaselineRetained: 8, referenceOnly: 15, rejected: 1, modelCalls: 0 });
+  assert.deepEqual(ledger.items.filter((item) => item.disposition === 'adapted-verified').map((item) => item.name), ['ask-matt', 'implement', 'prototype', 'research', 'retro', 'to-spec', 'to-tickets', 'triage', 'wait-what', 'writing-for-agents']);
   for (const item of ledger.items.filter((item) => adaptedNames.includes(item.name))) {
     assert.equal(item.supportFilesPreserved.length, item.name === 'writing-for-agents' ? 2 : item.name === 'prototype' ? 3 : 1);
     assert.equal(item.license, 'MIT');
@@ -75,7 +75,7 @@ test('M5 review records all seven tool-coupled outcomes and reconciles the separ
   assert.equal(ledger.items.find((item) => item.name === 'improve-codebase-architecture').disposition, 'reference-only');
   assert.equal(ledger.items.find((item) => item.name === 'wizard').disposition, 'reference-only');
   assert.equal(ledger.items.find((item) => item.name === 'pr').disposition, 'accepted-not-yet-adapted');
-  assert.equal(ledger.releasedBy, 'v1.10.0');
+  assert.equal(ledger.releasedBy, 'v1.11.0');
 });
 
 test('installed rc1 provider loads the four new adaptations and removing retro guard changes policy', { skip: CLI ? false : 'Set DBSTACK_DSH_CLI to the installed DSH launcher to run the isolated real-provider controls', timeout: 70000 }, async () => {

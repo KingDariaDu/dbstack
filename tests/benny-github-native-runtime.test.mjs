@@ -101,7 +101,7 @@ test('zstd session frame decoder handles concatenated frames and incomplete tail
   const rows = [{ type: 'session' }, { type: 'user/message', data: 'hello world' }, { type: 'turn/end' }];
   const frames = rows.map((row) => zlib.zstdCompressSync(Buffer.from(JSON.stringify(row) + '\n')));
   const all = Buffer.concat(frames);
-  assert.equal(zlib.zstdDecompressSync(all).toString(), JSON.stringify(rows[0]) + '\n', 'fixture guards the one-frame sync API limitation');
+  assert.equal(splitZstdFrames(all).length, 3, 'the frame boundary parser must find all three frames');
   assert.deepEqual(decodeEvents(all), rows);
   assert.deepEqual(decodeEvents(all.subarray(0, all.length - 1)), rows.slice(0, 2));
 });

@@ -2,6 +2,22 @@
 
 All milestones are separate releases. `captured` or `planned` does not mean implemented or verified.
 
+## [v1.11.0] — 2026-12-28 — M6 tracker/local workflow group: five bounded guidance adaptations
+
+### Added
+
+- Five Matt Pocock user-invoked adaptations under the frozen MIT source: `to-spec` (spec synthesis; local `.scratch/<feature-slug>/spec.md` after approval), `to-tickets` (vertical slices, blockers and local individual ticket files), `triage` (read-and-recommend default, explicit confirmation before recording), `implement` (DSH `skill` for tdd/code-review; commit requires authorization), `ask-matt` (truthful DSH router only over shipped helpers and named unavailable routes). `triage` keeps upstream `AGENT-BRIEF.md` and `OUT-OF-SCOPE.md`; `ask-matt` intentionally omits Claude-specific `PHASE-BOUNDARIES.md`.
+- `audit/mattpocock-tracker-flows-review.json`, `docs/mattpocock-tracker-flows-review.zh-CN.md` and `tests/mattpocock-tracker-flows.test.mjs`: per-item hashes, preserved/omitted support, static safety assertions, provider loading and implement guard-removal mutant.
+- `docs/reconciliation-v1.11.zh-CN.md`, current v1.11 verification and archived v1.10 verification.
+
+### Changed
+
+- Stack/package 1.11.0, 93 skills. Matt ledger: 10 adapted-verified, 5 accepted-not-yet-adapted, 8 existing-baseline-retained, 15 reference-only, 1 rejected. pstack ledger remains **61 verified + 2 partial**, 73 items; bundle 0.5.0.
+- Installed DSH 0.4.0-rc.1 packaged provider: 93 candidates/loaded, 84 model-invocable, 93 user-invocable; hidden nine names (the five new user-only items plus prior four). Isolated five-skill probe: zero model-invocable; removing `implement`'s canonical guard makes only it model-invocable.
+- Focused M4–M6 Matt tests 9/9 pass with `DBSTACK_DSH_CLI`; default suite 81 tests / 70 pass / 0 fail / 11 opt-in skips; runtime self-check pass, modelCalls 0. Test fixtures avoid browser-forbidden ephemeral ports, and the frame-decoder test no longer depends on Node-version-specific zstd concatenation behavior.
+
+Scope is static contracts and invocation policy only: no LLM behavior test, real tracker read/write, commit/push/PR or external write. M7 final disposition review is still open.
+
 ## [v1.10.0] — 2026-12-28 — M5 review and four bounded DSH adaptations
 
 ### Added

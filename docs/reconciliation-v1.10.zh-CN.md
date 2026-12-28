@@ -1,6 +1,6 @@
-# dbstack v1.10.0：当前对账
+# dbstack v1.10.0：历史对账
 
-这是 v1.10.0 的现行说明；[v1.9.0](reconciliation-v1.9.zh-CN.md)、[v1.8.0](reconciliation-v1.8.zh-CN.md) 及更早文档保留当时记录。pstack 上游仍锁定 0.15.51 / `3f7f415a493a0d5d42c8a178469f0146e8e7f6a1`；Matt Pocock 独立只读冻结仍为 `a4351dd7ce7ab86cc94a183efb05abaccbae2470`。
+这是 v1.10.0 的历史对账；[v1.9.0](reconciliation-v1.9.zh-CN.md)、[v1.8.0](reconciliation-v1.8.zh-CN.md) 及更早文档保留当时记录。pstack 上游仍锁定 0.15.51 / `3f7f415a493a0d5d42c8a178469f0146e8e7f6a1`；Matt Pocock 独立只读冻结仍为 `a4351dd7ce7ab86cc94a183efb05abaccbae2470`。
 
 ## 两本互不混淆的账
 

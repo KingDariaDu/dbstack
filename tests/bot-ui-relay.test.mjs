@@ -6,7 +6,7 @@ import path from 'node:path';
 import fs from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { spawn, spawnSync } from 'node:child_process';
-import { validateConfig, loadConfigFile, createRelay, RelayError, LIMITS, DEFAULT_PORT } from '../skills/pstack-make-bot-ui/scripts/bot-ui-relay.mjs';
+import { validateConfig, loadConfigFile, createRelay as createRelayOnPort, RelayError, LIMITS, DEFAULT_PORT } from '../skills/pstack-make-bot-ui/scripts/bot-ui-relay.mjs';
 
 const scriptPath = fileURLToPath(new URL('../skills/pstack-make-bot-ui/scripts/bot-ui-relay.mjs', import.meta.url));
 const work = await fs.mkdtemp(path.join(os.tmpdir(), 'dbstack-bot-ui-'));
@@ -16,10 +16,27 @@ const fixturePath = (name) => path.join(work, String(sequence++), name);
 const ENV = Object.freeze({ TEST_WAKE_TOKEN: 'fixture-wake-value-not-real', TEST_AUTOMATION_KEY: 'fixture-automation-value-not-real' });
 const TRIAGE = Object.freeze({ event: 'triage-request', repository: 'KingDariaDu/dbstack', report: 123 });
 const REPRODUCE = Object.freeze({ event: 'reproduce-request', issue: 456 });
+// Node/WHATWG fetch rejects some ports even on loopback. Ephemeral test servers can land on one;
+// retry those test fixtures only, so the suite never flakes on a browser-forbidden port number.
+const FETCH_BLOCKED_EPHEMERAL_PORTS = new Set([1719, 1720, 1723, 2049, 3659, 4045, 4190, 5060, 5061, 6000, 6566, 6665, 6666, 6667, 6668, 6669, 6697, 10080]);
+async function createRelay(options) {
+  if (options.port !== 0) return createRelayOnPort(options);
+  for (let attempt = 0; attempt < 20; attempt++) {
+    const relay = await createRelayOnPort(options);
+    if (!FETCH_BLOCKED_EPHEMERAL_PORTS.has(relay.port)) return relay;
+    await relay.close();
+  }
+  throw new Error('could not obtain a fetch-compatible ephemeral test port');
+}
 
 async function listen(server) {
-  await new Promise((resolve, reject) => { server.once('error', reject); server.listen(0, '127.0.0.1', resolve); });
-  return server.address().port;
+  for (let attempt = 0; attempt < 20; attempt++) {
+    await new Promise((resolve, reject) => { server.once('error', reject); server.listen(0, '127.0.0.1', resolve); });
+    const port = server.address().port;
+    if (!FETCH_BLOCKED_EPHEMERAL_PORTS.has(port)) return port;
+    await new Promise((resolve, reject) => server.close((error) => error ? reject(error) : resolve()));
+  }
+  throw new Error('could not obtain a fetch-compatible ephemeral test port');
 }
 async function closeServer(server) {
   await new Promise((resolve) => { server.close(() => resolve()); server.closeAllConnections?.(); });
@@ -419,5 +436,5 @@ test('bundled example config is valid and inert, and the skill keeps its partial
   assert.match(item.residual, /no bots provisioned/);
   assert.equal(coverage.summary.verifiedAdaptations, 61);
   assert.equal(coverage.summary.partiallyAdapted, 2);
-  assert.equal(coverage.reconciliation.release, 'v1.10.0');
+  assert.equal(coverage.reconciliation.release, 'v1.11.0');
 });

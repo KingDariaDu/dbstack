@@ -1,21 +1,21 @@
 {
   "schemaVersion": 1,
   "artifact": "mattpocock-adaptation-ledger",
-  "releasedBy": "v1.10.0",
-  "updatedAt": "2026-12-28T12:28:49.000Z",
+  "releasedBy": "v1.11.0",
+  "updatedAt": "2026-12-28T04:52:20.820Z",
   "sourceLock": "upstream/MATTPOCOCK_UPSTREAM.json",
   "upstreamCommit": "a4351dd7ce7ab86cc94a183efb05abaccbae2470",
   "auditMatrix": "audit/mattpocock-skills.json",
   "summary": {
     "total": 39,
-    "adaptedAndVerified": 5,
-    "acceptedNotYetAdapted": 10,
+    "adaptedAndVerified": 10,
+    "acceptedNotYetAdapted": 5,
     "existingBaselineRetained": 8,
     "referenceOnly": 15,
     "rejected": 1,
     "modelCalls": 0
   },
-  "verificationScope": "This ledger records static audits and bounded packaged-DSH 0.4.0-rc.1 filesystem-provider discovery/invocation-policy evidence for the adapted skills. It is not a model-compliance, trigger-quality, research-quality, or outcome-improvement claim. Five adapted items have provider/guard evidence according to their own evidence records; existing baseline items are retained by M3, not newly adapted.",
+  "verificationScope": "This ledger records static audits and bounded packaged-DSH 0.4.0-rc.1 filesystem-provider discovery/invocation-policy evidence for the adapted skills. It is not a model-compliance, trigger-quality, research-quality, or outcome-improvement claim. Ten adapted items have provider/guard evidence according to their own evidence records; existing baseline items are retained by M3, not newly adapted.",
   "baselineReview": "audit/mattpocock-baseline-review.json",
   "items": [
     {
@@ -27,8 +27,31 @@
       "sourcePath": "skills/engineering/ask-matt/SKILL.md",
       "sourcePolicy": "user-only",
       "rationale": "user-only 路由本身不写外部系统，但列出多条 skill 入口且会指向未接纳项；适配时只能保留实际安装与验证过的路线，不能把失效路由装进目录。",
-      "disposition": "accepted-not-yet-adapted",
-      "residual": "Audited as a later candidate only; not copied, installed or behavior-verified in M4."
+      "disposition": "adapted-verified",
+      "residual": "Audited as a later candidate only; not copied, installed or behavior-verified in M4.",
+      "adaptedPath": "skills/ask-matt",
+      "adaptedName": "ask-matt",
+      "invocation": {
+        "modelInvocable": false,
+        "userInvocable": true
+      },
+      "adaptation": "dsh-route-advice-only-over-shipped-skills",
+      "supportFilesPreserved": [
+        "agents/openai.yaml"
+      ],
+      "omittedSupportFiles": [
+        "PHASE-BOUNDARIES.md"
+      ],
+      "license": "MIT",
+      "evidence": {
+        "kind": "dsh-filesystem-provider-and-static-dsh-adaptation",
+        "test": "tests/mattpocock-tracker-flows.test.mjs",
+        "runtime": "DSH 0.4.0-rc.1 packaged provider / Electron Node v24.22.3 / Windows",
+        "observedAt": "2026-12-28T04:52:20.820Z",
+        "result": "Shipped manifest/provider probe: 93 candidates, 93 loaded, 84 modelInvocable, 93 userInvocable; isolated five-skill probe matched modelInvocable=0,userInvocable=5 and guard removal made implement modelInvocable. No model called.",
+        "release": "v1.11.0"
+      },
+      "limits": "This is a rewritten router, not parity with the upstream complement of skills. No model routing quality or user-interface trigger behavior tested; only package/provider discovery and truthfulness assertions."
     },
     {
       "id": "engineering/code-review",
@@ -99,8 +122,28 @@
       "sourcePath": "skills/engineering/implement/SKILL.md",
       "sourcePolicy": "user-only",
       "rationale": "是用户发起的实现流程，调用已有 tdd/code-review，按用户给的 spec/ticket 工作。需显式处理 tracker 引用的读取与在本仓库修改/提交的授权，不自动发布。",
-      "disposition": "accepted-not-yet-adapted",
-      "residual": "Audited as a later candidate only; not copied, installed or behavior-verified in M4."
+      "disposition": "adapted-verified",
+      "residual": "Audited as a later candidate only; not copied, installed or behavior-verified in M4.",
+      "adaptedPath": "skills/implement",
+      "adaptedName": "implement",
+      "invocation": {
+        "modelInvocable": false,
+        "userInvocable": true
+      },
+      "adaptation": "user-invoked-bounded-implementation-with-dsh-helpers",
+      "supportFilesPreserved": [
+        "agents/openai.yaml"
+      ],
+      "license": "MIT",
+      "evidence": {
+        "kind": "dsh-filesystem-provider-and-static-dsh-adaptation",
+        "test": "tests/mattpocock-tracker-flows.test.mjs",
+        "runtime": "DSH 0.4.0-rc.1 packaged provider / Electron Node v24.22.3 / Windows",
+        "observedAt": "2026-12-28T04:52:20.820Z",
+        "result": "Shipped manifest/provider probe: 93 candidates, 93 loaded, 84 modelInvocable, 93 userInvocable; isolated five-skill probe matched modelInvocable=0,userInvocable=5 and guard removal made implement modelInvocable. No model called.",
+        "release": "v1.11.0"
+      },
+      "limits": "No end-to-end LLM implementation, helper activation, TDD run, code-review run, commit, push or PR was performed for this audit. No claim that the model will obey confirmation boundaries or invoke every helper correctly."
     },
     {
       "id": "engineering/implement-spec",
@@ -265,8 +308,28 @@
       "sourcePath": "skills/engineering/to-spec/SKILL.md",
       "sourcePolicy": "user-only",
       "rationale": "会综合对话并向配置的 issue tracker 发布 spec，是真实外部写入口。可先适配为本地草稿、用户确认后才走工具；本次不授权任何真实 tracker 写，未实测的发布不能报 verified。",
-      "disposition": "accepted-not-yet-adapted",
-      "residual": "Audited as a later candidate only; not copied, installed or behavior-verified in M4."
+      "disposition": "adapted-verified",
+      "residual": "Audited as a later candidate only; not copied, installed or behavior-verified in M4.",
+      "adaptedPath": "skills/to-spec",
+      "adaptedName": "to-spec",
+      "invocation": {
+        "modelInvocable": false,
+        "userInvocable": true
+      },
+      "adaptation": "user-invoked-spec-synthesis-and-local-persistence",
+      "supportFilesPreserved": [
+        "agents/openai.yaml"
+      ],
+      "license": "MIT",
+      "evidence": {
+        "kind": "dsh-filesystem-provider-and-static-dsh-adaptation",
+        "test": "tests/mattpocock-tracker-flows.test.mjs",
+        "runtime": "DSH 0.4.0-rc.1 packaged provider / Electron Node v24.22.3 / Windows",
+        "observedAt": "2026-12-28T04:52:20.820Z",
+        "result": "Shipped manifest/provider probe: 93 candidates, 93 loaded, 84 modelInvocable, 93 userInvocable; isolated five-skill probe matched modelInvocable=0,userInvocable=5 and guard removal made implement modelInvocable. No model called.",
+        "release": "v1.11.0"
+      },
+      "limits": "No LLM-generated spec or model compliance was tested. No real tracker SDK, issue creation, labels or posting was exercised; only local drafting boundary is defined."
     },
     {
       "id": "engineering/to-tickets",
@@ -277,8 +340,28 @@
       "sourcePath": "skills/engineering/to-tickets/SKILL.md",
       "sourcePolicy": "user-only",
       "rationale": "会发布 tickets 和依赖关系/标签到外部 tracker。需把本地文件或草稿路径纳入安全 fixture，并保持发布前明确确认；真实 GitHub/GitLab 写未验证。",
-      "disposition": "accepted-not-yet-adapted",
-      "residual": "Audited as a later candidate only; not copied, installed or behavior-verified in M4."
+      "disposition": "adapted-verified",
+      "residual": "Audited as a later candidate only; not copied, installed or behavior-verified in M4.",
+      "adaptedPath": "skills/to-tickets",
+      "adaptedName": "to-tickets",
+      "invocation": {
+        "modelInvocable": false,
+        "userInvocable": true
+      },
+      "adaptation": "user-invoked-vertical-slice-breakdown-and-local-files",
+      "supportFilesPreserved": [
+        "agents/openai.yaml"
+      ],
+      "license": "MIT",
+      "evidence": {
+        "kind": "dsh-filesystem-provider-and-static-dsh-adaptation",
+        "test": "tests/mattpocock-tracker-flows.test.mjs",
+        "runtime": "DSH 0.4.0-rc.1 packaged provider / Electron Node v24.22.3 / Windows",
+        "observedAt": "2026-12-28T04:52:20.820Z",
+        "result": "Shipped manifest/provider probe: 93 candidates, 93 loaded, 84 modelInvocable, 93 userInvocable; isolated five-skill probe matched modelInvocable=0,userInvocable=5 and guard removal made implement modelInvocable. No model called.",
+        "release": "v1.11.0"
+      },
+      "limits": "No model-produced ticket split or tracker API call was tested. Local Markdown is a documented file contract; no automatic blocking relationship or native issue is claimed."
     },
     {
       "id": "engineering/triage",
@@ -289,8 +372,30 @@
       "sourcePath": "skills/engineering/triage/SKILL.md",
       "sourcePolicy": "user-only",
       "rationale": "按标签状态机处理外部 issue/PR，可能回写标签和 brief。先用本地 synthetic fixture 审流程与权限，只默认产出建议；不能把 get 读权限当写授权。",
-      "disposition": "accepted-not-yet-adapted",
-      "residual": "Audited as a later candidate only; not copied, installed or behavior-verified in M4."
+      "disposition": "adapted-verified",
+      "residual": "Audited as a later candidate only; not copied, installed or behavior-verified in M4.",
+      "adaptedPath": "skills/triage",
+      "adaptedName": "triage",
+      "invocation": {
+        "modelInvocable": false,
+        "userInvocable": true
+      },
+      "adaptation": "user-invoked-advisory-triage-states",
+      "supportFilesPreserved": [
+        "AGENT-BRIEF.md",
+        "OUT-OF-SCOPE.md",
+        "agents/openai.yaml"
+      ],
+      "license": "MIT",
+      "evidence": {
+        "kind": "dsh-filesystem-provider-and-static-dsh-adaptation",
+        "test": "tests/mattpocock-tracker-flows.test.mjs",
+        "runtime": "DSH 0.4.0-rc.1 packaged provider / Electron Node v24.22.3 / Windows",
+        "observedAt": "2026-12-28T04:52:20.820Z",
+        "result": "Shipped manifest/provider probe: 93 candidates, 93 loaded, 84 modelInvocable, 93 userInvocable; isolated five-skill probe matched modelInvocable=0,userInvocable=5 and guard removal made implement modelInvocable. No model called.",
+        "release": "v1.11.0"
+      },
+      "limits": "No real GitHub/GitLab issue or PR reads, label/comment/close actions or human triage quality tests. No classifier, tracker adapter or autonomous state mutation was built; local writing is human-confirmed guidance only."
     },
     {
       "id": "engineering/wayfinder",
@@ -569,5 +674,6 @@
       "limits": "The guide is static writing guidance. No controlled prompt-quality improvement or model compliance claim is made; SKILL-MECHANICS adds only verified DSH invocation semantics."
     }
   ],
-  "toolCoupledReview": "audit/mattpocock-tool-coupled-review.json"
+  "toolCoupledReview": "audit/mattpocock-tool-coupled-review.json",
+  "trackerFlowsReview": "audit/mattpocock-tracker-flows-review.json"
 }

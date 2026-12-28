@@ -1,0 +1,273 @@
+{
+  "schemaVersion": 1,
+  "artifact": "mattpocock-tracker-flows-review",
+  "upstreamCommit": "a4351dd7ce7ab86cc94a183efb05abaccbae2470",
+  "observedAt": "2026-12-28T04:52:20.820Z",
+  "release": "v1.11.0",
+  "scope": "M6 tracker/local workflow review: read and static-audit frozen MIT sources, adapt five workflows conservatively with explicit DSH precedence boundaries, and verify installed provider loading/guards plus package structure. No model calls, no real tracker or issue writes, no upstream script execution, no installation outside temporary isolated provider probes.",
+  "summary": {
+    "reviewed": 8,
+    "newAdaptations": 5,
+    "adaptedAndVerified": 5,
+    "existingBaselineRetained": 1,
+    "acceptedLicensePending": 1,
+    "referenceOnly": 1,
+    "unavailableRoutesNamedByRouter": 6,
+    "modelCalls": 0,
+    "externalWrites": 0,
+    "upstreamScriptsExecuted": 0
+  },
+  "expectedInvocation": {
+    "userOnly": [
+      "to-spec",
+      "to-tickets",
+      "triage",
+      "implement",
+      "ask-matt"
+    ],
+    "modelInvocableDelta": 0
+  },
+  "providerProbe": {
+    "runtime": "DSH 0.4.0-rc.1 packaged dsh-skill-filesystem provider / Electron Node v24.22.3 / Windows",
+    "repository": {
+      "candidates": 93,
+      "loaded": 93,
+      "modelInvocable": 84,
+      "userInvocable": 93,
+      "hiddenFromModel": [
+        "ask-matt",
+        "grill-with-docs",
+        "implement",
+        "retro",
+        "setup-matt-pocock-skills",
+        "to-spec",
+        "to-tickets",
+        "triage",
+        "wait-what"
+      ]
+    },
+    "isolatedFive": {
+      "candidates": 5,
+      "loaded": 5,
+      "modelInvocable": 0,
+      "userInvocable": 5,
+      "hiddenFromModel": [
+        "ask-matt",
+        "implement",
+        "to-spec",
+        "to-tickets",
+        "triage"
+      ]
+    },
+    "mutant": {
+      "skill": "implement",
+      "change": "removed disable-model-invocation guard in disposable copy only",
+      "modelInvocable": 1,
+      "userInvocable": 5,
+      "hiddenFromModel": [
+        "ask-matt",
+        "to-spec",
+        "to-tickets",
+        "triage"
+      ]
+    },
+    "observedAt": "2026-12-28T04:52:20.820Z"
+  },
+  "items": [
+    {
+      "name": "to-spec",
+      "upstreamMain": "upstream/mattpocock/skills/engineering/to-spec/SKILL.md",
+      "adaptedPath": "skills/to-spec",
+      "kind": "user-invoked-spec-synthesis-and-local-persistence",
+      "upstreamMainSha256": "43ad9cf318e5e7d3d1fa360253a37021796dc87a0c2e595ad262661a10f85088",
+      "localMainSha256": "2d662f24e3eaaf9af06881c2859103188436db388bc2eb7f43bf2fece71f1746",
+      "localLicenseSha256": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
+      "rootLicenseSha256": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
+      "supportFilesPreserved": [
+        "agents/openai.yaml"
+      ],
+      "omittedUpstreamSupport": [],
+      "preserved": [
+        "template",
+        "synthesis-without-interview process",
+        "codebase and glossary exploration steps"
+      ],
+      "adaptation": [
+        "frontmatter description no longer promises unconditional tracker publication",
+        "top DSH precedence block makes local Markdown .scratch/<feature-slug>/spec.md the default when the user approves persistence",
+        "tracker labels/posts only to a shown explicitly authorized real destination; absence of a tool means draft remains unpublished",
+        "slash-command invocation replaced with exact DSH setup-skill wording"
+      ],
+      "verified": [
+        "Both local and upstream main bodies exist; template retained; DSH rule appears before any publish instruction.",
+        "Probe loads as user-invocable only."
+      ],
+      "limits": [
+        "No LLM-generated spec or model compliance was tested.",
+        "No real tracker SDK, issue creation, labels or posting was exercised; only local drafting boundary is defined."
+      ]
+    },
+    {
+      "name": "to-tickets",
+      "upstreamMain": "upstream/mattpocock/skills/engineering/to-tickets/SKILL.md",
+      "adaptedPath": "skills/to-tickets",
+      "kind": "user-invoked-vertical-slice-breakdown-and-local-files",
+      "upstreamMainSha256": "d952e2e773ace0bf72e06356d37e375f06e7e89c6071668699b3f6dffb3543c1",
+      "localMainSha256": "fa4369361b8455065efd1043b51fdcb79964bc694efcab56d6ea353a2474038b",
+      "localLicenseSha256": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
+      "rootLicenseSha256": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
+      "supportFilesPreserved": [
+        "agents/openai.yaml"
+      ],
+      "omittedUpstreamSupport": [],
+      "preserved": [
+        "vertical-slice tracer principles",
+        "blocking-edge planning",
+        "frontier implementation order",
+        "local and external ticket templates"
+      ],
+      "adaptation": [
+        "frontmatter description states local default and approval before external publication",
+        "top DSH precedence block defaults to approved individual files under .scratch/<feature-slug>/issues/<NN>-<slug>.md with blockers first and local Status line only",
+        "native usable tracker writes require exact proposed destinations and bodies plus explicit confirmation; never close/modify parent",
+        "external template or native links only when real verified tool support exists"
+      ],
+      "verified": [
+        "DSH boundary precedes upstream external publish instructions; local and external templates remain distinguishable.",
+        "Probe loads as user-invocable only."
+      ],
+      "limits": [
+        "No model-produced ticket split or tracker API call was tested.",
+        "Local Markdown is a documented file contract; no automatic blocking relationship or native issue is claimed."
+      ]
+    },
+    {
+      "name": "triage",
+      "upstreamMain": "upstream/mattpocock/skills/engineering/triage/SKILL.md",
+      "adaptedPath": "skills/triage",
+      "kind": "user-invoked-advisory-triage-states",
+      "upstreamMainSha256": "917b0baf74be583e74f110857ed45df2766617f75c00baf61fd136d7af515edf",
+      "localMainSha256": "c0362e2f4eee2e868ec363fa4e82e1a260de613a5ce73f0e57b7b3d39189d1a4",
+      "localLicenseSha256": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
+      "rootLicenseSha256": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
+      "supportFilesPreserved": [
+        "AGENT-BRIEF.md",
+        "OUT-OF-SCOPE.md",
+        "agents/openai.yaml"
+      ],
+      "omittedUpstreamSupport": [],
+      "preserved": [
+        "category/state vocabulary",
+        "needs-info/ready-for-agent/ready-for-human outcomes",
+        "agent brief and out-of-scope reference documents",
+        "grilling/domain-modeling questions"
+      ],
+      "adaptation": [
+        "top DSH precedence block makes recommendation drafts the default, with no post/label/close/knowledge-base write from loading",
+        "confirm exact local state or external action; maintainer quick-state request is not blanket write authorization",
+        "external reads only with real available tools/diff evidence; unavailable content must be requested rather than invented",
+        "Skill tool calls replaced by DSH skill tool; glossary/ADR edits require confirmation"
+      ],
+      "verified": [
+        "Support references are copied byte-identical to frozen upstream and main boundary governs them; state vocabulary retained.",
+        "Probe loads as user-invocable only."
+      ],
+      "limits": [
+        "No real GitHub/GitLab issue or PR reads, label/comment/close actions or human triage quality tests.",
+        "No classifier, tracker adapter or autonomous state mutation was built; local writing is human-confirmed guidance only."
+      ]
+    },
+    {
+      "name": "implement",
+      "upstreamMain": "upstream/mattpocock/skills/engineering/implement/SKILL.md",
+      "adaptedPath": "skills/implement",
+      "kind": "user-invoked-bounded-implementation-with-dsh-helpers",
+      "upstreamMainSha256": "0e058861263cb768724e3bbe1a768e10e414268a3a3c617911cd9a8674f6ab69",
+      "localMainSha256": "919f69f3044eeb9e05081a94a69ff6edb90f358b3214bd9094905576b85327f1",
+      "localLicenseSha256": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
+      "rootLicenseSha256": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
+      "supportFilesPreserved": [
+        "agents/openai.yaml"
+      ],
+      "omittedUpstreamSupport": [],
+      "preserved": [
+        "tdd-before-behaviour process",
+        "code-review after implementation",
+        "review-fix loop",
+        "explicit scope from spec/ticket when supplied"
+      ],
+      "adaptation": [
+        "top DSH boundary limits work to explicit request; missing ticket/tracker content is not invented",
+        "Skill tool replaced with DSH lowercase skill tool for tdd and code-review; missing helper must be reported",
+        "real edits/checks only and verified evidence; no tracker posting or state change",
+        "commit only when the user request includes or explicitly authorizes it; no push/branch/PR without explicit request; unauthorized commits leave reviewed changes"
+      ],
+      "verified": [
+        "Upstream main instructions retained after a DSH precedence block; no Skill-tool invocation remains. Provider returns user-only.",
+        "In an isolated copy removing the guard makes provider expose implement to model invocation; guard restored in repo by disposal."
+      ],
+      "limits": [
+        "No end-to-end LLM implementation, helper activation, TDD run, code-review run, commit, push or PR was performed for this audit.",
+        "No claim that the model will obey confirmation boundaries or invoke every helper correctly."
+      ]
+    },
+    {
+      "name": "ask-matt",
+      "upstreamMain": "upstream/mattpocock/skills/engineering/ask-matt/SKILL.md",
+      "adaptedPath": "skills/ask-matt",
+      "kind": "dsh-route-advice-only-over-shipped-skills",
+      "upstreamMainSha256": "e2256c5fe1e7a0e674eb7eb3fb5e0c70462d09cfd6ceb3dbe0afcaecc1cdbfbe",
+      "localMainSha256": "db16fe97e7a5c86cd69d5dab4e394329f001d299b4a5e12554196f92ad97e9bd",
+      "localLicenseSha256": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
+      "rootLicenseSha256": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
+      "supportFilesPreserved": [
+        "agents/openai.yaml"
+      ],
+      "omittedUpstreamSupport": [
+        "PHASE-BOUNDARIES.md"
+      ],
+      "preserved": [
+        "idea-to-spec-to-tickets-to-implementation routing intent",
+        "user-invoked-only router policy",
+        "phase/context awareness at a conceptual level"
+      ],
+      "adaptation": [
+        "main body rewritten as a small DSH route guide instead of assuming all upstream skills and slash commands exist",
+        "lists shipped helpers and honest unavailable routes (pr license pending; wizard/improve-codebase-architecture reference-only; implement-spec/wayfinder/grill-me/handoff/teach/to-questionnaire not shipped)",
+        "DSH skill tool is model-only loader for model-invocable skills; user invokes user-only workflows; no claim slash commands exist",
+        "no asserted /clear /compact /handoff; ask for explicit real DSH capability or new session with needed artifacts; routes never authorize writes"
+      ],
+      "verified": [
+        "Every route claimed available maps to a package in the manifest/ledger; probe hidden from model.",
+        "Original PHASE-BOUNDARIES.md uses unsupported slash commands and heuristic smart-zone advice; not copied or linked so it cannot masquerade as a DSH command guide."
+      ],
+      "limits": [
+        "This is a rewritten router, not parity with the upstream complement of skills.",
+        "No model routing quality or user-interface trigger behavior tested; only package/provider discovery and truthfulness assertions."
+      ]
+    }
+  ],
+  "alsoReviewed": [
+    {
+      "name": "setup-matt-pocock-skills",
+      "outcome": "existing-baseline-retained",
+      "evidence": "M3 baseline review; older locally mirrored scaffold not replaced in M6"
+    },
+    {
+      "name": "pr",
+      "outcome": "accepted-awaiting-license-review",
+      "evidence": "M5 tool-coupled review; not shipped"
+    },
+    {
+      "name": "implement-spec",
+      "outcome": "reference-only",
+      "evidence": "audit matrix; no complete isolated orchestration path verified"
+    },
+    {
+      "name": "wayfinder",
+      "outcome": "reference-only",
+      "evidence": "audit matrix; tracker state map not verified"
+    }
+  ],
+  "honestBoundary": "These adaptations package truthful instructions and invocation metadata. They are not runtime enforcement, tracker integrations or evidence of model compliance. No actual external post, label, close, comment, commit, push or PR was authorized or tested."
+}
