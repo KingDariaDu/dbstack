@@ -14,7 +14,7 @@ const pstack = manifest.skills.filter((s) => coverage.items.some((i) => i.kind =
 const planned = coverage.items.filter((i) => i.kind === 'skill' && i.plannedRelease === 'v0.2');
 
 test('v0.2 registers 42 pstack adaptations with provenance, licenses, and honest coverage', async () => {
-  assert.equal(manifest.version, '1.12.0');
+  assert.equal(manifest.version, '1.13.0');
   assert.equal(manifest.skills.length, 97);
   assert.equal(pstack.length, 42);
   assert.equal(planned.length, 42);

@@ -15,7 +15,7 @@ const modeled = new Set(['bro', 'in-your-own-words', 'reframe', 'create-verifica
 const partial = new Set(['make-bot-ui']);
 
 test('v0.3 ships the remaining 18 pstack skills and two explicitly partial benny workflows', async () => {
-  assert.equal(manifest.version, '1.12.0');
+  assert.equal(manifest.version, '1.13.0');
   assert.equal(manifest.skills.length, 97);
   assert.equal(v03.length, 18);
   assert.equal(benny.length, 2);

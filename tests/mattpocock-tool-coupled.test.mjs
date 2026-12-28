@@ -75,7 +75,7 @@ test('M5 review records all seven tool-coupled outcomes and reconciles the separ
   assert.equal(ledger.items.find((item) => item.name === 'improve-codebase-architecture').disposition, 'reference-only');
   assert.equal(ledger.items.find((item) => item.name === 'wizard').disposition, 'reference-only');
   assert.equal(ledger.items.find((item) => item.name === 'pr').disposition, 'reference-only');
-  assert.equal(ledger.releasedBy, 'v1.12.0');
+  assert.equal(ledger.releasedBy, 'v1.13.0');
 });
 
 test('installed rc1 provider loads the four new adaptations and removing retro guard changes policy', { skip: CLI ? false : 'Set DBSTACK_DSH_CLI to the installed DSH launcher to run the isolated real-provider controls', timeout: 70000 }, async () => {

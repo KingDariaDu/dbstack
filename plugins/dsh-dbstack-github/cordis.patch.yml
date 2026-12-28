@@ -14,6 +14,10 @@
         workspacePath: !!js process.env.DSH_DBSTACK_GITHUB_WORKSPACE ?? ''
         agentPreset: !!js process.env.DSH_DBSTACK_GITHUB_AGENT_PRESET ?? 'standard'
         permissionPreset: read-only
+        # Empty path disables local dedupe. When set, it must be an absolute file
+        # outside the repository; the operator owns retention and file permissions.
+        dedupeStatePath: !!js process.env.DSH_DBSTACK_GITHUB_DEDUPE_FILE ?? ''
+        dedupeWindowMs: !!js "process.env.DSH_DBSTACK_GITHUB_DEDUPE_WINDOW_MS ? Number(process.env.DSH_DBSTACK_GITHUB_DEDUPE_WINDOW_MS) : undefined"
         model:
           provider: !!js process.env.DSH_DBSTACK_GITHUB_MODEL_PROVIDER ?? ''
           model: !!js process.env.DSH_DBSTACK_GITHUB_MODEL ?? ''

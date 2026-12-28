@@ -26,10 +26,10 @@ test('M7 adapts only four MIT-attributed user-invoked skills and finalizes the 3
   assert.equal(review.release, 'v1.12.0');
   assert.deepEqual(review.summary, { total: 39, adaptedAndVerified: 14, existingBaselineRetained: 8, referenceOnly: 16, rejected: 1, acceptedNotYetAdapted: 0, modelCalls: 0 });
   assert.deepEqual(ledger.summary, { total: 39, adaptedAndVerified: 14, acceptedNotYetAdapted: 0, existingBaselineRetained: 8, referenceOnly: 16, rejected: 1, modelCalls: 0 });
-  assert.equal(ledger.releasedBy, 'v1.12.0');
+  assert.equal(ledger.releasedBy, 'v1.13.0');
   assert.equal(ledger.finalReview, 'audit/mattpocock-final-review.json');
   assert.equal(ledger.updatedAt, review.observedAt);
-  assert.equal(manifest.version, '1.12.0');
+  assert.equal(manifest.version, '1.13.0');
   assert.equal(manifest.skills.length, 97);
   assert.equal(new Set(manifest.skills.map((item) => item.name)).size, 97);
   const sourceMatrix = JSON.parse(await read(ledger.auditMatrix));

@@ -1,4 +1,4 @@
-# v1.12.0 账本对账：Matt 审计收口，pstack 原计数不变
+# v1.12.0 账本对账（历史）：Matt 审计收口，pstack 原计数不变
 
 日期：2026-12-28（Asia/Hong_Kong）。之前对账见 [v1.11](reconciliation-v1.11.zh-CN.md)（历史文档）。本版是当前有效说明。
 

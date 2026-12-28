@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "artifact": "mattpocock-adaptation-ledger",
-  "releasedBy": "v1.12.0",
+  "releasedBy": "v1.13.0",
   "updatedAt": "2026-12-28T05:12:37.412Z",
   "sourceLock": "upstream/MATTPOCOCK_UPSTREAM.json",
   "upstreamCommit": "a4351dd7ce7ab86cc94a183efb05abaccbae2470",

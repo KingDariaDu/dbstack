@@ -54,7 +54,7 @@ test('upstream maintenance check rejects malformed input and reports query error
 test('v1.0 reconciliation gives every pinned-upstream item a final evidence-backed disposition', async () => {
   const manifest = await readJson('stack.json');
   const coverage = await readJson('coverage.json');
-  assert.equal(manifest.version, '1.12.0');
+  assert.equal(manifest.version, '1.13.0');
   assert.equal(manifest.skills.length, 97);
   assert.equal(coverage.items.length, 73);
   const byStatus = {}; for (const item of coverage.items) (byStatus[item.status] ||= []).push(item);
@@ -69,7 +69,8 @@ test('v1.0 reconciliation gives every pinned-upstream item a final evidence-back
       assert.ok(item.verification.length > 0, item.id + ': missing observed verification');
       assert.ok(item.adaptedPath || item.adaptedPaths?.length, item.id + ': missing adapted path');
       const runtimeByRelease = { 'v1.4.0': 'DSH 0.4.0-rc.1 / Windows', 'v1.5.0': 'Node 24.15.0 / Edge 159 / FFmpeg 9.0.2 / Windows', 'v1.6.0': 'Node 24.15.0 / Git Bash / GitHub CLI / Windows', 'v1.7.0': 'Node 24.15.0 / Windows loopback fixtures', 'v1.8.0': 'Node 24.15.0 / DSH 0.4.0-rc.1 / Windows' };
-      for (const evidence of item.verification) assert.equal(evidence.runtime, runtimeByRelease[evidence.release] ?? 'DSH 0.4.0-alpha.1 / Windows');
+      const releaseRuntimes = evidence => evidence.release === 'v1.13.0' ? ['Node 24.22.3 / Windows', 'Node 24.22.3 / DSH 0.4.0-rc.1 / Windows', 'DSH 0.4.0-rc.1 / Windows; sensenova/sensenova-6.8-flash-lite low'] : [runtimeByRelease[evidence.release] ?? 'DSH 0.4.0-alpha.1 / Windows'];
+      for (const evidence of item.verification) assert.ok(releaseRuntimes(evidence).includes(evidence.runtime), evidence.release + ': ' + evidence.runtime);
     } else {
       assert.equal(item.finalDecision.release, 'v1.0.0', item.id + ': missing final decision');
       assert.ok(item.finalDecision.reason.length > 40, item.id + ': missing rationale');
@@ -88,7 +89,7 @@ test('v1.0 reconciliation gives every pinned-upstream item a final evidence-back
     }
   }
   const rec = coverage.reconciliation;
-  assert.equal(rec.release, 'v1.12.0');
+  assert.equal(rec.release, 'v1.13.0');
   assert.equal(rec.lockedVersion, '0.15.51');
   assert.equal(rec.lockedCommit, '3f7f415a493a0d5d42c8a178469f0146e8e7f6a1');
   assert.deepEqual(rec.counts, { verified: 61, partiallyAdapted: 2, referenceOnly: 5, explicitlyExcluded: 5, unreconciled: 0 });

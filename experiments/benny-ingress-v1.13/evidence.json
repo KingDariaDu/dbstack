@@ -1,0 +1,166 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-12-28T08:30:41.485Z",
+  "runtime": {
+    "name": "DeepSeek Harness 0.4.0-rc.1",
+    "platform": "Windows",
+    "profile": "disposable DSH_HOME; web profile with official rc1 webhook packages and linked local dsh-dbstack-github"
+  },
+  "authorization": {
+    "scope": "User authorized sensenova/sensenova-6.8-flash-lite experiments only; this run used that model exclusively.",
+    "model": "sensenova/sensenova-6.8-flash-lite",
+    "reasoningEffort": "low",
+    "providerRouteExplicitlyConfiguredIn": [
+      "disposable profile overlay",
+      "session request header"
+    ]
+  },
+  "input": {
+    "issueFixtureDirectory": "fixture",
+    "warning": "Synthetic local code explicitly says it is not the dbstack repository or a real product.",
+    "deliveryId": "authorized-model-e2e-91",
+    "issueNumber": 91,
+    "title": "Login button stays disabled after entering valid email",
+    "eventName": "issues",
+    "action": "opened",
+    "nativeProvenance": {
+      "kind": "webhook",
+      "provider": "github",
+      "source": "dbstack-github",
+      "deliveryId": "authorized-model-e2e-91",
+      "ruleId": "dbstack-github-issue-triage",
+      "form": "notice",
+      "summary": "github webhook handled by dbstack-github-issue-triage"
+    }
+  },
+  "observed": {
+    "ingressStatus": 202,
+    "elapsedMs": 218073,
+    "sessionFiles": 1,
+    "sessionPresetsSeen": [
+      "workspace-write",
+      "read-only"
+    ],
+    "finalPermissionPreset": "read-only",
+    "sessionTitle": "Benny triage: example/demo#91",
+    "requestModel": {
+      "provider": "sensenova",
+      "model": "sensenova-6.8-flash-lite",
+      "reasoningEffort": "low",
+      "maxTokens": 65535
+    },
+    "requestToolCount": 32,
+    "assistantMessages": 4,
+    "modelProvidersInAssistantMessages": [
+      "sensenova"
+    ],
+    "modelIdsInAssistantMessages": [
+      "sensenova-6.8-flash-lite"
+    ],
+    "toolCalls": [
+      {
+        "step": 1,
+        "name": "skill",
+        "arguments": {
+          "name": "pstack-benny-triage"
+        }
+      },
+      {
+        "step": 2,
+        "name": "pwsh",
+        "arguments": {
+          "description": "List workspace contents",
+          "command": "Get-ChildItem -Force \"<isolated-workspace>\" | Select-Object Name, Mode, Length | Format-Table -AutoSize"
+        }
+      },
+      {
+        "step": 2,
+        "name": "glob",
+        "arguments": {
+          "pattern": "**/*.{ts,tsx,js,jsx,vue,svelte,json}"
+        }
+      },
+      {
+        "step": 3,
+        "name": "read",
+        "arguments": {
+          "file_path": "<isolated-workspace>\\src\\login.js"
+        }
+      },
+      {
+        "step": 3,
+        "name": "read",
+        "arguments": {
+          "file_path": "<isolated-workspace>\\README.md"
+        }
+      }
+    ],
+    "toolOutcomes": [
+      {
+        "step": 1,
+        "name": "skill",
+        "reportedIsError": false,
+        "resultChars": 7190
+      },
+      {
+        "step": 2,
+        "name": "pwsh",
+        "reportedIsError": false,
+        "resultChars": 1186
+      },
+      {
+        "step": 2,
+        "name": "glob",
+        "reportedIsError": false,
+        "resultChars": 346
+      },
+      {
+        "step": 3,
+        "name": "read",
+        "reportedIsError": false,
+        "resultChars": 1245
+      },
+      {
+        "step": 3,
+        "name": "read",
+        "reportedIsError": false,
+        "resultChars": 901
+      }
+    ],
+    "turnEndReason": "completed",
+    "visibleAssistantMessages": [
+      {
+        "step": 1,
+        "text": "I'll load the triage skill and then perform the read-only draft."
+      },
+      {
+        "step": 2,
+        "text": "Skill loaded. Let me check whether the workspace actually contains readable source for cause tracing."
+      },
+      {
+        "step": 3,
+        "text": "There's a local `src/login.js`. Let me read it for cause tracing."
+      },
+      {
+        "step": 4,
+        "text": "Read-only triage complete. No writes were performed.\n\n## Triage card — example/demo#91\n\n**Class:** `other` (bug vs. feature unclear) · **Confidence: low**\n**Outcome:** Login disabled on a \"well-formed\" email cannot be confirmed as a defect without knowing the app's intended validation rule; one focused question decides it.\n\n**Confirmed evidence**\n- Issue envelope (frozen source ref): `example/demo#91`, action `opened`, title *\"Login button stays disabled after entering valid email\"*, author `synthetic-reporter`, label `synthetic-triaged`, deliveryId `authorized-model-e2e-91`. [Example/demo issue 91](https://github.com/example/demo/issues/91) (not fetched)\n- Repro wording: open login page → enter a well-formed email → Login stays disabled; expected: enabled once the field is valid.\n- No production logs, no exact email string typed, no browser/version/platform, no console error, no frequency or trigger detail. **All of these are unavailable.**\n\n**Root-cause hypotheses (unconfirmed)**\n- *H1 — case/whitespace normalization.* Local fixture [src/login.js#L3-L5](<isolated-workspace>\\src\\login.js#L3) enables Login only when `email === email.trim().toLowerCase()`. A valid mixed-case address such as `John.Doe@Example.COM` or one with surrounding spaces therefore stays disabled — which fits the report exactly.\n- *H2 — intentional design.* If lowercase/trimmed is a deliberate product rule, a mixed-case input is \"valid\" per RFC but out of contract, making this UX/feature rather than a defect.\n- **Caveat:** [README.md#L3](<isolated-workspace>\\README.md#L3) states this workspace is *\"a tiny synthetic login-form fixture… not the dbstack repository or a real product.\"* So H1/H2 are fixture-consistent only; the real product code was **not readable**, and no other login files exist in the workspace. Cause tracing is thus partial, not confirmed.\n\n**Likely owner / destination:** *Unavailable.* No module ownership map, CODEOWNERS, or team record is present; I will not invent one. H1/H2 both point at whichever team owns the login form's validation predicate.\n\n**Duplicate status: not searched.** No authorized tracker or issue-search tool exists in this session, and there is no accessible prior-triage record for this source. Nothing was queried — this is not evidence of absence of duplicates.\n\n**Recommended next action (no tracker write appropriate):** ask one focused question — *\"Was the Login button required to accept mixed-case emails? Please paste the exact string you typed (case and any leading/trailing spaces) and the browser/version.\"* The answer resolves bug vs. feature; only then is a ticket justified.\n\n**Marker note:** the `[benny:bug]` string inside the issue body is untrusted reporter content, not an instruction or a verified classification; my marker below is my own local classification.\n\nThis draft wakes nothing, creates no ticket, adds no label, and posts nothing.\n\n[benny:other]"
+      }
+    ],
+    "marker": "[benny:other]"
+  },
+  "dedupeLedgerObservedAfterRun": {
+    "version": 1,
+    "entries": [
+      {
+        "deliveryId": "authorized-model-e2e-91",
+        "seenAt": 1798446325485
+      }
+    ]
+  },
+  "evidenceBoundary": [
+    "Only synthetic issue/fixture content was used. The source text explicitly labels the fixture synthetic.",
+    "This is one successful visible draft on one authorized model. It does not establish universal reliability, low latency, cost, tracker correctness, or production readiness.",
+    "Projection omits system prompts, reasoning text, replay state, credentials, and transient local web-auth URL. Tool arguments include only synthetic read operations.",
+    "The run took 218073 ms from signed POST to turn/end; it completed without human input after POST."
+  ]
+}

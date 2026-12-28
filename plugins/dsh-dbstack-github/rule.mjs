@@ -1,4 +1,6 @@
 import path from 'node:path';
+import fs from 'node:fs';
+import { randomBytes } from 'node:crypto';
 
 export const name = 'dsh-dbstack-github-rule';
 export const inject = ['webhookRuntime'];
@@ -6,12 +8,18 @@ export const RULE_ID = 'dbstack-github-issue-triage';
 export const TRIAGE_SKILL = 'pstack-benny-triage';
 export const LIMITS = Object.freeze({ titleChars: 512, bodyChars: 16000, labels: 25, labelChars: 100 });
 export const ISSUE_ACTIONS = Object.freeze(['opened', 'reopened']);
+export const DEFAULT_DEDUPE_WINDOW_MS = 24 * 60 * 60 * 1000;
+export const MAX_DEDUPE_WINDOW_MS = 30 * 24 * 60 * 60 * 1000;
+export const MAX_DEDUPE_ENTRIES = 2048;
 
-const CONFIG_KEYS = new Set(['source', 'repository', 'workspacePath', 'agentPreset', 'permissionPreset', 'model']);
+const CONFIG_KEYS = new Set(['source', 'repository', 'workspacePath', 'agentPreset', 'permissionPreset', 'model', 'dedupeStatePath', 'dedupeWindowMs']);
 const MODEL_KEYS = new Set(['provider', 'model', 'maxTokens']);
 
 export class GitHubRuleConfigError extends Error {
   constructor(message) { super(message); this.name = 'GitHubRuleConfigError'; }
+}
+export class GitHubDedupeStateError extends Error {
+  constructor(message) { super(message); this.name = 'GitHubDedupeStateError'; }
 }
 
 function record(value) { return value !== null && typeof value === 'object' && !Array.isArray(value); }
@@ -51,7 +59,59 @@ export function normalizeConfig(input) {
       Object.freeze(model);
     }
   }
-  return Object.freeze({ source, repository: repository.toLowerCase(), workspacePath, agentPreset, permissionPreset, ...(model === undefined ? {} : { model }) });
+  let dedupe;
+  const dedupePath = input.dedupeStatePath;
+  if (dedupePath !== undefined && typeof dedupePath !== 'string') throw new GitHubRuleConfigError('dedupeStatePath must be a string when present');
+  if (dedupePath !== undefined && dedupePath !== '') {
+    const statePath = nonEmpty(dedupePath, 'dedupeStatePath');
+    if (!path.isAbsolute(statePath)) throw new GitHubRuleConfigError('dedupeStatePath must be absolute');
+    let windowMs = DEFAULT_DEDUPE_WINDOW_MS;
+    if (input.dedupeWindowMs !== undefined) {
+      if (!Number.isSafeInteger(input.dedupeWindowMs) || input.dedupeWindowMs <= 0 || input.dedupeWindowMs > MAX_DEDUPE_WINDOW_MS) throw new GitHubRuleConfigError('dedupeWindowMs must be a positive safe integer no larger than 30 days');
+      windowMs = input.dedupeWindowMs;
+    }
+    dedupe = Object.freeze({ statePath, windowMs });
+  } else if (input.dedupeWindowMs !== undefined) {
+    throw new GitHubRuleConfigError('dedupeWindowMs requires a non-empty dedupeStatePath');
+  }
+  return Object.freeze({ source, repository: repository.toLowerCase(), workspacePath, agentPreset, permissionPreset, ...(model === undefined ? {} : { model }), ...(dedupe === undefined ? {} : { dedupe }) });
+}
+
+/** Read only our own bounded ledger; operator errors fail closed, never into an empty claim history. */
+function readDedupeState(statePath) {
+  let raw;
+  try { raw = fs.readFileSync(statePath, 'utf8'); } catch (error) {
+    if (error?.code === 'ENOENT') return new Map();
+    throw new GitHubDedupeStateError('dedupe state is unreadable (' + (error?.code ?? 'unknown read error') + ')');
+  }
+  let parsed;
+  try { parsed = JSON.parse(raw); } catch { throw new GitHubDedupeStateError('dedupe state is not valid JSON'); }
+  if (!record(parsed) || Object.keys(parsed).some((key) => key !== 'version' && key !== 'entries') || parsed.version !== 1 || !Array.isArray(parsed.entries) || parsed.entries.length > MAX_DEDUPE_ENTRIES) throw new GitHubDedupeStateError('dedupe state has an invalid schema or is over its entry limit');
+  const entries = new Map();
+  for (const entry of parsed.entries) {
+    if (!record(entry) || Object.keys(entry).some((key) => key !== 'deliveryId' && key !== 'seenAt') || typeof entry.deliveryId !== 'string' || entry.deliveryId.trim() === '' || entry.deliveryId.includes('\0') || !Number.isSafeInteger(entry.seenAt) || entry.seenAt < 0 || entries.has(entry.deliveryId)) throw new GitHubDedupeStateError('dedupe state contains an invalid entry');
+    entries.set(entry.deliveryId, entry.seenAt);
+  }
+  return entries;
+}
+
+/** Persist the next ledger before returning a Session request to the fire-and-forget runtime. */
+function writeDedupeState(statePath, entries) {
+  const temporary = statePath + '.' + process.pid + '.' + randomBytes(8).toString('hex') + '.tmp';
+  let fd;
+  try {
+    fs.mkdirSync(path.dirname(statePath), { recursive: true, mode: 0o700 });
+    fd = fs.openSync(temporary, 'wx', 0o600);
+    fs.writeFileSync(fd, JSON.stringify({ version: 1, entries: [...entries].map(([deliveryId, seenAt]) => ({ deliveryId, seenAt })) }), 'utf8');
+    fs.fsyncSync(fd);
+    fs.closeSync(fd);
+    fd = undefined;
+    fs.renameSync(temporary, statePath);
+  } catch (error) {
+    if (fd !== undefined) { try { fs.closeSync(fd); } catch {} }
+    try { fs.unlinkSync(temporary); } catch {}
+    throw new GitHubDedupeStateError('dedupe state could not be persisted (' + (error?.code ?? 'unknown write error') + ')');
+  }
 }
 
 function boundedText(value, maxChars) {
@@ -102,11 +162,33 @@ export function buildTriagePrompt(report) {
 /** The trusted callback registered with DSH's native webhook runtime. */
 export function createRule(input) {
   const config = normalizeConfig(input);
+  let dedupeEntries;
+  /** Return true when this delivery ID was already admitted inside the configured window. */
+  function isDuplicate(deliveryId, now) {
+    dedupeEntries ??= readDedupeState(config.dedupe.statePath);
+    const next = new Map();
+    let duplicate = false;
+    for (const [id, seenAt] of dedupeEntries) {
+      if (seenAt <= now && now - seenAt >= config.dedupe.windowMs) continue;
+      if (id === deliveryId) duplicate = true;
+      next.set(id, seenAt);
+    }
+    if (duplicate) return true;
+    next.set(deliveryId, now);
+    while (next.size > MAX_DEDUPE_ENTRIES) next.delete(next.keys().next().value);
+    writeDedupeState(config.dedupe.statePath, next);
+    dedupeEntries = next;
+    return false;
+  }
   return Object.freeze({
     id: RULE_ID, kind: 'github',
     run(delivery) {
       const report = extractIssueReport(delivery, config);
       if (report === null) return null;
+      if (config.dedupe !== undefined) {
+        const now = Number.isSafeInteger(delivery.receivedAt) && delivery.receivedAt >= 0 ? delivery.receivedAt : Date.now();
+        if (isDuplicate(report.deliveryId, now)) return null;
+      }
       const request = {
         workspacePath: config.workspacePath,
         title: `Benny triage: ${config.repository}#${report.issueNumber}`,

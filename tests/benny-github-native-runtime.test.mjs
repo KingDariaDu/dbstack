@@ -106,7 +106,7 @@ test('zstd session frame decoder handles concatenated frames and incomplete tail
   assert.deepEqual(decodeEvents(all.subarray(0, all.length - 1)), rows.slice(0, 2));
 });
 
-test('real DSH rc1: signed issue ingress creates one read-only webhook Session without calling a model, and redelivery creates a second', { skip: CLI ? false : 'Set DBSTACK_DSH_CLI to the installed DSH launcher to run the isolated native runtime test', timeout: 150000 }, async () => {
+test('real DSH rc1: signed issue ingress creates one read-only webhook Session without calling a model, and durable dedupe suppresses redelivery', { skip: CLI ? false : 'Set DBSTACK_DSH_CLI to the installed DSH launcher to run the isolated native runtime test', timeout: 150000 }, async () => {
   const tmp = await fs.mkdtemp(path.join(os.tmpdir(), 'dbstack-github-native-'));
   const home = path.join(tmp, 'home');
   const env = { ...process.env, DSH_HOME: home };
@@ -122,6 +122,7 @@ test('real DSH rc1: signed issue ingress creates one read-only webhook Session w
       DSH_DBSTACK_GITHUB_ENABLED: '1', DSH_DBSTACK_GITHUB_REPOSITORY: 'example/demo', DSH_DBSTACK_GITHUB_WORKSPACE: ROOT,
       DSH_DBSTACK_GITHUB_PORT: String(port), DSH_DBSTACK_GITHUB_SECRET: secret, DSH_DBSTACK_GITHUB_AGENT_PRESET: 'standard',
       DSH_DBSTACK_GITHUB_MODEL_PROVIDER: 'dbstack-probe-absent-provider', DSH_DBSTACK_GITHUB_MODEL: 'no-live-model',
+      DSH_DBSTACK_GITHUB_DEDUPE_FILE: path.join(tmp, 'state', 'github-deliveries.json'), DSH_DBSTACK_GITHUB_DEDUPE_WINDOW_MS: '86400000',
     });
     const args = ['--profile', 'web', '--no-open', '--port', '0'];
     child = isWindows ? spawn(process.env.ComSpec || 'cmd.exe', ['/d', '/s', '/c', quotedArgs(CLI, args)], { cwd: tmp, env, windowsHide: true, windowsVerbatimArguments: true }) : spawn(CLI, args, { cwd: tmp, env });
@@ -170,9 +171,24 @@ test('real DSH rc1: signed issue ingress creates one read-only webhook Session w
     assert.ok(header.data.header.tools.some((tool) => tool.name === 'skill'));
     const attempt = events.find((row) => row.type === 'assistant/attempt');
     assert.equal(attempt.data.stream[0].chunk.reason.failure.code, 'NO_ADAPTER', 'dummy route must fail before any real model can be called');
+    const ledgerPath = env.DSH_DBSTACK_GITHUB_DEDUPE_FILE;
+    const firstLedger = JSON.parse(await fs.readFile(ledgerPath, 'utf8'));
+    assert.equal(firstLedger.version, 1);
+    assert.equal(firstLedger.entries.length, 1);
+    assert.equal(firstLedger.entries[0].deliveryId, 'native-match-1');
+    assert.ok(Number.isSafeInteger(firstLedger.entries[0].seenAt) && firstLedger.entries[0].seenAt > 0, 'the rule persists only the admitted delivery ID and a numeric native receipt time');
+    assert.deepEqual(Object.keys(firstLedger.entries[0]).sort(), ['deliveryId', 'seenAt']);
     assert.equal((await deliver('issues', 'native-match-1', issuePayload)).status, 202);
+    await sleep(600);
+    assert.equal((await walkSessions(path.join(home, 'sessions'))).length, 1, 'same signed delivery ID is acknowledged by the native adapter but returns null from the rule before Session creation');
+    assert.equal(JSON.parse(await fs.readFile(ledgerPath, 'utf8')).entries.length, 1);
+    const nextPayload = structuredClone(issuePayload);
+    nextPayload.issue.number = 78;
+    nextPayload.issue.title = 'A different issue is not suppressed by another delivery ID';
+    assert.equal((await deliver('issues', 'native-match-2', nextPayload)).status, 202);
     files = await waitSessions(home, 2);
-    assert.equal(files.length, 2, 'rc1 webhook runtime has no delivery deduplication; documented limitation');
+    assert.equal(files.length, 2, 'a distinct delivery ID still admits its own Session');
+    assert.deepEqual(JSON.parse(await fs.readFile(ledgerPath, 'utf8')).entries.map((entry) => entry.deliveryId), ['native-match-1', 'native-match-2']);
   } finally {
     if (child && child.exitCode === null) {
       if (isWindows) spawnSync('taskkill', ['/pid', String(child.pid), '/T', '/F'], { windowsHide: true, stdio: 'ignore' });

@@ -1455,6 +1455,30 @@
           "runtime": "Node 24.15.0 / DSH 0.4.0-rc.1 / Windows",
           "observedAt": "2026-12-28T00:54:06.219Z",
           "result": "2/2 tests pass in an isolated DSH 0.4.0-rc.1 temp home: concatenated zstd session frames decode across incomplete tails; actual official webhook and GitHub adapter with local bundle reject bad HMAC 401, ignore closed/wrong-repo without a Session, admit a signed opened issue to a persisted read-only Session with native webhook provenance and pstack-benny-triage prompt, record NO_ADAPTER for an intentional nonexistent model route, and create a second Session on identical redelivery. No real model, external GitHub delivery, network edge or write was tested; automation remains partial."
+        },
+        {
+          "kind": "dsh-github-rule-dedupe-contract",
+          "release": "v1.13.0",
+          "test": "tests/benny-github-webhook.test.mjs",
+          "runtime": "Node 24.22.3 / Windows",
+          "observedAt": "2026-12-28T08:34:08.689Z",
+          "result": "10/10 focused pure tests pass: existing allowlist/prompt/registration checks plus optional absolute strict config, input expiry and cross-instance persistence, 2048-entry bounded eviction, no storage of issue content, corrupt/oversized ledger rejection, unwritable path fail-closed without claiming a Session; operator docs preserve partial/at-most-once boundaries."
+        },
+        {
+          "kind": "dsh-native-github-dedupe-runtime",
+          "release": "v1.13.0",
+          "test": "tests/benny-github-native-runtime.test.mjs",
+          "runtime": "Node 24.22.3 / DSH 0.4.0-rc.1 / Windows",
+          "observedAt": "2026-12-28T08:34:08.689Z",
+          "result": "2/2 real isolated native runtime tests pass: bad HMAC 401, ignored closed/wrong-repo create no Session; signed opened issue admits one read-only Session with native webhook provenance and dummy NO_ADAPTER; same delivery ID returns rule null, leaves ledger at one entry and keeps Session count one after native HTTP 202; distinct ID creates second Session and persists second claim. No live model or external write."
+        },
+        {
+          "kind": "authorized-sensenova-github-draft-e2e",
+          "release": "v1.13.0",
+          "test": "tests/benny-github-real-model-evidence.test.mjs",
+          "runtime": "DSH 0.4.0-rc.1 / Windows; sensenova/sensenova-6.8-flash-lite low",
+          "observedAt": "2026-12-28T08:34:08.689Z",
+          "result": "One completed isolated authorized-model experiment, 218073 ms, native ingress 202, one Session, four model calls all sensenova/sensenova-6.8-flash-lite low, five tools (skill, pwsh, glob, read, read), final read-only and turn/end completed. Visible draft returned [benny:other] low confidence, treated fixture as synthetic and duplicate status unsearched. Static integrity test passes on sanitized evidence; no general model reliability, tracker write, Slack, live GitHub edge or cost claim."
         }
       ],
       "adaptedPath": "skills/pstack-benny-triage",
@@ -1466,7 +1490,7 @@
         "pstack-benny-triage",
         "pstack-benny-reproduce"
       ],
-      "residual": "v1.8 adds an opt-in experimental native DSH rc1 GitHub issues ingress rule: verified opened/reopened deliveries for one repo can create a read-only Session with the triage skill and a bounded untrusted report. It has no Slack intake or reactions, live GitHub endpoint/tunnel setup, delivery dedupe/rate limit, tracker adapter or posting, setup automation, repro continuation, or proven unattended model completion; only two explicitly invoked permission-gated workflows plus this draft-only hook are adapted."
+      "residual": "v1.13 keeps the opt-in experimental native DSH rc1 GitHub issues (opened/reopened only) ingress and adds optional bounded durable delivery-ID dedupe with fail-closed ledger errors plus one authorized sensenova-6.8-flash-lite low-effort draft completion on a synthetic fixture. It still has no Slack intake or reactions, live GitHub endpoint/tunnel provisioning, rate limiting, tracker adapter or posting, setup automation, repro continuation, or proven broad production unattended reliability; only two explicitly invoked permission-gated workflows plus this draft hook are adapted."
     },
     {
       "id": "reference:plugin-manifest",
@@ -1610,8 +1634,8 @@
     }
   ],
   "reconciliation": {
-    "release": "v1.12.0",
-    "meaning": "本账本只记录 pstack 上游（0.15.51）的逐项适配与验证状态；更新于 v1.12.0 发布时，Matt Pocock skills 的审计和适配在独立 audit/mattpocock-coverage.json 中维护，不混入这里的 verified 或 partial 计数。",
+    "release": "v1.13.0",
+    "meaning": "本账本只记录 pstack 上游（0.15.51）的逐项适配与验证状态；更新于 v1.13.0 发布时，Matt Pocock skills 的审计和适配在独立 audit/mattpocock-coverage.json 中维护，不混入这里的 verified 或 partial 计数。",
     "itemStatusPolicy": "Every adapted item needs load/activation evidence; every partial item needs a residual longer than 80 characters; every reference-only or excluded item needs an explicit finalDecision.",
     "lockedCommit": "3f7f415a493a0d5d42c8a178469f0146e8e7f6a1",
     "lockedVersion": "0.15.51",
@@ -1622,6 +1646,6 @@
       "explicitlyExcluded": 5,
       "unreconciled": 0
     },
-    "remainingLimits": "Two adapted entries remain partial: pstack-make-bot-ui (no native DSH equivalent for Cursor webhooks, secret-request or Grok wake automation) and automation:benny (no unattended Slack watcher, tracker adapter, or wake routing). Reference-only and upstream-excluded groups stay outside adapted coverage. v1.6 Poteto evidence covers shipped docs/tools and offline watcher behavior; it does not claim model compliance, cloud durability, private chat visibility, or authorization for GitHub writes. v1.4 routing remains instruction-level advice, not dispatcher enforcement. v1.3 recall remains bounded to tested small fresh histories. v1.5 ketchup capabilities require installed local tools, supplied bitmaps, and explicitly declared authored labels; no OCR, audio, arbitrary drawing, universal semantic verification, screenshot fabrication, or patch upload is part of that evidence. v1.7 adds a zero-dependency Node loopback relay with fixed actions, env-only credential headers, Host/Origin/CSRF checks, one delivery attempt and an fsynced failure spool for an existing receiver. It is user-started and does not create a routine, supply a native secret-request UI, retry, wake a chat, or validate any external provider contract; both adapted entries remain partial. v1.8 narrows neither partial to verified: the experimental GitHub issues ingress can create an actual native read-only Session for draft triage, but requires separately installed rc1 packages and an operator-supplied HTTPS edge, has no delivery dedupe/Slack/tracker posting/repro wake, and was tested only with an intentionally unreachable model route. Official IM bundle availability (qq/lark tools, zero bots) is not provisioning or a two-way provider test. Both counts remain 61 verified and 2 partial. v1.9 adds a separate Matt Pocock ledger. Its only newly adapted pilot is wait-what, verified by packaged-provider loading and a user-only guard-removal mutant, not by model trigger or comprehension-outcome tests; pstack coverage stays 61 verified and 2 partial. v1.10 adds a separate Matt Pocock M5 tool-coupled review: four more static-plus-provider-verified guidance adaptations (writing-for-agents, research, retro, prototype), for 5 adapted total. No model-quality, historical-log access, live prototype execution or external-delivery claim; pstack remains 61 verified and 2 partial. v1.11 adds five Matt Pocock tracker/local workflow guidance adaptations for 10 adapted total; static and provider-loading evidence only, no model workflow quality, real tracker integration or commit/push/PR write was verified; pstack remains 61 verified and 2 partial. v1.12 finalizes the separate Matt ledger with four low-risk user-invoked productivity adaptations and a license-gated reference-only pr decision: 14 Matt items adapted+verified, 8 retained baseline, 16 reference-only, 1 rejected, 0 accepted-unadapted. The pstack counts remain 61 verified and 2 partial; the two ledgers are never added together."
+    "remainingLimits": "Two adapted entries remain partial: pstack-make-bot-ui (no native DSH equivalent for Cursor webhooks, secret-request or Grok wake automation) and automation:benny (no unattended Slack watcher, tracker adapter, or wake routing). Reference-only and upstream-excluded groups stay outside adapted coverage. v1.6 Poteto evidence covers shipped docs/tools and offline watcher behavior; it does not claim model compliance, cloud durability, private chat visibility, or authorization for GitHub writes. v1.4 routing remains instruction-level advice, not dispatcher enforcement. v1.3 recall remains bounded to tested small fresh histories. v1.5 ketchup capabilities require installed local tools, supplied bitmaps, and explicitly declared authored labels; no OCR, audio, arbitrary drawing, universal semantic verification, screenshot fabrication, or patch upload is part of that evidence. v1.7 adds a zero-dependency Node loopback relay with fixed actions, env-only credential headers, Host/Origin/CSRF checks, one delivery attempt and an fsynced failure spool for an existing receiver. It is user-started and does not create a routine, supply a native secret-request UI, retry, wake a chat, or validate any external provider contract; both adapted entries remain partial. v1.8 narrows neither partial to verified: the experimental GitHub issues ingress can create an actual native read-only Session for draft triage, but requires separately installed rc1 packages and an operator-supplied HTTPS edge, has no delivery dedupe/Slack/tracker posting/repro wake, and was tested only with an intentionally unreachable model route. Official IM bundle availability (qq/lark tools, zero bots) is not provisioning or a two-way provider test. Both counts remain 61 verified and 2 partial. v1.9 adds a separate Matt Pocock ledger. Its only newly adapted pilot is wait-what, verified by packaged-provider loading and a user-only guard-removal mutant, not by model trigger or comprehension-outcome tests; pstack coverage stays 61 verified and 2 partial. v1.10 adds a separate Matt Pocock M5 tool-coupled review: four more static-plus-provider-verified guidance adaptations (writing-for-agents, research, retro, prototype), for 5 adapted total. No model-quality, historical-log access, live prototype execution or external-delivery claim; pstack remains 61 verified and 2 partial. v1.11 adds five Matt Pocock tracker/local workflow guidance adaptations for 10 adapted total; static and provider-loading evidence only, no model workflow quality, real tracker integration or commit/push/PR write was verified; pstack remains 61 verified and 2 partial. v1.12 finalizes the separate Matt ledger with four low-risk user-invoked productivity adaptations and a license-gated reference-only pr decision: 14 Matt items adapted+verified, 8 retained baseline, 16 reference-only, 1 rejected, 0 accepted-unadapted. The pstack counts remain 61 verified and 2 partial; the two ledgers are never added together. v1.13 keeps both counts at 61 verified / 2 partial: optional durable admission dedupe suppresses same-ID GitHub redeliveries only through one bounded local ledger, not exactly-once execution, rate limiting or retry recovery. A single authorized sensenova-6.8-flash-lite low run completed a read-only synthetic draft after native ingress; this is one visible behavior result, not universal reliability or production readiness. Slack/live HTTPS edge/tracker posting/repro automation and native IM live provisioning remain absent."
   }
 }

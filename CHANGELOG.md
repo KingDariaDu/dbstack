@@ -2,6 +2,20 @@
 
 All milestones are separate releases. `captured` or `planned` does not mean implemented or verified.
 
+## [v1.13.0] — 2026-12-28 — optional durable webhook dedupe and one authorized-model draft completion
+
+### Added
+
+- Opt-in bounded durable delivery-ID dedupe for the experimental `dsh-dbstack-github` bridge, configured by `DSH_DBSTACK_GITHUB_DEDUPE_FILE` (absolute operator-owned path) and optional `DSH_DBSTACK_GITHUB_DEDUPE_WINDOW_MS` (1..2592000000, default 86400000). The ledger stores only ID/time pairs, keeps 2048 recent claims, atomically persists before dispatch is returned, expires claims by native receipt time, and rejects corrupt/oversized/unwritable state with DSH warning and no new Session for that delivery. It is admission at-most-once, not exactly-once or a rate limiter; default behavior remains unlimited duplicate admission.
+- `experiments/benny-ingress-v1.13/`: synthetic login fixture, sanitized `evidence.json`, Chinese experiment report, and `tests/benny-github-real-model-evidence.test.mjs`. One authorized `sensenova/sensenova-6.8-flash-lite` low run on isolated DSH 0.4.0-rc.1 completed the visible read-only draft in 218073 ms using four model requests and five read-only/skill tools.
+- Current v1.13 verification/reconciliation docs and v1.12 verification archive; rule/README/triage skill now explicitly distinguish default no-dedupe, optional admission dedupe, fail-closed diagnostics, and remaining gaps.
+
+### Changed
+
+- Stack/package **1.13.0**; manifest still 97 skills and optional bundle 0.5.0. Pstack ledger remains **73 = 61 verified + 2 partial + 5 reference-only + 5 excluded**; only `automation:benny` receives evidence (pure rule10/10, real isolated native runtime2/2, static authorized-model evidence1/1). Both partials retained: no Slack, tracker write, live GitHub edge, rate limiter, automatic repro continuation or native IM provisioning.
+- `coverage.json` and current docs record the narrower evidence; the Matt ledger releasedBy moves to v1.13.0 but its 39 dispositions and historical v1.12 evidence are unchanged. `scripts/verify.mjs` expects the new release; current-version test pins updated.
+- Verification on bundled Node 24.22.3: `node --test tests/*.test.mjs` = **89 tests, 77 pass, 0 fail, 12 skipped**; verify passes; installed runtime self-check passes with modelCalls 0, writes false, 97/97 loaded, 84 model-invocable, pstack62/62, preset1/1. The isolated authorized experiment is separate from the default no-model suite.
+
 ## [v1.12.0] — 2026-12-28 — M7 final review and four bounded user-invoked adaptations
 
 ### Added

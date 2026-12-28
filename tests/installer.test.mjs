@@ -21,7 +21,7 @@ const manifest = JSON.parse(await fs.readFile(path.join(ROOT, 'stack.json'), 'ut
 test('repository verification passes', () => {
   const r = spawnSync(process.execPath, [path.join(ROOT, 'scripts', 'verify.mjs')], { encoding: 'utf8' });
   assert.equal(r.status, 0, r.stderr + r.stdout);
-  assert.match(r.stdout, /verify OK: 1\.12\.0; 97 skills/);
+  assert.match(r.stdout, /verify OK: 1\.13\.0; 97 skills/);
 });
 
 test('fresh dry-run is read-only, fresh install is complete, second install is idempotent', async () => {

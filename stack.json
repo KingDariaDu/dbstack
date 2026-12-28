@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "name": "dbstack",
-  "version": "1.12.0",
-  "description": "dbstack v1.12: portable DSH-native engineering stack. Final Matt Pocock audit release adapts 14 of 39 items with truthful DSH contracts; pstack remains 61 verified + 2 partial. Evidence is provider loading and static adaptation boundaries, not model behavior or live tracker writes.",
+  "version": "1.13.0",
+  "description": "dbstack v1.13: portable DSH-native engineering stack. Pstack remains 61 verified + 2 partial; this milestone hardens the optional GitHub triage ingress with bounded durable delivery-ID dedupe, fail-closed state diagnostics, and one sanitized authorized sensenova-6.8-flash-lite low-effort draft completion. It does not claim full Benny parity, rate limiting, tracker writes, or Matt re-audit.",
   "license": "MIT",
   "repository": "https://github.com/KingDariaDu/dbstack",
   "releaseChannel": "v1.12.0: final Matt audit adaptation milestone; fourteen adapted+verified, eight baseline retained, sixteen reference-only, one rejected; no accepted-unadapted item; local/provider evidence only",

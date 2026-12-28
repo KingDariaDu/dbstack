@@ -15,9 +15,23 @@ complete Benny automation or a background service included in the stack installe
   Session to load `pstack-benny-triage` and produce a read-only triage draft.
 - Requests DSH `permissionPreset: "read-only"`. No write tools, tracker adapter, Slack
   listener, wake subscription, automatic repro continuation, or postback is added.
-- Does **not** deduplicate delivery IDs. A retransmitted signed event creates another
-  Session. GitHub retries, duplicate deliveries, or public-issue abuse can cause extra
-  model work and cost. There is no built-in rate limiter.
+- By default, does **not** deduplicate delivery IDs: a retransmitted signed event creates
+  another Session. The optional persistent dedupe setting below suppresses a redelivery
+  inside its time window. This is not a rate limiter: there is still no built-in per-reporter
+  or per-repository rate limit, and distinct delivery IDs, evicted IDs, expired IDs, or
+  another configured repository can create Sessions. GitHub retries or public-issue abuse
+  can therefore still cause model work and cost.
+- Optional dedupe is a local, bounded, fail-closed **admission receipt**, not an exactly-once
+  execution guarantee. Before returning a matching request to DSH's fire-and-forget runtime,
+  the rule atomically records its GitHub delivery ID and receipt time in the configured
+  ledger. A duplicate inside the window returns no request, so no Session is created; the
+  native adapter still answers HTTP 202. A crash after the record but before Session creation
+  can suppress a later retry, and an accepted Session may still fail in the model. If the
+  ledger is malformed, over its entry limit, unreadable, or cannot be persisted, the rule
+  throws a named error and DSH logs a warning; it does not create a Session for that delivery.
+  The ledger contains only delivery IDs and numeric receipt times, never issue text, headers,
+  or secrets. It holds at most 2048 recent claims and evicts the oldest first. Choose a private
+  absolute path outside the repository; retention and file permissions belong to the operator.
 - Talks only to the fixed loopback `dsh-host-webserver` listener. It does not provision an
   internet-facing HTTPS endpoint or a tunnel. A real GitHub webhook requires separately
   deploying and securing such an edge. Real GitHub delivery and live model behavior were
@@ -56,6 +70,8 @@ complete Benny automation or a background service included in the stack installe
    | `DSH_DBSTACK_GITHUB_PORT` | Optional loopback port; defaults to `3987`. Host is fixed to `127.0.0.1`. |
    | `DSH_DBSTACK_GITHUB_MODEL_PROVIDER`, `DSH_DBSTACK_GITHUB_MODEL` | Optional route pin; set both non-empty together. Leaving both unset uses the Session default route. |
    | `DSH_DBSTACK_GITHUB_MAX_TOKENS` | Optional positive integer; requires the explicit provider/model pin. |
+   | `DSH_DBSTACK_GITHUB_DEDUPE_FILE` | Optional absolute path to an operator-owned dedupe ledger file, normally outside the repository. Empty/unset disables dedupe. The rule creates its parent directory if needed. |
+   | `DSH_DBSTACK_GITHUB_DEDUPE_WINDOW_MS` | Optional positive integer from 1 through 2592000000 (30 days), default 86400000 (24 hours). Requires `DSH_DBSTACK_GITHUB_DEDUPE_FILE`; invalid values fail rule activation. |
 
    Do not leave model/provider half-configured: invalid rule configuration fails activation
    rather than silently selecting a different route. Enabling this rule authorizes model
@@ -78,6 +94,9 @@ complete Benny automation or a background service included in the stack installe
   `X-GitHub-Delivery`. Do not bypass the adapter with a custom unauthenticated forwarder.
 - A valid signed delivery matching the configured repo yields a Session titled
   `Benny triage: <owner/name>#<number>`, with native webhook provenance on its user message.
+  When optional dedupe suppresses that delivery, the HTTP response is still 202 but no
+  matching Session is created and the rule logs no error. It does not alter the native 202
+  status into a rejection.
   HTTP 202 means the native ingress dispatched/accepted it; it does not say triage finished,
   or that any desired downstream action happened. The prompt and model may error, run out
   of budget, or produce an imperfect draft.
@@ -109,14 +128,16 @@ DBSTACK_DSH_CLI=/absolute/path/to/dsh.cmd node --test tests/benny-github-native-
 On PowerShell set `$env:DBSTACK_DSH_CLI` before that command. Observed behavior includes
 401 for a bad signature, no Session for ignored deliveries, a read-only Session plus
 native webhook source after a match, a recorded `NO_ADAPTER` attempt for the intentionally
-absent provider, and two Sessions after an identical redelivery. The test also checks
-concatenated zstd session frames so live, not-yet-flushed session logs are read correctly.
+absent provider, one Session when the same delivery ID is retransmitted with dedupe enabled,
+and a second Session for a distinct ID. It checks the bounded ledger schema and also reads
+concatenated zstd session frames so live, not-yet-flushed session logs are decoded correctly.
 
 ## Manual boundary and rollback
 
-This remains an **experimental partial adaptation**. The upstream automation also expects
-Slack intake and reactions, tracker adapters, reproduction continuation, setup flows, and
-durable unattended operation; none are supplied here. Inspect `coverage.json` item
+This remains an **experimental partial adaptation**. Durable delivery-ID dedupe covers only
+duplicate GitHub admission through one local ledger; it does not add a tracker adapter or
+outbound posting, Slack intake and reactions, reproduction continuation, setup flows,
+rate limiting, or a deployed HTTPS edge. Inspect `coverage.json` item
 `automation:benny` and `skills/pstack-benny-triage/SKILL.md` for the retained limits.
 To stop intake, remove `DSH_DBSTACK_GITHUB_ENABLED` or set it to a value other than `1`,
 and restart the Host. Disable/remove the local bundle separately if no longer wanted.

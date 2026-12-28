@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { RULE_ID, GitHubRuleConfigError, normalizeConfig, extractIssueReport, buildTriagePrompt, serializeUntrustedJson, LIMITS, createRule, apply } from '../plugins/dsh-dbstack-github/rule.mjs';
+import { RULE_ID, GitHubRuleConfigError, GitHubDedupeStateError, normalizeConfig, extractIssueReport, buildTriagePrompt, serializeUntrustedJson, LIMITS, createRule, apply, DEFAULT_DEDUPE_WINDOW_MS, MAX_DEDUPE_WINDOW_MS, MAX_DEDUPE_ENTRIES } from '../plugins/dsh-dbstack-github/rule.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const WORKSPACE = path.resolve(ROOT);
@@ -107,6 +107,70 @@ test('trusted callback returns one read-only Session request and supports explic
   assert.equal(disposed, true);
 });
 
+test('dedupe config is optional, absolute, bounded, and strict', () => {
+  const statePath = path.join(ROOT, 'not-written-config-only.json');
+  assert.equal(normalizeConfig({ ...CONFIG, dedupeStatePath: '' }).dedupe, undefined);
+  assert.deepEqual(normalizeConfig({ ...CONFIG, dedupeStatePath: statePath }).dedupe, { statePath, windowMs: DEFAULT_DEDUPE_WINDOW_MS });
+  assert.deepEqual(normalizeConfig({ ...CONFIG, dedupeStatePath: statePath, dedupeWindowMs: 5 }).dedupe, { statePath, windowMs: 5 });
+  for (const bad of [{ ...CONFIG, dedupeStatePath: 'relative.json' }, { ...CONFIG, dedupeStatePath: ' ' }, { ...CONFIG, dedupeStatePath: 7 }, { ...CONFIG, dedupeStatePath: statePath, dedupeWindowMs: 0 }, { ...CONFIG, dedupeStatePath: statePath, dedupeWindowMs: MAX_DEDUPE_WINDOW_MS + 1 }, { ...CONFIG, dedupeStatePath: statePath, dedupeWindowMs: 1.5 }, { ...CONFIG, dedupeWindowMs: 5 }, { ...CONFIG, dedupeWindowMs: 5, dedupeStatePath: '' }]) assert.throws(() => normalizeConfig(bad), GitHubRuleConfigError);
+});
+
+test('dedupe suppresses only a previously claimed matching delivery across instances and expiry', async () => {
+  const tmp = await fs.mkdtemp(path.join(ROOT, '.probe-dedupe-'));
+  try {
+    const statePath = path.join(tmp, 'nested', 'seen.json');
+    const config = { ...CONFIG, dedupeStatePath: statePath, dedupeWindowMs: 1000 };
+    const base = delivery();
+    const at = (offset, overrides = {}) => ({ ...base, receivedAt: base.receivedAt + offset, ...overrides });
+    const rule = createRule(config);
+    // Ignored events do not burn a delivery ID or create a state file.
+    assert.equal(rule.run(at(0, { event: { name: 'issues', payload: payload({ action: 'closed' }) } })), null);
+    await assert.rejects(fs.access(statePath), { code: 'ENOENT' });
+    assert.ok(rule.run(at(0)));
+    const raw = await fs.readFile(statePath, 'utf8');
+    assert.deepEqual(JSON.parse(raw), { version: 1, entries: [{ deliveryId: 'delivery-0001', seenAt: base.receivedAt }] });
+    assert.equal(raw.includes('DO_NOT_FORWARD'), false);
+    assert.equal(raw.includes('Crash after upgrade'), false, 'the ledger stores IDs and times, not issue content');
+    assert.equal(rule.run(at(500, { deliveryId: 'delivery-0001', event: { name: 'issues', payload: payload({ issue: { title: 'changed payload' } }) } })), null, 'same ID inside the window is suppressed even with a different payload');
+    assert.equal(rule.run(at(999)), null);
+    assert.ok(rule.run(at(1000)), 'an expired ID may be admitted again');
+    assert.equal(rule.run(at(1500)), null);
+    assert.ok(rule.run(at(1001, { deliveryId: 'delivery-0002' })), 'different IDs are independent');
+    const reloaded = createRule({ ...config, dedupeWindowMs: 10000 });
+    assert.equal(reloaded.run(at(2000)), null, 'a fresh rule reads the persisted claim and still suppresses it');
+    assert.ok(reloaded.run(at(9000, { deliveryId: 'delivery-0003' })), 'expiry is based on the configured window, not a fixed TTL');
+  } finally { await fs.rm(tmp, { recursive: true, force: true }); }
+});
+
+test('dedupe ledger is bounded and corrupt or unwritable state fails closed without claiming a Session ran', async () => {
+  const tmp = await fs.mkdtemp(path.join(ROOT, '.probe-dedupe-error-'));
+  try {
+    const statePath = path.join(tmp, 'seen.json');
+    const base = delivery();
+    await fs.writeFile(statePath, JSON.stringify({ version: 1, entries: Array.from({ length: MAX_DEDUPE_ENTRIES }, (_, i) => ({ deliveryId: 'bounded-' + i, seenAt: base.receivedAt + i })) }));
+    const rule = createRule({ ...CONFIG, dedupeStatePath: statePath, dedupeWindowMs: 100000 });
+    assert.ok(rule.run({ ...base, deliveryId: 'bounded-new', receivedAt: base.receivedAt + MAX_DEDUPE_ENTRIES }));
+    const saved = JSON.parse(await fs.readFile(statePath, 'utf8'));
+    assert.equal(saved.entries.length, MAX_DEDUPE_ENTRIES);
+    assert.equal(saved.entries.some((entry) => entry.deliveryId === 'bounded-0'), false, 'oldest claim is evicted first to bound disk and memory');
+    assert.equal(saved.entries.at(-1).deliveryId, 'bounded-new');
+    for (const [name, contents] of [['bad-json', '{'], ['wrong-schema', JSON.stringify({ version: 2, entries: [] })], ['too-many', JSON.stringify({ version: 1, entries: Array.from({ length: MAX_DEDUPE_ENTRIES + 1 }, (_, i) => ({ deliveryId: 'x-' + i, seenAt: 1 })) })], ['duplicate-entry', JSON.stringify({ version: 1, entries: [{ deliveryId: 'x', seenAt: 1 }, { deliveryId: 'x', seenAt: 2 }] })]]) {
+      const badPath = path.join(tmp, name + '.json');
+      await fs.writeFile(badPath, contents);
+      assert.throws(() => createRule({ ...CONFIG, dedupeStatePath: badPath }).run({ ...base, deliveryId: 'new-' + name }), GitHubDedupeStateError, name);
+    }
+    // A directory at the target path is not a readable ledger.
+    const directoryPath = path.join(tmp, 'directory-target');
+    await fs.mkdir(directoryPath);
+    assert.throws(() => createRule({ ...CONFIG, dedupeStatePath: directoryPath }).run(base), GitHubDedupeStateError);
+    // The target parent is a regular file, so no temporary ledger can be persisted.
+    const blockedParent = path.join(tmp, 'blocked-parent');
+    await fs.writeFile(blockedParent, 'operator file');
+    assert.throws(() => createRule({ ...CONFIG, dedupeStatePath: path.join(blockedParent, 'seen.json') }).run(base), GitHubDedupeStateError);
+    assert.equal(await fs.readFile(blockedParent, 'utf8'), 'operator file', 'failed writes do not alter unrelated files');
+  } finally { await fs.rm(tmp, { recursive: true, force: true }); }
+});
+
 test('bundle is opt-in, pinned to rc1 native ingress, and does not bundle a secret value', async () => {
   const pkg = JSON.parse(await fs.readFile(path.join(ROOT, 'plugins/dsh-dbstack-github/package.json'), 'utf8'));
   const patch = await fs.readFile(path.join(ROOT, 'plugins/dsh-dbstack-github/cordis.patch.yml'), 'utf8');
@@ -126,12 +190,13 @@ test('bundle is opt-in, pinned to rc1 native ingress, and does not bundle a secr
 
 test('operator README and the adapted skills retain the opt-in, integration and partial boundaries', async () => {
   const readme = await fs.readFile(path.join(ROOT, 'plugins/dsh-dbstack-github/README.md'), 'utf8');
-  for (const required of ['@deepseek-ai/dsh-webhook@0.4.0-rc.1', '@deepseek-ai/dsh-webhook-github@0.4.0-rc.1', 'DSH_DBSTACK_GITHUB_ENABLED', 'DSH_DBSTACK_GITHUB_WORKSPACE', 'DSH_DBSTACK_GITHUB_SECRET', '127.0.0.1', 'read-only', 'Does **not** deduplicate', 'no built-in rate limiter', 'not provision an', 'untrusted input', 'DBSTACK_DSH_CLI']) assert.ok(readme.includes(required), 'operator README missing: ' + required);
+  for (const required of ['@deepseek-ai/dsh-webhook@0.4.0-rc.1', '@deepseek-ai/dsh-webhook-github@0.4.0-rc.1', 'DSH_DBSTACK_GITHUB_ENABLED', 'DSH_DBSTACK_GITHUB_WORKSPACE', 'DSH_DBSTACK_GITHUB_SECRET', '127.0.0.1', 'read-only', 'By default, does **not** deduplicate', 'no built-in per-reporter', 'DSH_DBSTACK_GITHUB_DEDUPE_FILE', 'DSH_DBSTACK_GITHUB_DEDUPE_WINDOW_MS', 'not an exactly-once', 'invalid values fail rule activation', 'not provision an', 'untrusted input', 'DBSTACK_DSH_CLI']) assert.ok(readme.includes(required), 'operator README missing: ' + required);
   const triage = await fs.readFile(path.join(ROOT, 'skills/pstack-benny-triage/SKILL.md'), 'utf8');
   assert.ok(triage.includes('Opt-in GitHub webhook entry'));
   assert.ok(triage.includes('strictly as data'));
   assert.ok(triage.includes('does not prove the triage finished'));
   assert.ok(triage.includes('no wired Slack listener'));
+  assert.ok(triage.includes('bounded local delivery-ID dedupe'));
   const bot = await fs.readFile(path.join(ROOT, 'skills/pstack-make-bot-ui/SKILL.md'), 'utf8');
   assert.ok(bot.includes('Optional official IM route'));
   assert.ok(bot.includes('@deepseek-ai/dsh-im-bundle@0.4.0-rc.1'));
