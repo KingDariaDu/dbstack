@@ -18,6 +18,9 @@
         # outside the repository; the operator owns retention and file permissions.
         dedupeStatePath: !!js process.env.DSH_DBSTACK_GITHUB_DEDUPE_FILE ?? ''
         dedupeWindowMs: !!js "process.env.DSH_DBSTACK_GITHUB_DEDUPE_WINDOW_MS ? Number(process.env.DSH_DBSTACK_GITHUB_DEDUPE_WINDOW_MS) : undefined"
+        # Optional global matching-admission cap; both numeric settings are required together.
+        rateLimitMax: !!js "process.env.DSH_DBSTACK_GITHUB_RATE_LIMIT_MAX ? Number(process.env.DSH_DBSTACK_GITHUB_RATE_LIMIT_MAX) : undefined"
+        rateLimitWindowMs: !!js "process.env.DSH_DBSTACK_GITHUB_RATE_LIMIT_WINDOW_MS ? Number(process.env.DSH_DBSTACK_GITHUB_RATE_LIMIT_WINDOW_MS) : undefined"
         model:
           provider: !!js process.env.DSH_DBSTACK_GITHUB_MODEL_PROVIDER ?? ''
           model: !!js process.env.DSH_DBSTACK_GITHUB_MODEL ?? ''

@@ -54,7 +54,7 @@ test('M6 packages only MIT-licensed, explicitly bounded adaptations of the five 
     assert.equal(main.includes('Skill tool'), false, name + ': old host invocation remains');
   }
   assert.deepEqual(ledger.summary, { total: 39, adaptedAndVerified: 14, acceptedNotYetAdapted: 0, existingBaselineRetained: 8, referenceOnly: 16, rejected: 1, modelCalls: 0 });
-  assert.equal(ledger.releasedBy, 'v1.13.0');
+  assert.equal(ledger.releasedBy, 'v1.14.0');
   assert.equal(ledger.trackerFlowsReview, 'audit/mattpocock-tracker-flows-review.json');
 });
 

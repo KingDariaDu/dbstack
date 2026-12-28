@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "name": "dbstack",
-  "version": "1.13.0",
-  "description": "dbstack v1.13: portable DSH-native engineering stack. Pstack remains 61 verified + 2 partial; this milestone hardens the optional GitHub triage ingress with bounded durable delivery-ID dedupe, fail-closed state diagnostics, and one sanitized authorized sensenova-6.8-flash-lite low-effort draft completion. It does not claim full Benny parity, rate limiting, tracker writes, or Matt re-audit.",
+  "version": "1.14.0",
+  "description": "dbstack v1.14: portable DSH-native engineering stack. Pstack remains 61 verified + 2 partial; this milestone adds an opt-in global sliding admission cap over the durable GitHub delivery-ID receipt ledger, fixed-metadata suppression hooks, and honest visibility and fairness limits; it retains the v1.13 dedupe, fail-closed ledger checks and one sanitized authorized sensenova draft experiment. It does not claim full Benny parity, per-reporter fairness, queue/retry scheduling, tracker writes, live HTTPS/Slack/IM provisioning, or a new Matt re-audit. v1.12.0: final Matt audit adaptation milestone; fourteen adapted+verified, eight baseline retained, sixteen reference-only, one rejected; no accepted-unadapted item; local/provider evidence only.",
   "license": "MIT",
   "repository": "https://github.com/KingDariaDu/dbstack",
   "releaseChannel": "v1.12.0: final Matt audit adaptation milestone; fourteen adapted+verified, eight baseline retained, sixteen reference-only, one rejected; no accepted-unadapted item; local/provider evidence only",

@@ -1,5 +1,7 @@
 # v1.13.0 账本对账：GitHub ingress 的本地去重与一条授权模型证据
 
+> 历史对账（v1.13.0），不再是当前有效说明；当前见 [v1.14](reconciliation-v1.14.zh-CN.md)。
+
 日期：2026-12-28（Asia/Hong_Kong）。此前说明见 [v1.12 历史对账](reconciliation-v1.12.zh-CN.md)，本版是当前有效说明。
 
 ## pstack（唯一修改的适配账本）

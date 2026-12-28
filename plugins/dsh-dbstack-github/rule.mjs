@@ -1,6 +1,6 @@
 import path from 'node:path';
 import fs from 'node:fs';
-import { randomBytes } from 'node:crypto';
+import { randomBytes, createHash } from 'node:crypto';
 
 export const name = 'dsh-dbstack-github-rule';
 export const inject = ['webhookRuntime'];
@@ -12,7 +12,7 @@ export const DEFAULT_DEDUPE_WINDOW_MS = 24 * 60 * 60 * 1000;
 export const MAX_DEDUPE_WINDOW_MS = 30 * 24 * 60 * 60 * 1000;
 export const MAX_DEDUPE_ENTRIES = 2048;
 
-const CONFIG_KEYS = new Set(['source', 'repository', 'workspacePath', 'agentPreset', 'permissionPreset', 'model', 'dedupeStatePath', 'dedupeWindowMs']);
+const CONFIG_KEYS = new Set(['source', 'repository', 'workspacePath', 'agentPreset', 'permissionPreset', 'model', 'dedupeStatePath', 'dedupeWindowMs', 'rateLimitMax', 'rateLimitWindowMs']);
 const MODEL_KEYS = new Set(['provider', 'model', 'maxTokens']);
 
 export class GitHubRuleConfigError extends Error {
@@ -74,7 +74,17 @@ export function normalizeConfig(input) {
   } else if (input.dedupeWindowMs !== undefined) {
     throw new GitHubRuleConfigError('dedupeWindowMs requires a non-empty dedupeStatePath');
   }
-  return Object.freeze({ source, repository: repository.toLowerCase(), workspacePath, agentPreset, permissionPreset, ...(model === undefined ? {} : { model }), ...(dedupe === undefined ? {} : { dedupe }) });
+  let rateLimit;
+  if (input.rateLimitMax !== undefined || input.rateLimitWindowMs !== undefined) {
+    if (dedupe === undefined) throw new GitHubRuleConfigError('rate limits require a non-empty dedupeStatePath');
+    if (input.rateLimitMax === undefined || input.rateLimitWindowMs === undefined) throw new GitHubRuleConfigError('rateLimitMax and rateLimitWindowMs must be set together');
+    const maxAdmissions = positiveInteger(input.rateLimitMax, 'rateLimitMax');
+    if (maxAdmissions > MAX_DEDUPE_ENTRIES) throw new GitHubRuleConfigError('rateLimitMax must not exceed ' + MAX_DEDUPE_ENTRIES);
+    const windowMs = positiveInteger(input.rateLimitWindowMs, 'rateLimitWindowMs');
+    if (windowMs > dedupe.windowMs) throw new GitHubRuleConfigError('rateLimitWindowMs must not exceed dedupeWindowMs');
+    rateLimit = Object.freeze({ maxAdmissions, windowMs });
+  }
+  return Object.freeze({ source, repository: repository.toLowerCase(), workspacePath, agentPreset, permissionPreset, ...(model === undefined ? {} : { model }), ...(dedupe === undefined ? {} : { dedupe }), ...(rateLimit === undefined ? {} : { rateLimit }) });
 }
 
 /** Read only our own bounded ledger; operator errors fail closed, never into an empty claim history. */
@@ -160,25 +170,29 @@ export function buildTriagePrompt(report) {
 }
 
 /** The trusted callback registered with DSH's native webhook runtime. */
-export function createRule(input) {
+export function createRule(input, hooks = {}) {
   const config = normalizeConfig(input);
+  const onSuppressed = typeof hooks?.onSuppressed === 'function' ? hooks.onSuppressed : undefined;
   let dedupeEntries;
-  /** Return true when this delivery ID was already admitted inside the configured window. */
-  function isDuplicate(deliveryId, now) {
+  /** Classify one matched delivery against the durable admission ledger without awaiting. */
+  function claimDelivery(deliveryId, now) {
     dedupeEntries ??= readDedupeState(config.dedupe.statePath);
     const next = new Map();
     let duplicate = false;
+    let inRateWindow = 0;
     for (const [id, seenAt] of dedupeEntries) {
       if (seenAt <= now && now - seenAt >= config.dedupe.windowMs) continue;
       if (id === deliveryId) duplicate = true;
       next.set(id, seenAt);
+      if (config.rateLimit !== undefined && (seenAt > now || now - seenAt < config.rateLimit.windowMs)) inRateWindow += 1;
     }
-    if (duplicate) return true;
+    if (duplicate) return 'duplicate-delivery';
+    if (config.rateLimit !== undefined && inRateWindow >= config.rateLimit.maxAdmissions) return 'rate-limit';
     next.set(deliveryId, now);
     while (next.size > MAX_DEDUPE_ENTRIES) next.delete(next.keys().next().value);
     writeDedupeState(config.dedupe.statePath, next);
     dedupeEntries = next;
-    return false;
+    return 'admitted';
   }
   return Object.freeze({
     id: RULE_ID, kind: 'github',
@@ -187,7 +201,14 @@ export function createRule(input) {
       if (report === null) return null;
       if (config.dedupe !== undefined) {
         const now = Number.isSafeInteger(delivery.receivedAt) && delivery.receivedAt >= 0 ? delivery.receivedAt : Date.now();
-        if (isDuplicate(report.deliveryId, now)) return null;
+        const outcome = claimDelivery(report.deliveryId, now);
+        if (outcome !== 'admitted') {
+          if (onSuppressed !== undefined) {
+            const event = Object.freeze({ reason: outcome, repository: config.repository, deliveryDigest: createHash('sha256').update(report.deliveryId, 'utf8').digest('hex').slice(0, 16) });
+            try { onSuppressed(event); } catch {}
+          }
+          return null;
+        }
       }
       const request = {
         workspacePath: config.workspacePath,
@@ -201,6 +222,13 @@ export function createRule(input) {
 }
 
 export function apply(ctx, config) {
-  const rule = createRule(config);
+  const logger = ctx.logger;
+  const rule = createRule(config, {
+    onSuppressed(event) {
+      const line = 'dbstack-github-rule: suppressed ' + event.reason + ' for repository ' + event.repository + ' (delivery sha256 ' + event.deliveryDigest + ')';
+      if (event.reason === 'rate-limit') logger?.info?.(line);
+      else logger?.debug?.(line);
+    },
+  });
   return ctx.effect(() => ctx.webhookRuntime.register(rule), `dbstack-github-rule: ${rule.id}`);
 }

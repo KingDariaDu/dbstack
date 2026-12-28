@@ -2,6 +2,20 @@
 
 All milestones are separate releases. `captured` or `planned` does not mean implemented or verified.
 
+## [v1.14.0] — 2026-12-28 — optional global sliding admission cap and fixed-metadata suppression hooks
+
+### Added
+
+- Opt-in global sliding admission cap in the experimental `dsh-dbstack-github` rule, configured with `DSH_DBSTACK_GITHUB_RATE_LIMIT_MAX` (1..2048) plus `DSH_DBSTACK_GITHUB_RATE_LIMIT_WINDOW_MS` (positive, at most the dedupe window). Both are required together and reuse the absolute `DSH_DBSTACK_GITHUB_DEDUPE_FILE` ledger; absent settings keep the old behavior. The rule counts admitted non-expired receipt timestamps (including future-skewed records), prioritizes same-ID duplicates without charging fresh quota, suppresses a distinct matching ID at the cap without writing a ledger entry or creating a Session, and reopens capacity when the window expires. Native HTTP remains 202; no existing Session is canceled. This is one global repository admission cap, not per-reporter fairness, token smoothing, a queue/retry scheduler, exactly-once processing or external backpressure.
+- Optional `createRule(input, {onSuppressed})` hook receives only frozen reason, configured repository and a 16-hex SHA-256 delivery-ID prefix. The rule's `apply` sends rate-limit to `logger.info` and duplicate to `logger.debug` with fixed text. Pure tests verify these calls and no raw ID/issue text. Default real-runtime stdout did not display the info/debug hints, so visible/retained diagnostics are not claimed; no metrics endpoint or suppression ledger entry is added.
+- Focused evidence extends `tests/benny-github-webhook.test.mjs` and `tests/benny-github-native-runtime.test.mjs`; README and `pstack-benny-triage` explain the receipt/sliding boundary, global scope, local-clock assumption and host logger visibility limit.
+
+### Changed
+
+- Stack/package **1.14.0**; 97 skills and optional bundle 0.5.0 unchanged. Pstack ledger stays **73 = 61 verified + 2 partial + 5 reference-only + 5 excluded**; only partial `automation:benny` gains two evidence records (pure and isolated native runtime). `skill:make-bot-ui` is unchanged. Both partials retain Slack/live HTTPS edge/tracker posting/repro automation and native IM provisioning gaps. Matt ledger only moves its release pointer to v1.14.0; final 39 dispositions and historical evidence are unchanged.
+- Current v1.14 verification and reconciliation docs, v1.13 verification archive and historical reconciliation marker; current-version pins in tests and `scripts/verify.mjs` updated. No real model, external GitHub delivery, provider credentials, installed profile mutation or new authorized-model experiment in this release.
+- Verification with bundled Node 24.22.3: pure ingress **13/13**; real isolated native **2/2** (maxAdmissions=1/window=5000 ms: first Session, duplicate and distinct over-cap suppressed/no ledger entry, after receipt window third ID admitted, original ID still deduplicated) with dummy unavailable provider; default `node --test tests/*.test.mjs` = **92 tests, 80 pass, 0 fail, 12 skipped**; `check-runtime.mjs --json` pass with modelCalls 0 and writes false, 97/97 loaded, 84 model-invocable, pstack 62/62, preset 1/1.
+
 ## [v1.13.0] — 2026-12-28 — optional durable webhook dedupe and one authorized-model draft completion
 
 ### Added

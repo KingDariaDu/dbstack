@@ -171,6 +171,85 @@ test('dedupe ledger is bounded and corrupt or unwritable state fails closed with
   } finally { await fs.rm(tmp, { recursive: true, force: true }); }
 });
 
+test('rate-limit config requires one explicit ledger and bounded matching windows', () => {
+  const statePath = path.join(ROOT, 'not-written-rate-config.json');
+  assert.deepEqual(normalizeConfig({ ...CONFIG, dedupeStatePath: statePath, rateLimitMax: 2, rateLimitWindowMs: 500 }).rateLimit, { maxAdmissions: 2, windowMs: 500 });
+  assert.equal(normalizeConfig({ ...CONFIG, dedupeStatePath: statePath }).rateLimit, undefined);
+  const bad = [{ ...CONFIG, rateLimitMax: 2, rateLimitWindowMs: 500 }, { ...CONFIG, dedupeStatePath: statePath, rateLimitMax: 2 }, { ...CONFIG, dedupeStatePath: statePath, rateLimitWindowMs: 500 }, { ...CONFIG, dedupeStatePath: statePath, rateLimitMax: 0, rateLimitWindowMs: 500 }, { ...CONFIG, dedupeStatePath: statePath, rateLimitMax: MAX_DEDUPE_ENTRIES + 1, rateLimitWindowMs: 500 }, { ...CONFIG, dedupeStatePath: statePath, rateLimitMax: '2', rateLimitWindowMs: 500 }, { ...CONFIG, dedupeStatePath: statePath, rateLimitMax: 2, rateLimitWindowMs: 0 }, { ...CONFIG, dedupeStatePath: statePath, rateLimitMax: 2, rateLimitWindowMs: 1.5 }, { ...CONFIG, dedupeStatePath: statePath, dedupeWindowMs: 1000, rateLimitMax: 2, rateLimitWindowMs: 1001 }, { ...CONFIG, dedupeStatePath: statePath, rateLimitMax: 2, rateLimitWindowMs: MAX_DEDUPE_WINDOW_MS + 1 }, { ...CONFIG, dedupeStatePath: '', rateLimitMax: 2, rateLimitWindowMs: 500 }];
+  for (const value of bad) assert.throws(() => normalizeConfig(value), GitHubRuleConfigError);
+});
+
+test('optional sliding admission cap counts only installed-window claims, preserves dedupe priority, and reports only fixed metadata', async () => {
+  const tmp = await fs.mkdtemp(path.join(ROOT, '.probe-rate-'));
+  try {
+    const statePath = path.join(tmp, 'admissions.json');
+    const config = { ...CONFIG, dedupeStatePath: statePath, dedupeWindowMs: 10000, rateLimitMax: 2, rateLimitWindowMs: 1000 };
+    const base = delivery();
+    const at = (offset, id) => ({ ...base, deliveryId: id, receivedAt: base.receivedAt + offset });
+    const events = [];
+    const rule = createRule(config, { onSuppressed: (event) => events.push(event) });
+    assert.ok(rule.run(at(0, 'id-one')));
+    assert.ok(rule.run(at(100, 'id-two')));
+    assert.equal(rule.run(at(200, 'id-one')), null, 'a duplicate is classified before the rate limit');
+    assert.equal(events.at(-1).reason, 'duplicate-delivery');
+    const before = await fs.readFile(statePath, 'utf8');
+    assert.equal(rule.run(at(300, 'id-three')), null, 'a new ID over the cap is suppressed');
+    assert.equal(events.at(-1).reason, 'rate-limit');
+    assert.equal(await fs.readFile(statePath, 'utf8'), before, 'a rate-limited delivery is not written to the ledger and cannot consume quota');
+    assert.equal(rule.run(at(899, 'id-four')), null, 'the oldest claim is still inside the sliding window at 999 ms');
+    assert.equal(await fs.readFile(statePath, 'utf8'), before);
+    assert.ok(rule.run(at(1000, 'id-three')), 'the first claim expires while the second is still counted');
+    assert.equal(rule.run(at(1001, 'id-four')), null, 'the second claim and newly admitted id-three fill the cap');
+    assert.ok(rule.run(at(1100, 'id-four')), 'the second original claim expires, making room for one different ID');
+    assert.deepEqual(JSON.parse(await fs.readFile(statePath, 'utf8')).entries.map((entry) => entry.deliveryId), ['id-one', 'id-two', 'id-three', 'id-four']);
+    const restartedEvents = [];
+    const reloaded = createRule(config, { onSuppressed: (event) => restartedEvents.push(event) });
+    assert.equal(reloaded.run(at(1101, 'id-five')), null, 'the sliding count is reconstructed from the persisted native receipt times after restart');
+    assert.ok(reloaded.run(at(2000, 'id-five')), 'older retained dedupe entries no longer consume rate quota once their shorter rate window expires');
+    assert.equal(reloaded.run(at(2001, 'id-five')), null);
+    assert.equal(events.length + restartedEvents.length, 6);
+    for (const event of [...events, ...restartedEvents]) {
+      assert.deepEqual(Object.keys(event).sort(), ['deliveryDigest', 'reason', 'repository']);
+      assert.match(event.deliveryDigest, /^[0-9a-f]{16}$/);
+      assert.equal(event.repository, 'example/demo');
+      assert.ok(['duplicate-delivery', 'rate-limit'].includes(event.reason));
+    }
+    const hookText = JSON.stringify([...events, ...restartedEvents]);
+    assert.equal(hookText.includes('Crash after upgrade'), false, 'suppression hooks never contain issue text');
+    assert.equal(hookText.includes('id-one'), false, 'raw delivery IDs are represented only by a short digest');
+  } finally { await fs.rm(tmp, { recursive: true, force: true }); }
+});
+
+test('apply sends rate-limit info and duplicate debug hints through the native logger without raw IDs', async () => {
+  const tmp = await fs.mkdtemp(path.join(ROOT, '.probe-rate-log-'));
+  try {
+    const logs = { info: [], debug: [] };
+    let registered;
+    let disposed = false;
+    const ctx = { logger: { info: (line) => logs.info.push(line), debug: (line) => logs.debug.push(line) }, effect(fn) { const dispose = fn(); return async () => { await dispose(); }; }, webhookRuntime: { register(value) { registered = value; return async () => { disposed = true; }; } } };
+    const statePath = path.join(tmp, 'admissions.json');
+    const config = { ...CONFIG, dedupeStatePath: statePath, dedupeWindowMs: 10000, rateLimitMax: 1, rateLimitWindowMs: 1000 };
+    const dispose = apply(ctx, config);
+    const base = delivery();
+    const at = (offset, id) => ({ ...base, deliveryId: id, receivedAt: base.receivedAt + offset });
+    assert.ok(registered.run(at(0, 'private-header-id-one')));
+    assert.equal(registered.run(at(10, 'private-header-id-one')), null);
+    assert.equal(logs.info.length, 0);
+    assert.equal(logs.debug.length, 1);
+    assert.match(logs.debug[0], /^dbstack-github-rule: suppressed duplicate-delivery for repository example\/demo \(delivery sha256 [0-9a-f]{16}\)$/);
+    assert.equal(registered.run(at(20, 'private-header-id-two')), null);
+    assert.equal(logs.info.length, 1);
+    assert.match(logs.info[0], /^dbstack-github-rule: suppressed rate-limit for repository example\/demo \(delivery sha256 [0-9a-f]{16}\)$/);
+    for (const line of [...logs.info, ...logs.debug]) {
+      assert.equal(line.includes('private-header-id'), false);
+      assert.equal(line.includes('Crash after upgrade'), false);
+      assert.equal(line.includes('\n'), false);
+    }
+    await dispose();
+    assert.equal(disposed, true);
+  } finally { await fs.rm(tmp, { recursive: true, force: true }); }
+});
+
 test('bundle is opt-in, pinned to rc1 native ingress, and does not bundle a secret value', async () => {
   const pkg = JSON.parse(await fs.readFile(path.join(ROOT, 'plugins/dsh-dbstack-github/package.json'), 'utf8'));
   const patch = await fs.readFile(path.join(ROOT, 'plugins/dsh-dbstack-github/cordis.patch.yml'), 'utf8');
@@ -190,13 +269,16 @@ test('bundle is opt-in, pinned to rc1 native ingress, and does not bundle a secr
 
 test('operator README and the adapted skills retain the opt-in, integration and partial boundaries', async () => {
   const readme = await fs.readFile(path.join(ROOT, 'plugins/dsh-dbstack-github/README.md'), 'utf8');
-  for (const required of ['@deepseek-ai/dsh-webhook@0.4.0-rc.1', '@deepseek-ai/dsh-webhook-github@0.4.0-rc.1', 'DSH_DBSTACK_GITHUB_ENABLED', 'DSH_DBSTACK_GITHUB_WORKSPACE', 'DSH_DBSTACK_GITHUB_SECRET', '127.0.0.1', 'read-only', 'By default, does **not** deduplicate', 'no built-in per-reporter', 'DSH_DBSTACK_GITHUB_DEDUPE_FILE', 'DSH_DBSTACK_GITHUB_DEDUPE_WINDOW_MS', 'not an exactly-once', 'invalid values fail rule activation', 'not provision an', 'untrusted input', 'DBSTACK_DSH_CLI']) assert.ok(readme.includes(required), 'operator README missing: ' + required);
+  for (const required of ['@deepseek-ai/dsh-webhook@0.4.0-rc.1', '@deepseek-ai/dsh-webhook-github@0.4.0-rc.1', 'DSH_DBSTACK_GITHUB_ENABLED', 'DSH_DBSTACK_GITHUB_WORKSPACE', 'DSH_DBSTACK_GITHUB_SECRET', '127.0.0.1', 'read-only', 'By default, neither deduplicates nor caps', 'not a per-reporter quota', 'DSH_DBSTACK_GITHUB_DEDUPE_FILE', 'DSH_DBSTACK_GITHUB_DEDUPE_WINDOW_MS', 'DSH_DBSTACK_GITHUB_RATE_LIMIT_MAX', 'DSH_DBSTACK_GITHUB_RATE_LIMIT_WINDOW_MS', 'not an exactly-once', 'invalid values fail rule activation', 'same dedupe ledger', 'HTTP 202', 'default console output does not display info/debug hints', 'not provision an', 'untrusted input', 'DBSTACK_DSH_CLI']) assert.ok(readme.includes(required), 'operator README missing: ' + required);
   const triage = await fs.readFile(path.join(ROOT, 'skills/pstack-benny-triage/SKILL.md'), 'utf8');
   assert.ok(triage.includes('Opt-in GitHub webhook entry'));
   assert.ok(triage.includes('strictly as data'));
   assert.ok(triage.includes('does not prove the triage finished'));
   assert.ok(triage.includes('no wired Slack listener'));
   assert.ok(triage.includes('bounded local delivery-ID dedupe'));
+  assert.ok(triage.includes('global sliding admission cap over the same durable ledger'));
+  assert.ok(triage.includes('Receipt timestamps and local-clock assumptions govern the cap'));
+  assert.ok(triage.includes('The logger may receive only fixed metadata hints'));
   const bot = await fs.readFile(path.join(ROOT, 'skills/pstack-make-bot-ui/SKILL.md'), 'utf8');
   assert.ok(bot.includes('Optional official IM route'));
   assert.ok(bot.includes('@deepseek-ai/dsh-im-bundle@0.4.0-rc.1'));

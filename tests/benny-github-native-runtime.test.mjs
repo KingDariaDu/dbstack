@@ -123,6 +123,7 @@ test('real DSH rc1: signed issue ingress creates one read-only webhook Session w
       DSH_DBSTACK_GITHUB_PORT: String(port), DSH_DBSTACK_GITHUB_SECRET: secret, DSH_DBSTACK_GITHUB_AGENT_PRESET: 'standard',
       DSH_DBSTACK_GITHUB_MODEL_PROVIDER: 'dbstack-probe-absent-provider', DSH_DBSTACK_GITHUB_MODEL: 'no-live-model',
       DSH_DBSTACK_GITHUB_DEDUPE_FILE: path.join(tmp, 'state', 'github-deliveries.json'), DSH_DBSTACK_GITHUB_DEDUPE_WINDOW_MS: '86400000',
+      DSH_DBSTACK_GITHUB_RATE_LIMIT_MAX: '1', DSH_DBSTACK_GITHUB_RATE_LIMIT_WINDOW_MS: '5000',
     });
     const args = ['--profile', 'web', '--no-open', '--port', '0'];
     child = isWindows ? spawn(process.env.ComSpec || 'cmd.exe', ['/d', '/s', '/c', quotedArgs(CLI, args)], { cwd: tmp, env, windowsHide: true, windowsVerbatimArguments: true }) : spawn(CLI, args, { cwd: tmp, env });
@@ -184,11 +185,26 @@ test('real DSH rc1: signed issue ingress creates one read-only webhook Session w
     assert.equal(JSON.parse(await fs.readFile(ledgerPath, 'utf8')).entries.length, 1);
     const nextPayload = structuredClone(issuePayload);
     nextPayload.issue.number = 78;
-    nextPayload.issue.title = 'A different issue is not suppressed by another delivery ID';
+    nextPayload.issue.title = 'A different issue during the active admission window';
     assert.equal((await deliver('issues', 'native-match-2', nextPayload)).status, 202);
+    await sleep(600);
+    assert.equal((await walkSessions(path.join(home, 'sessions'))).length, 1, 'with the optional cap active, a different matching ID is suppressed even though the native adapter still answers 202');
+    assert.deepEqual(JSON.parse(await fs.readFile(ledgerPath, 'utf8')).entries.map((entry) => entry.deliveryId), ['native-match-1'], 'the rate-limited ID must not be persisted as an admission');
+    const waitForWindow = firstLedger.entries[0].seenAt + 5000 + 150 - Date.now();
+    if (waitForWindow > 0) await sleep(waitForWindow);
+    const afterWindowPayload = structuredClone(issuePayload);
+    afterWindowPayload.issue.number = 79;
+    afterWindowPayload.issue.title = 'A new issue after the sliding admission window';
+    assert.equal((await deliver('issues', 'native-match-3', afterWindowPayload)).status, 202);
     files = await waitSessions(home, 2);
-    assert.equal(files.length, 2, 'a distinct delivery ID still admits its own Session');
-    assert.deepEqual(JSON.parse(await fs.readFile(ledgerPath, 'utf8')).entries.map((entry) => entry.deliveryId), ['native-match-1', 'native-match-2']);
+    assert.equal(files.length, 2, 'the cap admits a new matching delivery after its sliding window expires');
+    const rateLedger = JSON.parse(await fs.readFile(ledgerPath, 'utf8'));
+    assert.deepEqual(rateLedger.entries.map((entry) => entry.deliveryId), ['native-match-1', 'native-match-3'], 'the suppressed ID is absent while the first admission remains for dedupe');
+    assert.ok(rateLedger.entries[1].seenAt >= firstLedger.entries[0].seenAt + 5000);
+    assert.equal((await deliver('issues', 'native-match-1', issuePayload)).status, 202);
+    await sleep(600);
+    assert.equal((await walkSessions(path.join(home, 'sessions'))).length, 2, 'after the rate window, a previously admitted duplicate ID is still suppressed by dedupe');
+    assert.deepEqual(JSON.parse(await fs.readFile(ledgerPath, 'utf8')).entries.map((entry) => entry.deliveryId), ['native-match-1', 'native-match-3']);
   } finally {
     if (child && child.exitCode === null) {
       if (isWindows) spawnSync('taskkill', ['/pid', String(child.pid), '/T', '/F'], { windowsHide: true, stdio: 'ignore' });
