@@ -48,6 +48,18 @@ async function main() {
   check(plugin.version === lock.pluginVersion, 'upstream plugin version differs from lock');
   check(plugin.license === 'MIT' && lock.license === 'MIT', 'upstream MIT license mismatch');
   check((await text(path.join(upstream, 'LICENSE'))).includes('Copyright (c) 2026 Lauren Tan'), 'upstream copyright notice missing');
+  const mattLock = await readJson(path.join(REPO_ROOT, 'upstream', 'MATTPOCOCK_UPSTREAM.json'));
+  check(/^[a-f0-9]{40}$/.test(mattLock.commit || '') && /^[a-f0-9]{40}$/.test(mattLock.commitTree || ''), 'Matt upstream lock needs commit and tree hashes');
+  check(mattLock.repository === 'https://github.com/mattpocock/skills' && mattLock.snapshotDirectory === 'upstream/mattpocock', 'Matt upstream lock identity differs');
+  const mattUpstream = path.join(REPO_ROOT, 'upstream', 'mattpocock');
+  const actualMatt = await treeDigest(mattUpstream);
+  check(actualMatt.sha256 === mattLock.sha256, 'Matt upstream snapshot hash differs from MATTPOCOCK_UPSTREAM.json');
+  check(actualMatt.files === mattLock.fileCount && actualMatt.bytes === mattLock.byteCount, 'Matt upstream snapshot size differs from MATTPOCOCK_UPSTREAM.json');
+  const mattPackage = await readJson(path.join(mattUpstream, 'package.json'));
+  const mattPlugin = await readJson(path.join(mattUpstream, '.claude-plugin', 'plugin.json'));
+  check(mattPackage.version === mattLock.version && mattPlugin.version === mattLock.version, 'Matt upstream package version differs from lock');
+  check(mattPackage.license === 'MIT' && mattLock.license === 'MIT' && mattPlugin.license === 'MIT', 'Matt upstream MIT license mismatch');
+  check((await text(path.join(mattUpstream, 'LICENSE'))).includes('Copyright (c) 2026 Matt Pocock') && mattLock.copyright === 'Copyright (c) 2026 Matt Pocock', 'Matt upstream copyright notice missing');
   const coverage = await readJson(path.join(REPO_ROOT, manifest.coverage));
   const byId = new Map(coverage.items.map((item) => [item.id, item]));
   const upstreamSkills = (await fs.readdir(path.join(upstream, 'skills'), { withFileTypes: true })).filter((e) => e.isDirectory()).map((e) => e.name).sort();

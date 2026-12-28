@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "repository": "https://github.com/mattpocock/skills",
+  "commit": "a4351dd7ce7ab86cc94a183efb05abaccbae2470",
+  "commitDate": "2026-12-27T21:33:39Z",
+  "commitTree": "65e64e077887b86c934be8ecd816e1cd0180a8f1",
+  "version": "1.3.2",
+  "packageVersion": "1.3.2",
+  "license": "MIT",
+  "copyright": "Copyright (c) 2026 Matt Pocock",
+  "snapshotDirectory": "upstream/mattpocock",
+  "fileCount": 244,
+  "byteCount": 824283,
+  "sha256": "a67d9040da9c824adf6e65d8a2c42c1d31bc4dda3f6a1715e7d06d5f0a2f31c3",
+  "hashDefinition": "sha256 over sorted POSIX relative paths: path NUL bytes NUL",
+  "syncedAt": "2026-12-28T03:11:35.526Z",
+  "policy": "Immutable upstream snapshot. Adaptations and audit records belong outside this directory; re-audit before moving the pin.",
+  "commitSubject": "implement: call tdd before changing behaviour (#1654)"
+}
