@@ -1,6 +1,6 @@
-# mattpocock/skills：评估与适配执行计划（v1.9 里程碑完成，后续阶段未完成）
+# mattpocock/skills：评估与适配执行计划（v1.10 里程碑完成，后续阶段未完成）
 
-> 记录时间：2026-12-28（Asia/Hong_Kong）。状态：**active，v1.9 里程碑完成，最终目标未完成**。M1/M2/M3 完成；M4 已完成39项调用面探针和第一项 `wait-what` 试点，见文末执行记录与 [调用面报告](mattpocock-invocation-probe.zh-CN.md)。pstack 两个 partial 的 v1.8.0 探索和发布已完成；它们仍为 partial。Matt 独立账本为1 adapted-verified、15尚未适配、8基线保留、14参考、1拒绝。只有已实测的第一项进入清单，没有调用模型、执行上游脚本或外部写入。
+> 记录时间：2026-12-28（Asia/Hong_Kong）。状态：**active，v1.10 里程碑完成，最终目标未完成**。M1/M2/M3 完成；M4 完成39项调用面探针与 `wait-what` 试点。M5 完成工具耦合七项审查并交付四项 DSH 适配，见 [M5 报告](mattpocock-tool-coupled-review.zh-CN.md) 与文末执行记录。pstack 两个 partial 的 v1.8.0 探索和发布已完成；它们仍为 partial。Matt 独立账本为5 adapted-verified、10尚未适配、8基线保留、15参考、1拒绝。没有调用模型、执行上游脚本或外部写入，M6 与最终复核尚未完成。
 
 ## 1. 评估对象与已核实事实
 
@@ -77,3 +77,5 @@ M0 到 M1 不改现有 `stack.json`、skills、coverage 或默认 DSH profile。
 - **M3 完成：** [`docs/mattpocock-baseline-review.zh-CN.md`](mattpocock-baseline-review.zh-CN.md)、[`audit/mattpocock-baseline-review.json`](../audit/mattpocock-baseline-review.json)、`tests/mattpocock-baseline-review.test.mjs`。8 项全部保留：3 项与固定上游一致，5 项的 10 个共享文件是匹配上游历史父对象的旧副本（28 个共享文件中 18 相同/10 漂移，另有 8 份相同 MIT LICENSE）。5 项仅列单独刷新候选，本轮不改既有技能、不宣称行为更好。聚焦 M2/M3/冻结三套测试 8/8 通过。
 
 - **M4 里程碑（v1.9.0）完成范围：** [`docs/mattpocock-invocation-probe.zh-CN.md`](mattpocock-invocation-probe.zh-CN.md) 与 [`audit/mattpocock-invocation-probe.json`](../audit/mattpocock-invocation-probe.json) 记录真实打包 rc1 provider 39 项调用策略：24 user-only、15 model-invocable，与矩阵一致；5 个合法/非法对照加载2/拒绝3。只适配并验证第一项 [`wait-what`](../skills/wait-what/SKILL.md)：保留规范 user-only、MIT/support文件，仅澄清术语表可选；缺术语表时继续重述。真实 provider 载入仓库84/84，hidden 包含 wait-what；移除 guard 的隔离 mutant 变 modelInvocable，证明回归检查能捕获策略回归。独立 [`Matt账本`](../audit/mattpocock-coverage.json)：1 adapted-verified + 15 accepted-not-yet-adapted + 8 baseline-retained + 14 reference-only + 1 rejected。聚焦13/13，默认75 tests/66 pass/9 optin skip，check-runtime pass（无模型）。`grill-me`、`handoff`、`to-questionnaire` 等均未宣称适配完成；M5/M6及最终复核仍未完成。
+
+- **M5 里程碑（v1.10.0）完成范围：** [`docs/mattpocock-tool-coupled-review.zh-CN.md`](mattpocock-tool-coupled-review.zh-CN.md) 与 [`audit/mattpocock-tool-coupled-review.json`](../audit/mattpocock-tool-coupled-review.json) 对工具耦合七项逐项记录结论与边界。新增四个有界适配：`prototype`（本地优先、捕获/提交需授权）、`research`（DSH `subagent` 异步独立上下文与一手来源）、`retro`（user-only、`skill` 加载指南、仅实际可读记录）、`writing-for-agents`（DSH `AGENTS.md`/技能机制说明）。保留同源 MIT 与支持文件；`pr` 因 show-me 署名/许可待核而不打包，`wizard` 与 `improve-codebase-architecture` 为 reference-only。在仓库用真实打包 provider 实测88 candidates / 88 loaded / 84 modelInvocable / 88 userInvocable；只装四个新项的隔离副本为4/4/3，移除 retro 的 user-only guard 后变为4 modelInvocable，验证策略 mutant 能失败。聚焦16/16；默认78 tests/68 pass/0 fail/10 opt-in skip；真实 check-runtime pass，modelCalls 0。独立 Matt 账本为5 adapted-verified + 10 accepted-not-yet-adapted + 8 existing-baseline-retained + 15 reference-only + 1 rejected；pstack 账本仍为73项61 verified/2 partial，不混账。没有真实模型行为或外部写入验证，M6及最终复核未完成。

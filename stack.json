@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "name": "dbstack",
-  "version": "1.9.0",
-  "description": "dbstack v1.9: portable DSH-native engineering stack. Adds a frozen Matt Pocock skills audit (39 decisions), an actual DSH rc1 invocation-policy probe, and the first bounded wait-what pilot (user-only, explanation-only). The pstack coverage remains 61 verified + 2 partial; no model-compliance or trigger-quality claim.",
+  "version": "1.10.0",
+  "description": "dbstack v1.10: portable DSH-native engineering stack. Adds four bounded M5 Matt Pocock adaptations (writing-for-agents, research, retro, prototype) on top of the frozen audit; 5 adapted+verified, 10 accepted pending, 8 baseline retained, 15 reference-only, 1 rejected. pstack remains 61 verified + 2 partial; no model-quality claim.",
   "license": "MIT",
   "repository": "https://github.com/KingDariaDu/dbstack",
-  "releaseChannel": "v1.9 audited Matt source; first wait-what pilot verified for DSH discovery and user-only policy, not model outcomes",
+  "releaseChannel": "v1.10 M5 tool-coupled review: four static/provider-verified adaptations; no model compliance, runtime prototype, or external-delivery claim",
   "requires": {
     "dshTested": [
       "0.4.0-alpha.1",
@@ -773,6 +773,42 @@
       "upstreamName": "wait-what",
       "upstreamPath": "upstream/mattpocock/skills/productivity/wait-what/SKILL.md",
       "adaptation": "manual-dsh-rewrite"
+    },
+    {
+      "name": "writing-for-agents",
+      "path": "skills/writing-for-agents",
+      "origin": "third-party:Matt Pocock",
+      "license": "MIT",
+      "upstreamName": "writing-for-agents",
+      "upstreamPath": "upstream/mattpocock/skills/productivity/writing-for-agents/SKILL.md",
+      "adaptation": "dsh-neutral-authoring-guide-with-AGENTS-terminology"
+    },
+    {
+      "name": "research",
+      "path": "skills/research",
+      "origin": "third-party:Matt Pocock",
+      "license": "MIT",
+      "upstreamName": "research",
+      "upstreamPath": "upstream/mattpocock/skills/engineering/research/SKILL.md",
+      "adaptation": "dsh-subagent-background-research"
+    },
+    {
+      "name": "retro",
+      "path": "skills/retro",
+      "origin": "third-party:Matt Pocock",
+      "license": "MIT",
+      "upstreamName": "retro",
+      "upstreamPath": "upstream/mattpocock/skills/engineering/retro/SKILL.md",
+      "adaptation": "dsh-skill-tool-and-visible-transcript-scope"
+    },
+    {
+      "name": "prototype",
+      "path": "skills/prototype",
+      "origin": "third-party:Matt Pocock",
+      "license": "MIT",
+      "upstreamName": "prototype",
+      "upstreamPath": "upstream/mattpocock/skills/engineering/prototype/SKILL.md",
+      "adaptation": "local-first-prototype-with-authorized-capture-only"
     }
   ],
   "plugins": [
@@ -791,7 +827,7 @@
     "pluginInstallation": "manual; skill pack via scripts/install.mjs or plugin_manager/CLI; optional preset bundle installations are explicit and not automatic",
     "platform": "Windows verified only; historical probes on DSH 0.4.0-alpha.1, current routing contract checked against 0.4.0-rc.1, and v1.7 relay on Node 24.15.0 with loopback fixtures",
     "maintenance": "node scripts/check-upstream.mjs compares the immutable pin with upstream main read-only; drift requires a new audited release.",
-    "mattPocockAdaptation": "as of v1.9: frozen 39-skill audit, rc1 invocation probe and one verified wait-what pilot (user-only; provider load and policy guard only). Ledger audit/mattpocock-coverage.json; 15 candidates remain not yet adapted, 8 baseline retained, 14 reference-only, 1 rejected."
+    "mattPocockAdaptation": "as of v1.10: frozen 39-skill audit, rc1 invocation evidence and 5 adapted+verified skills (writing-for-agents, research, retro, prototype, wait-what); 10 accepted pending, 8 baseline retained, 15 reference-only, 1 rejected. Evidence is provider loading/policy and static adaptation contracts, not model behavior."
   },
   "optionalBundles": [
     {

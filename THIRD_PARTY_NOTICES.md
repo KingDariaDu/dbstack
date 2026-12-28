@@ -24,7 +24,7 @@ The installer carries 62 pstack-derived skills named `pstack-<upstream-name>` (a
 |---|---|---|
 | dbstack-authored | MIT (root LICENSE) | `dsh-client-plugin-bundle-verification`, `dsh-run-code-script-authoring`, `engineering-loop`, `sharpen` |
 | Nagi Studio, Copyright (c) 2026 Nagi Studio | MIT | `architect`, `checkup`, `de-slop`, `prove-it`, `tidy` |
-| Matt Pocock, Copyright (c) 2026 Matt Pocock | MIT | `code-review`, `codebase-design`, `diagnosing-bugs`, `domain-modeling`, `grill-with-docs`, `grilling`, `setup-matt-pocock-skills`, `tdd`, `wait-what` |
+| Matt Pocock, Copyright (c) 2026 Matt Pocock | MIT | `code-review`, `codebase-design`, `diagnosing-bugs`, `domain-modeling`, `grill-with-docs`, `grilling`, `prototype`, `research`, `retro`, `setup-matt-pocock-skills`, `tdd`, `wait-what`, `writing-for-agents` |
 | Anthropic, Copyright 2026 Anthropic PBC | Apache-2.0 | `skill-creator` |
 | Microsoft, derived from `microsoft/playwright-cli` and adapted for the Codex skill collection | Apache-2.0; preserve the upstream NOTICE | `playwright` |
 | Apache-2.0, publisher/copyright not stated in the supplied license | Apache-2.0 | `frontend-design`, `security-best-practices` |
@@ -37,3 +37,5 @@ Exact per-skill origin, license and bundled digest fields are in [stack.json](st
 
 
 v1.9 adds the first bounded Matt Pocock adaptation, `wait-what`, under the same frozen-source MIT copyright. The original 24 local-asset inventory remains closed; the new pilot is tracked in `audit/mattpocock-coverage.json` with its source, license and verification evidence.
+
+v1.10 adds four more bounded Matt Pocock adaptations: `prototype`, `research`, `retro` and `writing-for-agents`, under the same frozen-source MIT copyright. Their SKILL changes and preserved support files are recorded in `audit/mattpocock-coverage.json` and the M5 review. `pr` is not copied because a nested `show-me` attribution needs its own license/notice check; `wizard` and `improve-codebase-architecture` are review-only references. The original 24 local-asset inventory remains closed.

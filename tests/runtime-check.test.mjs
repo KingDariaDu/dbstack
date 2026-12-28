@@ -82,7 +82,7 @@ test('installed DSH runtime self-check passes real checks and fails closed on a 
   assert.equal(provider.userInvocable, manifest.skills.length);
   assert.equal(provider.pstackTotal, pstack);
   assert.equal(provider.pstackModelInvocable, pstack);
-  assert.deepEqual(provider.hiddenFromModel, ['grill-with-docs', 'setup-matt-pocock-skills', 'wait-what']);
+  assert.deepEqual(provider.hiddenFromModel, ['grill-with-docs', 'retro', 'setup-matt-pocock-skills', 'wait-what']);
   assert.equal(provider.modelInvocable, manifest.skills.length - provider.hiddenFromModel.length);
   const presets = report.checks[2].evidence;
   assert.deepEqual(presets, { tests: 1, passed: 1, failed: 0, skipped: 0 });

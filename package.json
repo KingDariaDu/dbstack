@@ -1,9 +1,9 @@
 {
   "name": "dbstack",
-  "version": "1.9.0",
+  "version": "1.10.0",
   "private": true,
   "type": "module",
-  "description": "Portable DSH-native engineering stack: curated and pstack-adapted skills, optional native role presets, and a no-model runtime self-check.",
+  "description": "Portable DSH-native engineering stack: audited pstack and Matt Pocock skills, optional native role presets, and a no-model runtime self-check.",
   "license": "MIT",
   "engines": {
     "node": ">=20"

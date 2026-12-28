@@ -2,6 +2,22 @@
 
 All milestones are separate releases. `captured` or `planned` does not mean implemented or verified.
 
+## [v1.10.0] — 2026-12-28 — M5 review and four bounded DSH adaptations
+
+### Added
+
+- Four DSH-adapted skills under the same frozen Matt Pocock source and MIT license: `prototype` (local-first throwaway artifacts; capture, commits, branches, issues and tracker changes require explicit authorization), `research` (the real asynchronous `subagent` with fresh context, primary-source citations and a Markdown deliverable), `retro` (user-only; loads `writing-for-agents` with the DSH `skill` tool; only current or actually readable session evidence), and `writing-for-agents` (DSH `AGENTS.md` scope and provider skill mechanics).
+- `docs/mattpocock-tool-coupled-review.zh-CN.md` and `audit/mattpocock-tool-coupled-review.json`: all seven M5 candidates reviewed. `pr` remains accepted awaiting confirmation of the show-me content's license/notice; `wizard` and `improve-codebase-architecture` stay reference-only. No unverified tool or network behavior is promoted.
+- `tests/mattpocock-tool-coupled.test.mjs`: MIT/support provenance, scoped text contracts, ledger reconciliation and an opt-in installed-provider probe for the new four directories plus a guard-removal mutant.
+
+### Changed
+
+- Stack/package version 1.10.0 and 88 skills. The pstack ledger stays 73 items = 61 verified + 2 partial + 5 reference-only + 5 excluded; optional `dsh-dbstack` bundle stays 0.5.0.
+- Matt ledger: 5 adapted-verified, 10 accepted-not-yet-adapted, 8 existing-baseline-retained, 15 reference-only, 1 rejected. The original `wait-what` v1.9.0 evidence is preserved.
+- Packaged DSH provider verification: 88 candidates, 88 loaded, 84 model-invocable, 88 user-invocable; hidden: `grill-with-docs`, `retro`, `setup-matt-pocock-skills`, `wait-what`. Focused Matt tests 16/16; full default suite 78 tests / 68 pass / 0 fail / 10 opt-in skips; runtime self-check pass, model calls 0.
+
+Verification covers provenance, explicit text boundaries and provider invocation flags only. It does not claim model behavior quality or completion of M6.
+
 ## [v1.9.0] — 2026-12-28 — Matt Pocock audit, rc1 invocation probe and wait-what pilot
 
 ### Added

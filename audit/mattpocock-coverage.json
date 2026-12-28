@@ -1,21 +1,21 @@
 {
   "schemaVersion": 1,
   "artifact": "mattpocock-adaptation-ledger",
-  "releasedBy": "v1.9.0",
-  "updatedAt": "2026-12-28T03:56:34.669Z",
+  "releasedBy": "v1.10.0",
+  "updatedAt": "2026-12-28T12:28:49.000Z",
   "sourceLock": "upstream/MATTPOCOCK_UPSTREAM.json",
   "upstreamCommit": "a4351dd7ce7ab86cc94a183efb05abaccbae2470",
   "auditMatrix": "audit/mattpocock-skills.json",
   "summary": {
     "total": 39,
-    "adaptedAndVerified": 1,
-    "acceptedNotYetAdapted": 15,
+    "adaptedAndVerified": 5,
+    "acceptedNotYetAdapted": 10,
     "existingBaselineRetained": 8,
-    "referenceOnly": 14,
+    "referenceOnly": 15,
     "rejected": 1,
     "modelCalls": 0
   },
-  "verificationScope": "This ledger records static audit decisions plus the bounded packaged DSH rc1 provider discovery/policy evidence for wait-what. It is not a model-compliance, trigger-quality or outcome-improvement claim. Existing baseline items are listed as retained by M3, not newly adapted.",
+  "verificationScope": "This ledger records static audits and bounded packaged-DSH 0.4.0-rc.1 filesystem-provider discovery/invocation-policy evidence for the adapted skills. It is not a model-compliance, trigger-quality, research-quality, or outcome-improvement claim. Five adapted items have provider/guard evidence according to their own evidence records; existing baseline items are retained by M3, not newly adapted.",
   "baselineReview": "audit/mattpocock-baseline-review.json",
   "items": [
     {
@@ -122,8 +122,8 @@
       "sourcePath": "skills/engineering/improve-codebase-architecture/SKILL.md",
       "sourcePolicy": "user-only",
       "rationale": "基于现有 codebase-design/grilling/domain-modeling 的候选调查；可选工具耦合。适配需把报告落为显式本地文件、确认才进入后续设计和修改，不自动打开或外发。",
-      "disposition": "accepted-not-yet-adapted",
-      "residual": "Audited as a later candidate only; not copied, installed or behavior-verified in M4."
+      "disposition": "reference-only",
+      "reason": "Not packaged: the candidate requires a fresh-context subagent survey, interactive grilling, an HTML report whose scaffold imports Tailwind and Mermaid from CDNs, auto-opening the report, and optional inline glossary/ADR updates. No isolated end-to-end verification of this coupled flow exists; consulting the upstream text as reference is safe."
     },
     {
       "id": "engineering/pr",
@@ -135,7 +135,7 @@
       "sourcePolicy": "model-invocable",
       "rationale": "主要产出 PR 正文草稿而非自动写入；CREDITS.md 说明部分文案几乎逐字取自 Dex Horthy 的 show-me，必须保留署名并在适配前核对许可。",
       "disposition": "accepted-not-yet-adapted",
-      "residual": "Audited as a later candidate only; not copied, installed or behavior-verified in M4."
+      "residual": "M5 reviewed the template as low-execution-risk writing guidance, but deferred adaptation: its CREDITS.md says the Summary visual menu is reproduced almost verbatim from Dex Horthy's show-me. The upstream Matt MIT license is locked, while permission/notice coverage for that inherited part was not independently verified; do not redistribute a copy as verified until that is resolved."
     },
     {
       "id": "engineering/prototype",
@@ -143,11 +143,32 @@
       "bucket": "engineering",
       "promoted": true,
       "sourceDecision": "accept-for-adaptation",
-      "sourcePath": "skills/engineering/prototype/SKILL.md",
+      "sourcePath": "upstream/mattpocock/skills/engineering/prototype/SKILL.md",
       "sourcePolicy": "model-invocable",
       "rationale": "可以生成可丢弃原型和本地逻辑/界面验证；需限制持久化、生产分支和外发 tracker 指针，默认只做明确授权的临时产物。",
-      "disposition": "accepted-not-yet-adapted",
-      "residual": "Audited as a later candidate only; not copied, installed or behavior-verified in M4."
+      "disposition": "adapted-verified",
+      "adaptedPath": "skills/prototype",
+      "adaptedName": "prototype",
+      "invocation": {
+        "modelInvocable": true,
+        "userInvocable": true
+      },
+      "adaptation": "local-first-prototype-with-authorized-capture-only",
+      "supportFilesPreserved": [
+        "LOGIC.md",
+        "UI.md",
+        "agents/openai.yaml"
+      ],
+      "license": "MIT",
+      "evidence": {
+        "kind": "dsh-filesystem-provider-and-static-dsh-adaptation",
+        "test": "tests/mattpocock-tool-coupled.test.mjs",
+        "runtime": "DSH 0.4.0-rc.1 packaged provider / Electron Node v24.22.3 / Windows",
+        "observedAt": "2026-12-28T12:28:49.000Z",
+        "result": "Shipped manifest/provider probe: 88 candidates, 88 loaded, 84 modelInvocable, 88 userInvocable; isolated four-skill probe matched modelInvocable=3,userInvocable=4 and guard removal made retro modelInvocable. No model called.",
+        "release": "v1.10.0"
+      },
+      "limits": "The LLM-authored prototype and browser/runtime behavior were not exercised with a real model. Only the skill package, invocation policy and preserved references were verified."
     },
     {
       "id": "engineering/research",
@@ -155,11 +176,30 @@
       "bucket": "engineering",
       "promoted": true,
       "sourceDecision": "accept-for-adaptation",
-      "sourcePath": "skills/engineering/research/SKILL.md",
+      "sourcePath": "upstream/mattpocock/skills/engineering/research/SKILL.md",
       "sourcePolicy": "model-invocable",
       "rationale": "要求独立上下文的背景研究并写带来源的 Markdown。DSH 有真实 subagent 工具，可审查映射并实测并发/通知边界；不能把同步等待假装成后台。",
-      "disposition": "accepted-not-yet-adapted",
-      "residual": "Audited as a later candidate only; not copied, installed or behavior-verified in M4."
+      "disposition": "adapted-verified",
+      "adaptedPath": "skills/research",
+      "adaptedName": "research",
+      "invocation": {
+        "modelInvocable": true,
+        "userInvocable": true
+      },
+      "adaptation": "dsh-subagent-background-research",
+      "supportFilesPreserved": [
+        "agents/openai.yaml"
+      ],
+      "license": "MIT",
+      "evidence": {
+        "kind": "dsh-filesystem-provider-and-static-dsh-adaptation",
+        "test": "tests/mattpocock-tool-coupled.test.mjs",
+        "runtime": "DSH 0.4.0-rc.1 packaged provider / Electron Node v24.22.3 / Windows",
+        "observedAt": "2026-12-28T12:28:49.000Z",
+        "result": "Shipped manifest/provider probe: 88 candidates, 88 loaded, 84 modelInvocable, 88 userInvocable; isolated four-skill probe matched modelInvocable=3,userInvocable=4 and guard removal made retro modelInvocable. No model called.",
+        "release": "v1.10.0"
+      },
+      "limits": "The fresh-context delegation is mapped to DSH subagent; no live model research quality, trigger precision, or notification timing was measured."
     },
     {
       "id": "engineering/retro",
@@ -167,11 +207,30 @@
       "bucket": "engineering",
       "promoted": true,
       "sourceDecision": "accept-for-adaptation",
-      "sourcePath": "skills/engineering/retro/SKILL.md",
+      "sourcePath": "upstream/mattpocock/skills/engineering/retro/SKILL.md",
       "sourcePolicy": "user-only",
       "rationale": "只读复盘并提出环境改进候选，不直接实施；DSH 可读取当前会话/可访问日志但用户指定历史日志能力与写配置建议须验证，默认仅输出候选。",
-      "disposition": "accepted-not-yet-adapted",
-      "residual": "Audited as a later candidate only; not copied, installed or behavior-verified in M4."
+      "disposition": "adapted-verified",
+      "adaptedPath": "skills/retro",
+      "adaptedName": "retro",
+      "invocation": {
+        "modelInvocable": false,
+        "userInvocable": true
+      },
+      "adaptation": "dsh-skill-tool-and-visible-transcript-scope",
+      "supportFilesPreserved": [
+        "agents/openai.yaml"
+      ],
+      "license": "MIT",
+      "evidence": {
+        "kind": "dsh-filesystem-provider-and-static-dsh-adaptation",
+        "test": "tests/mattpocock-tool-coupled.test.mjs",
+        "runtime": "DSH 0.4.0-rc.1 packaged provider / Electron Node v24.22.3 / Windows",
+        "observedAt": "2026-12-28T12:28:49.000Z",
+        "result": "Shipped manifest/provider probe: 88 candidates, 88 loaded, 84 modelInvocable, 88 userInvocable; isolated four-skill probe matched modelInvocable=3,userInvocable=4 and guard removal made retro modelInvocable. User-only guard mutant changed hiddenFromModel [retro] to []. No model called.",
+        "release": "v1.10.0"
+      },
+      "limits": "User-only policy is provider-verified. Retrospective quality and access to historical session logs were not model/model-log tested; only supplied or actually readable primary transcripts are allowed."
     },
     {
       "id": "engineering/setup-matt-pocock-skills",
@@ -483,11 +542,32 @@
       "bucket": "productivity",
       "promoted": true,
       "sourceDecision": "accept-for-adaptation",
-      "sourcePath": "skills/productivity/writing-for-agents/SKILL.md",
+      "sourcePath": "upstream/mattpocock/skills/productivity/writing-for-agents/SKILL.md",
       "sourcePolicy": "model-invocable",
       "rationale": "是写技能、AGENTS.md 等给 agent 文档的风格指导，不是代码运行器；需检查与 DSH 工具/用户级 AGENTS 约定冲突的措辞和 support 相对引用。",
-      "disposition": "accepted-not-yet-adapted",
-      "residual": "Audited as a later candidate only; not copied, installed or behavior-verified in M4."
+      "disposition": "adapted-verified",
+      "adaptedPath": "skills/writing-for-agents",
+      "adaptedName": "writing-for-agents",
+      "invocation": {
+        "modelInvocable": true,
+        "userInvocable": true
+      },
+      "adaptation": "dsh-neutral-authoring-guide-with-AGENTS-terminology",
+      "supportFilesPreserved": [
+        "SKILL-MECHANICS.md",
+        "agents/openai.yaml"
+      ],
+      "license": "MIT",
+      "evidence": {
+        "kind": "dsh-filesystem-provider-and-static-dsh-adaptation",
+        "test": "tests/mattpocock-tool-coupled.test.mjs",
+        "runtime": "DSH 0.4.0-rc.1 packaged provider / Electron Node v24.22.3 / Windows",
+        "observedAt": "2026-12-28T12:28:49.000Z",
+        "result": "Shipped manifest/provider probe: 88 candidates, 88 loaded, 84 modelInvocable, 88 userInvocable; isolated four-skill probe matched modelInvocable=3,userInvocable=4 and guard removal made retro modelInvocable. No model called.",
+        "release": "v1.10.0"
+      },
+      "limits": "The guide is static writing guidance. No controlled prompt-quality improvement or model compliance claim is made; SKILL-MECHANICS adds only verified DSH invocation semantics."
     }
-  ]
+  ],
+  "toolCoupledReview": "audit/mattpocock-tool-coupled-review.json"
 }

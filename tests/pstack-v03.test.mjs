@@ -15,8 +15,8 @@ const modeled = new Set(['bro', 'in-your-own-words', 'reframe', 'create-verifica
 const partial = new Set(['make-bot-ui']);
 
 test('v0.3 ships the remaining 18 pstack skills and two explicitly partial benny workflows', async () => {
-  assert.equal(manifest.version, '1.9.0');
-  assert.equal(manifest.skills.length, 84);
+  assert.equal(manifest.version, '1.10.0');
+  assert.equal(manifest.skills.length, 88);
   assert.equal(v03.length, 18);
   assert.equal(benny.length, 2);
   assert.deepEqual(benny.map((s) => s.name).sort(), ['pstack-benny-reproduce', 'pstack-benny-triage']);
@@ -118,7 +118,7 @@ test('bundled statechart launcher loads under Node 24; this is help output, not 
   assert.match(result.stderr + result.stdout, /Unknown option '--help'/);
 });
 
-test('installed DSH provider discovers and loads all 84 entries including the 20 new pstack skills', { skip: process.env.DBSTACK_DSH_PROVIDER ? false : 'Set DBSTACK_DSH_PROVIDER to the installed dsh-skill-filesystem entry to run this target-runtime check' }, async () => {
+test('installed DSH provider discovers and loads all 88 entries including the 20 new pstack skills', { skip: process.env.DBSTACK_DSH_PROVIDER ? false : 'Set DBSTACK_DSH_PROVIDER to the installed dsh-skill-filesystem entry to run this target-runtime check' }, async () => {
   const configured = process.env.DBSTACK_DSH_PROVIDER;
   const url = configured.startsWith('file:') ? configured : pathToFileURL(path.resolve(configured)).href;
   const module = await import(url);
@@ -128,7 +128,7 @@ test('installed DSH provider discovers and loads all 84 entries including the 20
   try {
     const candidates = [];
     for await (const candidate of await provider.list({ cwd: ROOT })) candidates.push(candidate);
-    assert.equal(candidates.length, 84);
+    assert.equal(candidates.length, 88);
     const loaded = [];
     for (const candidate of candidates) {
       assert.equal(candidate.invocation.userInvocable, true, candidate.name);
@@ -140,7 +140,7 @@ test('installed DSH provider discovers and loads all 84 entries including the 20
       assert.ok(entry.content.length > 0, candidate.name);
       loaded.push(entry);
     }
-    assert.equal(loaded.length, 84);
+    assert.equal(loaded.length, 88);
     assert.deepEqual(new Set(loaded.map((entry) => entry.name)), new Set(manifest.skills.map((skill) => skill.name)));
   } finally { await Promise.resolve(provider.dispose()); }
 });

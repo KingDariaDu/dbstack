@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "artifact": "mattpocock-tool-coupled-review",
+  "reviewedAt": "2026-12-28T12:28:49.000Z",
+  "upstreamCommit": "a4351dd7ce7ab86cc94a183efb05abaccbae2470",
+  "scope": "M5 contract review of the seven frozen engineering candidates. Static source review plus packaged DSH provider probes only; no model calls, no upstream scripts executed, no external writes. This does not claim comparative quality or behavioral compliance.",
+  "dsh": {
+    "version": "0.4.0-rc.1",
+    "evidence": [
+      "audit/mattpocock-skills.json",
+      "audit/mattpocock-invocation-probe.json",
+      "audit/mattpocock-coverage.json",
+      "tests/mattpocock-tool-coupled.test.mjs"
+    ],
+    "capabilitiesUsed": [
+      "skill catalog and filesystem provider; model/user invocation flags",
+      "skill tool, used by retro only after its explicit load",
+      "subagent tool with fresh context and asynchronous completion, mapped by research",
+      "ordinary file/read/patch/shell tools available per session for prototype code; no new tool or automatic external side effect assumed"
+    ]
+  },
+  "summary": {
+    "reviewed": 7,
+    "newAdaptations": 4,
+    "adaptedAndVerified": 4,
+    "acceptedAwaitingLicenseReview": 1,
+    "referenceOnly": 2,
+    "modelCalls": 0,
+    "externalWrites": 0,
+    "upstreamScriptsExecuted": 0
+  },
+  "items": [
+    {
+      "name": "pr",
+      "id": "engineering/pr",
+      "sourcePath": "upstream/mattpocock/skills/engineering/pr/SKILL.md",
+      "risk": "medium",
+      "invocation": "model-invocable",
+      "outcome": "accepted-awaiting-license-review",
+      "reason": "M5 reviewed the template as low-execution-risk writing guidance, but deferred adaptation: its CREDITS.md says the Summary visual menu is reproduced almost verbatim from Dex Horthy's show-me. The upstream Matt MIT license is locked, while permission/notice coverage for that inherited part was not independently verified; do not redistribute a copy as verified until that is resolved.",
+      "adaptedPath": null
+    },
+    {
+      "name": "prototype",
+      "id": "engineering/prototype",
+      "sourcePath": "upstream/mattpocock/skills/engineering/prototype/SKILL.md",
+      "risk": "medium",
+      "invocation": "model-invocable",
+      "outcome": "adapted-verified",
+      "reason": "The LLM-authored prototype and browser/runtime behavior were not exercised with a real model. Only the skill package, invocation policy and preserved references were verified.",
+      "adaptedPath": "skills/prototype"
+    },
+    {
+      "name": "research",
+      "id": "engineering/research",
+      "sourcePath": "upstream/mattpocock/skills/engineering/research/SKILL.md",
+      "risk": "medium",
+      "invocation": "model-invocable",
+      "outcome": "adapted-verified",
+      "reason": "The fresh-context delegation is mapped to DSH subagent; no live model research quality, trigger precision, or notification timing was measured.",
+      "adaptedPath": "skills/research"
+    },
+    {
+      "name": "retro",
+      "id": "engineering/retro",
+      "sourcePath": "upstream/mattpocock/skills/engineering/retro/SKILL.md",
+      "risk": "medium",
+      "invocation": "user-only",
+      "outcome": "adapted-verified",
+      "reason": "User-only policy is provider-verified. Retrospective quality and access to historical session logs were not model/model-log tested; only supplied or actually readable primary transcripts are allowed.",
+      "adaptedPath": "skills/retro"
+    },
+    {
+      "name": "wizard",
+      "id": "engineering/wizard",
+      "sourcePath": "upstream/mattpocock/skills/engineering/wizard/SKILL.md",
+      "risk": "high",
+      "invocation": "model-invocable",
+      "outcome": "reference-only",
+      "reason": "No safe end-to-end verification: template captures secrets, writes .env and GitHub secrets, opens browsers, and can configure external services. The frozen template is not packaged or executed.",
+      "adaptedPath": null
+    },
+    {
+      "name": "writing-for-agents",
+      "id": "productivity/writing-for-agents",
+      "sourcePath": "upstream/mattpocock/skills/productivity/writing-for-agents/SKILL.md",
+      "risk": "medium",
+      "invocation": "model-invocable",
+      "outcome": "adapted-verified",
+      "reason": "The guide is static writing guidance. No controlled prompt-quality improvement or model compliance claim is made; SKILL-MECHANICS adds only verified DSH invocation semantics.",
+      "adaptedPath": "skills/writing-for-agents"
+    },
+    {
+      "name": "improve-codebase-architecture",
+      "id": "engineering/improve-codebase-architecture",
+      "sourcePath": "upstream/mattpocock/skills/engineering/improve-codebase-architecture/SKILL.md",
+      "risk": "medium",
+      "invocation": "user-only",
+      "outcome": "reference-only",
+      "reason": "Not packaged: the candidate requires a fresh-context subagent survey, interactive grilling, an HTML report whose scaffold imports Tailwind and Mermaid from CDNs, auto-opening the report, and optional inline glossary/ADR updates. No isolated end-to-end verification of this coupled flow exists; consulting the upstream text as reference is safe.",
+      "adaptedPath": null
+    }
+  ]
+}
